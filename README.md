@@ -37,7 +37,7 @@ uv run lvk-catalogue download --repo-id <namespace>/<name> --out copy  # get a p
 uv run lvk-catalogue validate --out copy                              # and check it
 ```
 
-One published copy is `alveyjbg/lvk-catalogue` on Hugging Face (private).
+One published copy is [`speed-limits/lvk-catalogue`](https://huggingface.co/datasets/speed-limits/lvk-catalogue) on Hugging Face (private for now).
 
 What `all` costs: about 0.4 TB of downloads (the 16 kHz GWOSC files are 4096 s long, ~0.5 GB per detector and
 event; the PE files ~100 GB), streamed: each file is downloaded, verified, cut or extracted, and deleted, so the
