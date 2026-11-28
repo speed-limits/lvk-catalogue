@@ -80,8 +80,10 @@ def run(S, log=None):
     sel = select(events=S.events, classes=S.classes, selections=S.selections)
     nf = nskip = 0
     for e in sel:
-        if not (Path(S.work) / "pe" / e["event"] / "done.json").exists():
-            nskip += 1
+        W = Path(S.work) / "pe" / e["event"]
+        if not (W / "done.json").exists() or any(not (Path(S.work) / "strain" / e["event"] / f"{d}.npz").exists()
+                                                  for d in analysis_settings(e, load(W / "analysis.json"))["detectors"]):
+            nskip += 1                   # not (completely) fetched yet
             continue
         try:
             rec = build_event(e, S.work, S.out)
