@@ -42,6 +42,8 @@ def card(df, code, have_plots, version, repo_id=None):
     yaml += ["---", ""]
     built = (f"code commit [`{commit[:12]}`]({CODE_URL}/commit/{commit})" + (f" (tag `{tag}`)" if tag else "")
              + (" **with uncommitted changes**" if dirty else "")) if commit else "an unversioned copy of the code"
+    overview = ("\n## Overview (LVK posteriors as released)\n\n![source-frame masses](summary/mass_plane.png)\n"
+                "![reach by observing run](summary/reach.png)\n\n![events per run](summary/counts.png)\n") if have_plots else ""
     body = f"""# LVK catalogue: data and LVK results
 
 For each of the **{len(df)} events of the LVK catalogue with published parameter estimation**
@@ -61,7 +63,7 @@ regenerated bit for bit from GWOSC, Zenodo and the LIGO DCC by checking out that
 {table}
 
 Strain kinds (event-detectors): {", ".join(f"{k} {v}" for k, v in kinds.items())}.
-
+{overview}
 ## Layout
 
 ```
@@ -71,6 +73,9 @@ events.parquet       one row per event (also events.csv): class, selection, rele
                      detectors (LVK's, with strain), strain kind per detector, the LVK analysis and its band, f_ref,
                      sampling rate, approximant, ln BF, network SNR, note codes, plot paths
 metadata.jsonl       the viewer's table: the events.parquet columns and each event's four plots
+summary/             catalogue-level plots: mass_plane.png (source-frame m1-m2, each event's 90% region),
+                     reach.png (source-frame total mass against redshift, by observing run), counts.png (events per
+                     run, by class and by detector network)
 events/<event>/
   event.json         facts about the data and the file index: identity, the LVK analysis held, the LVK analysis segment
                      (trigger time, post-trigger duration, duration, start), the detectors the LVK used and those with

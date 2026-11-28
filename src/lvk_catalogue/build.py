@@ -154,6 +154,9 @@ def finalize(S, log=print):
                                     **{f"{k}_file_name": r[f"{k}_plot"] for k in PLOTS}}) + "\n")
     elif (out / "metadata.jsonl").exists():
         (out / "metadata.jsonl").unlink()
+    if have_plots:                                   # catalogue-level plots (summary/), with the per-event ones
+        from .summary import run as summary
+        summary(out, rows, log)
     from .card import card
     (out / "README.md").write_text(card(df, code_version(), have_plots, __version__, getattr(S, "repo_id", None)))
     write_sums(out)
