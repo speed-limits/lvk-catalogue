@@ -32,7 +32,8 @@ def publish(S, repo_id, tag=None, public=False, log=print, skip_validate=False, 
                                 num_workers=max(1, min(S.threads, 8)), ignore_patterns=ignore)
     else:                                            # 2.x: upload_folder splits large folders into commits and resumes
         api.upload_folder(repo_id=repo_id, folder_path=str(S.out), repo_type="dataset", revision=revision,
-                          ignore_patterns=ignore, commit_message=f"lvk-catalogue publish ({S.out.name})")
+                          ignore_patterns=ignore, delete_patterns=["events/**"],   # the repo's events mirror the folder's
+                          commit_message=f"lvk-catalogue publish ({S.out.name})")
     dt = time.time() - t0
     log(f"publish: uploaded {S.out} to {repo_id}@{revision or 'main'} in {dt / 60:.1f} min")
     if tag:

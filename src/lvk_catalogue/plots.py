@@ -99,6 +99,15 @@ def reconstruction(cfg, md, E, draws):
     tidal = "lambda_1" in draws or "lambda_2" in draws
     if tidal:
         wargs["waveform_approximant"] = md.get("waveform_approximant") or md.get("approximant")
+        if "lambda_1" in draws and "lambda_2" in draws:
+            # bilby rederives Lambda_1,2 from (lambda_tilde, delta_lambda_tilde) when those are present; use the
+            # released Lambda_1,2 directly
+            for k in ("lambda_tilde", "delta_lambda_tilde"):
+                draws.pop(k, None)
+        if wargs["waveform_approximant"] == "IMRPhenomNSBH" and "lambda_1" in draws:
+            # the model fixes the black hole's Lambda_1 = 0 and LAL rejects anything else; NSBH releases (GW191219)
+            # carry Lambda_1 ~ 1e-4 from their parameter conversion, so draw it as the model defines it
+            draws["lambda_1"] = np.zeros_like(draws["lambda_1"])
     can_draw = all(k in draws for k in ("phase", "geocent_time", "psi", "ra", "dec", "luminosity_distance", "theta_jn"))
     if can_draw:
         n = len(draws["phase"])
