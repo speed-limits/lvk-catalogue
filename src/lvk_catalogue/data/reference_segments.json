@@ -1,0 +1,13 @@
+{
+ "description": "event/IFO -> sha256 and start time of the analysis segment as speed-limit's speedlimit.catalogue.segment cut it from speed-limit's own strain files (written by `lvk-catalogue compare --write-reference`); `validate` checks every npz against it",
+ "segments": {
+  "GW150914_095045/H1": {
+   "sha256": "c1276ee247bc1f8a28fa4469f6e4b5c2de03cb3244e510bb1723915fd0a8428d",
+   "t_start": 1126259460.3908691
+  },
+  "GW150914_095045/L1": {
+   "sha256": "29958254b0375342e75800d83696d2b8c72b882d093050f8927b43af3927cb3f",
+   "t_start": 1126259460.3908691
+  }
+ }
+}
