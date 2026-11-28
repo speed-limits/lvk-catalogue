@@ -8,7 +8,7 @@ O3/O4 discovery-paper releases (the catalogue re-analyses replace them).
 
 GWOSC = "https://gwosc.org"
 ZENODO = "https://zenodo.org"
-USER_AGENT = "lvk-catalogue/1.0 (+https://github.com/james-alvey-42/lvk-catalogue)"
+USER_AGENT = "lvk-catalogue/1.0 (+https://github.com/speed-limits/lvk-catalogue)"
 
 # PE data releases: name -> (zenodo record ids, description). The latest version of each.
 PE_RELEASES = {

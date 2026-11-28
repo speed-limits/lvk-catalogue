@@ -23,7 +23,7 @@ does not fit them. They are left out on purpose, not by oversight; adding them w
 ## Rebuild
 
 ```bash
-git clone https://github.com/james-alvey-42/lvk-catalogue && cd lvk-catalogue
+git clone https://github.com/speed-limits/lvk-catalogue && cd lvk-catalogue
 git checkout v1.0                          # the tag a published copy names in its card
 uv sync                                    # Python 3.12, pinned by uv.lock
 uv run lvk-catalogue all --out dataset     # fetch, build, plots, validate

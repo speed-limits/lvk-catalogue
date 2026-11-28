@@ -1,7 +1,7 @@
 """The dataset card (README.md of the dataset folder), with the YAML header for the Hugging Face viewer."""
 import os
 
-CODE_URL = "https://github.com/james-alvey-42/lvk-catalogue"
+CODE_URL = "https://github.com/speed-limits/lvk-catalogue"
 
 SOURCES = """\
 | source | what | DOI / URL |
