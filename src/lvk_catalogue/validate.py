@@ -1,0 +1,166 @@
+"""Validate a dataset folder (a fresh build or a downloaded copy). No network.
+
+    lvk-catalogue validate [--out DIR] [--require-plots]
+
+Checks, each reported per event and summarised:
+  checksums     every file in SHA256SUMS exists with that sha256, and every file is listed
+  counts        events per (release, run) equal sources.EXPECTED_COUNTS (only for a full build, not with --events)
+  loads         every config.json / lvk_metadata.json parses, every npz loads without pickle, every parquet reads,
+                every PSD / calibration text file parses as a finite numeric table, every PNG decodes
+  config        every path in config.json exists; strain sha256 in the config equals the npz's
+  segments      the analysis segment cut from each npz (strain.segment) is finite, and its sha256 equals the one in
+                data/reference_segments.json (the segment speed-limit's catalogue.segment cut from its own files;
+                written by `lvk-catalogue compare`) where that file lists it
+  psd           per detector, the median ratio of the strain's Welch ASD to the LVK ASD over the analysis band is
+                within a factor 2 (the PSD belongs to this stretch of data)
+  posterior     the 15 sampled parameters are present, finite, float64
+Writes <work>/validate.json and returns the number of failures.
+"""
+import json
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+from .pe import SAMPLED
+from .sources import EXPECTED_COUNTS
+from .strain import load_cut, segment
+from .util import DATA, Log, dump, read_npz, sha256, sha256_bytes
+
+REFERENCE_SEGMENTS = DATA / "reference_segments.json"
+ASD_FACTOR = 2.0
+
+
+def check_sums(out):
+    bad = []
+    p = out / "SHA256SUMS"
+    if not p.exists():
+        return ["SHA256SUMS missing"], 0
+    listed = {}
+    for line in p.read_text().splitlines():
+        h, name = line.split("  ", 1)
+        listed[name] = h
+    for name, h in listed.items():
+        f = out / name
+        if not f.exists():
+            bad.append(f"missing: {name}")
+        elif sha256(f) != h:
+            bad.append(f"sha256 mismatch: {name}")
+    for f in out.rglob("*"):
+        rel = f.relative_to(out).as_posix()
+        if f.is_file() and rel != "SHA256SUMS" and not any(x.startswith(".") for x in f.relative_to(out).parts) and rel not in listed:
+            bad.append(f"not in SHA256SUMS: {rel}")
+    return bad, len(listed)
+
+
+def asd_ratio(x, dt, f_psd, s_psd, fmin, fmax):
+    from scipy.signal import welch
+    nper = int(min(4.0, len(x) * dt / 4) / dt)
+    f, p = welch(x, fs=1 / dt, nperseg=nper)
+    m = (f >= fmin) & (f <= fmax)
+    s = np.interp(f[m], f_psd, s_psd)
+    return float(np.median(np.sqrt(p[m] / s)))
+
+
+def check_event(E, require_plots, ref):
+    from PIL import Image
+    import pyarrow.parquet as pq
+    errs, info = [], {}
+    cfg = json.loads((E / "config.json").read_text())
+    md = json.loads((E / "lvk_metadata.json").read_text())
+    if md["analysis"] != cfg["lvk"]["analysis"] or md["sha256"] != cfg["lvk"]["file_sha256"]:
+        errs.append("lvk_metadata.json does not match config.json lvk")
+    t = pq.read_table(E / "lvk_posterior.parquet")
+    for k in SAMPLED:
+        if k not in t.column_names:
+            errs.append(f"posterior: no {k}")
+        else:
+            col = t[k].to_numpy()
+            if col.dtype != np.float64 or not np.all(np.isfinite(col)):
+                errs.append(f"posterior: {k} not finite float64")
+    if t.num_rows != cfg["lvk"]["nsamples"]:
+        errs.append(f"posterior rows {t.num_rows} != nsamples {cfg['lvk']['nsamples']}")
+    for d in cfg["detectors"]:
+        s = cfg["strain"][d]
+        p = E / s["path"]
+        if not p.exists():
+            errs.append(f"{d}: {s['path']} missing")
+            continue
+        if sha256(p) != s["sha256"]:
+            errs.append(f"{d}: npz sha256 != config")
+        z = read_npz(p)
+        x, t0, dt, _ = load_cut(p)
+        if x.dtype != np.float64:
+            errs.append(f"{d}: strain not float64")
+        seg, t_start = segment(x, t0, dt, cfg["trigger_time"], cfg["post_trigger_duration"], cfg["duration"])
+        if not np.all(np.isfinite(seg)):
+            errs.append(f"{d}: non-finite strain in the analysis segment")
+        h = sha256_bytes(np.ascontiguousarray(seg).tobytes())
+        key = f"{cfg['event']}/{d}"
+        if key in ref:
+            if ref[key]["sha256"] != h or abs(ref[key]["t_start"] - t_start) > 1e-9:
+                errs.append(f"{d}: analysis segment differs from the reference (speed-limit catalogue.segment)")
+            info.setdefault("segment_reference", []).append(d)
+        psd = np.loadtxt(E / cfg["psd"][d])
+        if psd.ndim != 2 or psd.shape[1] != 2 or not np.all(np.isfinite(psd)):
+            errs.append(f"{d}: PSD file not a finite 2-column table")
+        r = asd_ratio(x[np.isfinite(x)] if not np.all(np.isfinite(x)) else x, dt, psd[:, 0], psd[:, 1], cfg["f_min"][d], cfg["f_max"][d])
+        info.setdefault("asd_ratio", {})[d] = round(r, 3)
+        if not (1 / ASD_FACTOR <= r <= ASD_FACTOR):
+            errs.append(f"{d}: median ASD(data) / ASD(LVK PSD) in band = {r:.2f}, outside a factor {ASD_FACTOR:g}")
+        info.setdefault("kind", {})[d] = str(z["kind"])
+    for p in (E / "calibration").glob("*.txt"):
+        a = np.loadtxt(p)
+        if a.ndim != 2 or a.shape[1] != 7 or not np.all(np.isfinite(a)):
+            errs.append(f"{p.name}: calibration file not a finite 7-column table")
+    plots = sorted((E / "plots").glob("*.png")) if (E / "plots").exists() else []
+    if require_plots and len(plots) != 4:
+        errs.append(f"{len(plots)} plots (expected 4)")
+    for p in plots:
+        try:
+            with Image.open(p) as im:
+                im.verify()
+        except Exception as x:  # noqa: BLE001
+            errs.append(f"{p.name}: {x}")
+    return errs, info
+
+
+def run(S, log=None, require_plots=False, full=None):
+    out = Path(S.out)
+    log = log or Log(S.work / "logs" / "validate.log")
+    full = (not S.events) if full is None else full
+    ref = json.loads(REFERENCE_SEGMENTS.read_text())["segments"] if REFERENCE_SEGMENTS.exists() else {}
+    report = dict(dataset=str(out), checks={}, events={})
+    bad, n = check_sums(out)
+    report["checks"]["checksums"] = dict(files=n, errors=bad)
+    log(f"checksums: {n} files listed, {len(bad)} problems" + (f": {bad[:5]}" if bad else ""))
+    import pandas as pd
+    ev = pd.read_parquet(out / "events.parquet")
+    folders = sorted(p.name for p in (out / "events").iterdir() if p.is_dir())
+    if sorted(ev["event"]) != folders:
+        bad.append("events.parquet rows != event folders")
+    cnt = Counter(zip(ev["release"], ev["run"]))
+    cnt_ok = dict(cnt) == EXPECTED_COUNTS
+    report["checks"]["counts"] = dict(found={f"{a} {b}": n for (a, b), n in sorted(cnt.items())}, ok=cnt_ok, checked=full)
+    log(f"counts: {dict(sorted(cnt.items()))} -> {'OK' if cnt_ok else 'MISMATCH'}{'' if full else ' (not checked: partial build)'}")
+    nfail = len(bad) + (0 if (cnt_ok or not full) else 1)
+    names = [e for e in folders if not S.events or e in S.events]
+    nref = 0
+    for e in names:
+        try:
+            errs, info = check_event(out / "events" / e, require_plots, ref)
+        except Exception as x:  # noqa: BLE001
+            errs, info = [f"{type(x).__name__}: {x}"], {}
+        nref += len(info.get("segment_reference", []))
+        report["events"][e] = dict(errors=errs, **info)
+        if errs:
+            nfail += 1
+            log(f"FAIL {e}: {errs}")
+    ratios = [r for v in report["events"].values() for r in v.get("asd_ratio", {}).values()]
+    log(f"events: {len(names)} checked, {sum(1 for v in report['events'].values() if v['errors'])} with problems; "
+        f"{nref} analysis segments matched the speed-limit reference ({len(ref)} listed); "
+        f"ASD ratio median {np.median(ratios) if ratios else float('nan'):.3f}, range {min(ratios, default=float('nan')):.3f}-{max(ratios, default=float('nan')):.3f}")
+    report["failures"] = nfail
+    dump(report, S.work / "validate.json")
+    log(f"validate: {'PASS' if nfail == 0 else f'FAIL ({nfail})'}")
+    return nfail
