@@ -74,8 +74,11 @@ def build_event(e, work, out):
 def run(S, log=None):
     log = log or Log(S.work / "logs" / "build.log")
     sel = select(events=S.events)
-    nf = 0
+    nf = nskip = 0
     for e in sel:
+        if not (Path(S.work) / "pe" / e["event"] / "done.json").exists():
+            nskip += 1
+            continue
         try:
             cfg = build_event(e, S.work, S.out)
             if not cfg["runnable"]:
@@ -84,7 +87,8 @@ def run(S, log=None):
             nf += 1
             log(f"build FAIL {e['event']}: {type(x).__name__}: {x}")
     finalize(S, log)
-    log(f"build: {len(sel) - nf} events written to {S.out}, {nf} failed")
+    log(f"build: {len(sel) - nf - nskip} events written to {S.out}, {nf} failed, {nskip} not fetched yet")
+    nf += nskip
     return nf
 
 

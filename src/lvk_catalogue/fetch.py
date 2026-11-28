@@ -83,7 +83,7 @@ def run(S, log=None):
         f"manifest lists {len(expected)} files")
     nfail = 0
     with ProcessPoolExecutor(S.max_downloads) as ex:
-        futs = {ex.submit(pe_event, e, S.work, S.min_free_gb, S.keep_raw, expected): e for e in sel}
+        futs = {ex.submit(pe_event, e, S.work, S.min_free_gb, S.keep_raw or S.keep_pe, expected): e for e in sel}
         for i, fu in enumerate(as_completed(futs)):
             e = futs[fu]
             try:

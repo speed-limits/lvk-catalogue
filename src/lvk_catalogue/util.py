@@ -28,6 +28,7 @@ class Settings:
     min_free_gb: float = 20.0
     threads: int = 4
     keep_raw: bool = False
+    keep_pe: bool = False
     reference: Path | None = None
     repo_id: str | None = None
     draws: int = 200

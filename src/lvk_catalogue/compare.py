@@ -127,7 +127,9 @@ def run(S, ref, py=None, write_reference=False, log=None):
             seg_ok = s is not None and s["sha256"] == sha256_bytes(np.ascontiguousarray(seg).tobytes()) and abs(s["t_start"] - t_start) < 1e-9
             tally["segment_identical" if seg_ok else "segment_differ"] += 1
             url = str(z["source_url"])
-            rsha = sf_sha.get(url) or cleaned.get(url) or (seg16.get(f"{ev}/{d}") or {}).get("source_sha256")
+            # (strain_files.csv records the extracted HDF5's sha256 for a glitch-subtracted frame: the frame's own is in
+            # cleaned.status.jsonl)
+            rsha = cleaned.get(url) or sf_sha.get(url) or (seg16.get(f"{ev}/{d}") or {}).get("source_sha256")
             if rsha is None and (seg16.get(f"{ev}/{d}") or {}).get("source", "").startswith("held"):
                 rsha = sf_sha.get(url)
             src = str(z["source_sha256"])
@@ -140,7 +142,7 @@ def run(S, ref, py=None, write_reference=False, log=None):
             ok = text_rows(E / mine["psd"][d]) == text_rows(rp)
             tally["psd_identical" if ok else "psd_differ"] += 1
             R["psd"][d] = ok
-            rdir = rp.parent
+            rdir = next(ref / p_ for p_ in theirs["psd"].values() if "/GWTC-1/" not in p_).parent    # the analysis' folder
             for ours, theirs_name in ((f"{d}.txt", f"calibration_{d}.txt"), (f"{d}_pesummary_envelope.txt", f"calibration_envelope_{d}.txt")):
                 p = E / "calibration" / ours
                 if not p.exists():

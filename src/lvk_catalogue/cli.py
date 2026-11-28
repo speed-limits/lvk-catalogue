@@ -28,6 +28,7 @@ def common(p):
     p.add_argument("--min-free-gb", type=float, default=float(os.environ.get("LVK_CATALOGUE_MIN_FREE_GB", 20)),
                    help="never start a download that would leave less free space (default 20 GB)")
     p.add_argument("--keep-raw", action="store_true", help="keep the downloaded source files (default: delete after extraction)")
+    p.add_argument("--keep-pe", action="store_true", help="keep the downloaded PE release files (~100 GB; allows re-extraction offline)")
     p.add_argument("--draws", type=int, default=200, help="posterior draws for the waveform band in posterior.png")
     p.add_argument("--repo-id", default=os.environ.get("LVK_CATALOGUE_REPO_ID"),
                    help="Hugging Face dataset repo (<namespace>/<name>) for publish / download and the card's loading example")
@@ -67,7 +68,7 @@ def main(argv=None):
             pass
     limit_threads(a.threads)
     S = Settings(work=a.work, out=a.out, events=a.events, max_downloads=a.max_downloads, min_free_gb=a.min_free_gb,
-                 threads=a.threads, keep_raw=a.keep_raw, repo_id=a.repo_id, draws=a.draws)
+                 threads=a.threads, keep_raw=a.keep_raw, keep_pe=a.keep_pe, repo_id=a.repo_id, draws=a.draws)
     log = Log(S.work / "logs" / f"{a.cmd}.log")
     rc = 0
     if a.cmd == "select":
