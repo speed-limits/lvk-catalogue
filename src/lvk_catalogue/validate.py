@@ -14,7 +14,9 @@ Checks, each reported per event and summarised:
                 written by `lvk-catalogue compare`) where that file lists it
   psd           per detector, the median ratio of the strain's Welch ASD to the LVK ASD over the analysis band is
                 within a factor 2 (the PSD belongs to this stretch of data)
-  posterior     the 15 sampled parameters are present, finite, float64
+  posterior     the 15 sampled parameters (those the release has) are present, finite, float64
+  expected      for a full build, every data file's sha256 equals data/expected_SHA256SUMS (the published build's;
+                README.md, metadata.jsonl and the PNGs excluded): the bit-for-bit rebuild check
 Writes <work>/validate.json and returns the number of failures.
 """
 import json
@@ -29,6 +31,24 @@ from .strain import load_cut, segment
 from .util import DATA, Log, dump, read_npz, sha256, sha256_bytes
 
 REFERENCE_SEGMENTS = DATA / "reference_segments.json"
+EXPECTED_SUMS = DATA / "expected_SHA256SUMS"     # the data files of the published build (README.md, plots excluded)
+
+
+def unstable(name):
+    """files whose bytes may differ between machines or commits: the card (names the commit) and the PNGs (fonts)"""
+    return name in ("README.md", "metadata.jsonl") or name.endswith(".png")
+
+
+def check_expected(out, events):
+    """the dataset's data files against the committed expected_SHA256SUMS: a rebuild from the tagged commit must give
+    the same bytes (only events present in the folder are checked)"""
+    if not EXPECTED_SUMS.exists():
+        return None
+    want = dict(reversed(l.split("  ", 1)) for l in EXPECTED_SUMS.read_text().splitlines())
+    have = dict(reversed(l.split("  ", 1)) for l in (out / "SHA256SUMS").read_text().splitlines())
+    sub = lambda n: not n.startswith("events/") or n.split("/")[1] in events  # noqa: E731
+    keys = {n for n in want if not unstable(n) and sub(n)} | {n for n in have if not unstable(n) and sub(n)}
+    return sorted(n for n in keys if want.get(n) != have.get(n))
 ASD_FACTOR = 2.0
 
 
@@ -147,6 +167,11 @@ def run(S, log=None, require_plots=False, full=None):
     report["checks"]["counts"] = dict(found={" ".join(k) if isinstance(k, tuple) else k: n for k, n in sorted(cnt.items(), key=str)}, ok=cnt_ok, checked=full)
     log(f"counts: {dict(sorted(cnt.items(), key=str))} -> {'OK' if cnt_ok else 'MISMATCH'}{'' if full else ' (not checked: partial build)'}")
     nfail = len(bad) + (0 if (cnt_ok or not full) else 1)
+    diffs = check_expected(out, set(folders) if not S.events else set(S.events))
+    if diffs is not None:
+        report["checks"]["expected_sha256sums"] = dict(differing=diffs)
+        log(f"expected_SHA256SUMS: {len(diffs)} data files differ from the committed build" + (f": {diffs[:5]}" if diffs else " (bit-identical)"))
+        nfail += len(diffs) if full else 0
     names = [e for e in folders if not S.events or e in S.events]
     nref = 0
     for e in names:

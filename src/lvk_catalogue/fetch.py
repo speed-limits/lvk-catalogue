@@ -151,8 +151,9 @@ def run(S, log=None):
 
 
 def write_manifest(S):
-    """data/manifest.json from the work folder's download records: every URL with its size and checksums
-    (maintainers: run after a complete fetch and commit the result)"""
+    """data/manifest.json from the work folder's download records: every URL with its size and checksums, and
+    data/expected_SHA256SUMS from the dataset folder (maintainers: run after a complete, validated build and commit
+    both)"""
     files = []
     for e in select():
         d = S.work / "pe" / e["event"]
@@ -168,6 +169,10 @@ def write_manifest(S):
                               zenodo_record=s["zenodo_record"], doi=s["doi"], bytes=s["bytes"], md5=s["md5"],
                               md5_published=s["md5_published"], sha256=s["sha256"], cut_gps=[s["gps_start"], s["gps_start"] + s["seconds"]],
                               cut_sha256=s["npz_sha256"]))
+    sums = Path(S.out) / "SHA256SUMS"
+    if sums.exists():                      # the bit-for-bit reference for rebuilds (validate.check_expected)
+        from .validate import EXPECTED_SUMS, unstable
+        EXPECTED_SUMS.write_text("".join(l + "\n" for l in sums.read_text().splitlines() if not unstable(l.split("  ", 1)[1])))
     dump(dict(description="every upstream file the dataset is built from: url, bytes, md5 (published by Zenodo where "
                           "md5_published), sha256 (recorded at download; GWOSC and the DCC publish no checksums). "
                           "Written by `lvk-catalogue manifest`; fetch verifies every download against it.",
