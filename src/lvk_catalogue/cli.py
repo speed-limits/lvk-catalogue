@@ -58,6 +58,7 @@ def main(argv=None):
         if name == "publish":
             p.add_argument("--tag", default=None)
             p.add_argument("--public", action="store_true")
+            p.add_argument("--revision", "--branch", dest="revision", default=None, help="branch to upload to (default main)")
         if name == "download":
             p.add_argument("--revision", default=None)
         if name == "compare":
@@ -109,7 +110,7 @@ def main(argv=None):
         if not S.repo_id:
             ap.error("publish needs --repo-id <namespace>/<name>")
         from .publish import publish
-        publish(S, S.repo_id, tag=a.tag, public=a.public, log=log)
+        publish(S, S.repo_id, tag=a.tag, public=a.public, log=log, revision=a.revision)
     elif a.cmd == "download":
         if not S.repo_id:
             ap.error("download needs --repo-id <namespace>/<name>")

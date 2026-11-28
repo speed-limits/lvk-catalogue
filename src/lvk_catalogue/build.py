@@ -150,10 +150,8 @@ def finalize(S, log=print):
     if have_plots:
         with open(out / "metadata.jsonl", "w") as f:
             for r in rows:
-                f.write(json.dumps(dict(event=r["event"], **{"class": r["class"]}, release=r["release"], run=r["run"],
-                                        detectors=r["detectors_with_strain"],
-                                        network_snr=r["network_snr_gwosc"],
-                                        **{f"{k}_file_name": r[f"{k}_plot"] for k in PLOTS})) + "\n")
+                f.write(json.dumps({**{k: v for k, v in r.items() if not k.endswith("_plot")},
+                                    **{f"{k}_file_name": r[f"{k}_plot"] for k in PLOTS}}) + "\n")
     elif (out / "metadata.jsonl").exists():
         (out / "metadata.jsonl").unlink()
     from .card import card

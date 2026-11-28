@@ -32,12 +32,13 @@ def card(df, code, have_plots, version, repo_id=None):
     yaml = ["---", "license: cc-by-4.0", "pretty_name: LVK catalogue, data and LVK results",
             "tags:", "- gravitational-waves", "- ligo", "- virgo", "- kagra", "- gwosc", "- astrophysics",
             "size_categories:", "- n<1K", "configs:"]
+    # one viewer config: the Hub infers one builder per repository, so an image-folder config (the plots) and a
+    # parquet config (events.parquet) cannot coexist; metadata.jsonl carries every events.parquet column instead
     if have_plots:
-        yaml += ["- config_name: gallery", "  default: true", "  data_files:", "  - split: train", "    path:",
+        yaml += ["- config_name: default", "  data_files:", "  - split: train", "    path:",
                  "    - metadata.jsonl", "    - events/*/plots/*.png"]
-    yaml += ["- config_name: events", "  data_files:", "  - split: train", "    path: events.parquet"]
-    if not have_plots:
-        yaml.insert(-3, "  default: true")
+    else:
+        yaml += ["- config_name: default", "  data_files:", "  - split: train", "    path: events.parquet"]
     yaml += ["---", ""]
     built = (f"code commit [`{commit[:12]}`]({CODE_URL}/commit/{commit})" + (f" (tag `{tag}`)" if tag else "")
              + (" **with uncommitted changes**" if dirty else "")) if commit else "an unversioned copy of the code"
@@ -69,7 +70,7 @@ SHA256SUMS           sha256 of every file
 events.parquet       one row per event (also events.csv): class, selection, release, run, GPS time, LVK segment,
                      detectors (LVK's, with strain), strain kind per detector, the LVK analysis and its band, f_ref,
                      sampling rate, approximant, ln BF, network SNR, note codes, plot paths
-metadata.jsonl       the viewer's gallery (one row per event with its four plots)
+metadata.jsonl       the viewer's table: the events.parquet columns and each event's four plots
 events/<event>/
   event.json         facts about the data and the file index: identity, the LVK analysis held, the LVK analysis segment
                      (trigger time, post-trigger duration, duration, start), the detectors the LVK used and those with
@@ -139,12 +140,21 @@ flags. Each analysis derives these from the data and the LVK settings by its own
 ## How to load
 
 ```python
-from huggingface_hub import snapshot_download
-import pandas as pd
-root = snapshot_download("{repo_id}", repo_type="dataset")       # or a local copy built with lvk-catalogue
-events = pd.read_parquet(f"{{root}}/events.parquet")
-post = pd.read_parquet(f"{{root}}/events/GW150914_095045/lvk_posterior.parquet")
+import io, json, numpy as np, pandas as pd
+from huggingface_hub import hf_hub_download, snapshot_download, HfFileSystem
+R = "{repo_id}"                                          # or work on a local copy built with lvk-catalogue
+
+events = pd.read_parquet(f"hf://datasets/{{R}}/events.parquet")                       # the index, no download
+root = snapshot_download(R, repo_type="dataset", allow_patterns=["events/GW150914_095045/*", "events/GW150914_095045/**"])
+ev = json.load(open(f"{{root}}/events/GW150914_095045/event.json"))                    # one event folder (~2 s)
+z = np.load(hf_hub_download(R, "events/GW150914_095045/strain/H1.npz", repo_type="dataset"))   # a single file
+with HfFileSystem().open(f"datasets/{{R}}/events/GW150914_095045/lvk_posterior.parquet", "rb") as f:
+    post = pd.read_parquet(f, columns=["chirp_mass", "mass_ratio"])                    # in memory, chosen columns
+root = snapshot_download(R, repo_type="dataset")                                      # everything
 ```
+
+The Hub's viewer table (`metadata.jsonl`) has every `events.parquet` column and each event's four plots; with the
+`datasets` library: `datasets.load_dataset(R, split="train")`.
 
 ## Sources
 
