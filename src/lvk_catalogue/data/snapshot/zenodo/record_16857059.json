@@ -1,0 +1,81 @@
+{
+ "id": 16857060,
+ "doi": "10.5281/zenodo.16857060",
+ "title": "GWTC-4.0: Glitch modelling for events",
+ "version": "v1",
+ "publication_date": "2025-08-20",
+ "files": [
+  {
+   "key": "H-H1_HOFT_C00_AR_BAYESWAVE_S00-1375387648-4096.gwf",
+   "size": 1019679476,
+   "checksum": "md5:7aa7909db7e30f243e01854b57ead3db",
+   "url": "https://zenodo.org/api/records/16857060/files/H-H1_HOFT_C00_AR_BAYESWAVE_S00-1375387648-4096.gwf/content"
+  },
+  {
+   "key": "H-H1_HOFT_C00_AR_BAYESWAVE_S00-1387200512-4096.gwf",
+   "size": 1019646006,
+   "checksum": "md5:6035d118285180cbabb0f90a04b1a5b8",
+   "url": "https://zenodo.org/api/records/16857060/files/H-H1_HOFT_C00_AR_BAYESWAVE_S00-1387200512-4096.gwf/content"
+  },
+  {
+   "key": "H-H1_HOFT_C00_BAYESWAVE_S00-1370046464-4096.gwf",
+   "size": 1019800498,
+   "checksum": "md5:6ff6ffac4ce474856b60b443303d8515",
+   "url": "https://zenodo.org/api/records/16857060/files/H-H1_HOFT_C00_BAYESWAVE_S00-1370046464-4096.gwf/content"
+  },
+  {
+   "key": "H-H1_HOFT_C00_BAYESWAVE_S00-1372766208-4096.gwf",
+   "size": 1024421287,
+   "checksum": "md5:11aeb6c91c2880f4155d668d785950d8",
+   "url": "https://zenodo.org/api/records/16857060/files/H-H1_HOFT_C00_BAYESWAVE_S00-1372766208-4096.gwf/content"
+  },
+  {
+   "key": "H-H1_HOFT_C00_BAYESWAVE_S00-1372827648-4096.gwf",
+   "size": 1024598296,
+   "checksum": "md5:2caee88ffb1b187415c018cc337b5057",
+   "url": "https://zenodo.org/api/records/16857060/files/H-H1_HOFT_C00_BAYESWAVE_S00-1372827648-4096.gwf/content"
+  },
+  {
+   "key": "H-H1_HOFT_C00_BAYESWAVE_S00-1383968768-4096.gwf",
+   "size": 1021071833,
+   "checksum": "md5:0a8e39d8799626a024fc80014d22c087",
+   "url": "https://zenodo.org/api/records/16857060/files/H-H1_HOFT_C00_BAYESWAVE_S00-1383968768-4096.gwf/content"
+  },
+  {
+   "key": "H-H1_HOFT_C00_BAYESWAVE_S00-1384333312-4096.gwf",
+   "size": 1021023245,
+   "checksum": "md5:a2d2a8d6c52c712a543e5cfdb6ba69d2",
+   "url": "https://zenodo.org/api/records/16857060/files/H-H1_HOFT_C00_BAYESWAVE_S00-1384333312-4096.gwf/content"
+  },
+  {
+   "key": "H-H1_HOFT_C00_BAYESWAVE_S00-1384779776-4096.gwf",
+   "size": 1021306652,
+   "checksum": "md5:529c2533ac514335e87bdd47c8c6b7fa",
+   "url": "https://zenodo.org/api/records/16857060/files/H-H1_HOFT_C00_BAYESWAVE_S00-1384779776-4096.gwf/content"
+  },
+  {
+   "key": "H-H1_HOFT_C00_BAYESWAVE_S00-1387335680-4096.gwf",
+   "size": 1019772776,
+   "checksum": "md5:c65bc81b0331a7ea9697bde5afd0ecff",
+   "url": "https://zenodo.org/api/records/16857060/files/H-H1_HOFT_C00_BAYESWAVE_S00-1387335680-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_C00_BAYESWAVE_S00-1376497664-4096.gwf",
+   "size": 1025971062,
+   "checksum": "md5:585126e53e33952517b580e60bf4f4a5",
+   "url": "https://zenodo.org/api/records/16857060/files/L-L1_HOFT_C00_BAYESWAVE_S00-1376497664-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_C00_BAYESWAVE_S00-1383911424-4096.gwf",
+   "size": 1016537099,
+   "checksum": "md5:6e1417b65a3280d11aaa61df8564236e",
+   "url": "https://zenodo.org/api/records/16857060/files/L-L1_HOFT_C00_BAYESWAVE_S00-1383911424-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_C00_BAYESWAVE_S00-1385279488-4096.gwf",
+   "size": 1016442222,
+   "checksum": "md5:0a88d69d2584d136930fb01c2d66d09f",
+   "url": "https://zenodo.org/api/records/16857060/files/L-L1_HOFT_C00_BAYESWAVE_S00-1385279488-4096.gwf/content"
+  }
+ ]
+}

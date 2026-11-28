@@ -1,0 +1,993 @@
+{
+ "id": 6513631,
+ "doi": "10.5281/zenodo.6513631",
+ "title": "GWTC-2.1: Deep Extended Catalog of Compact Binary Coalescences Observed by LIGO and Virgo During the First Half of the Third Observing Run - Parameter Estimation Data Release",
+ "version": "v2",
+ "publication_date": "2022-05-11",
+ "files": [
+  {
+   "key": "IGWN-GWTC2p1-v2-GW150914_095045_PEDataRelease_mixed_cosmo.h5",
+   "size": 134283070,
+   "checksum": "md5:7afda649d1f4e62a3753bfd8a95b8aaa",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW150914_095045_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW150914_095045_PEDataRelease_mixed_nocosmo.h5",
+   "size": 286654048,
+   "checksum": "md5:f0e0436739c6f667d4331b275de17e94",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW150914_095045_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW150914_095045_PEDataRelease_skymap_stats.txt",
+   "size": 480,
+   "checksum": "md5:22fe6c66b9f0ef10b27b94148f4ba306",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW150914_095045_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW151012_095443_PEDataRelease_mixed_cosmo.h5",
+   "size": 75039324,
+   "checksum": "md5:b9e14afc57f8b1211051f8a9fb9b4092",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW151012_095443_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW151012_095443_PEDataRelease_mixed_nocosmo.h5",
+   "size": 193445848,
+   "checksum": "md5:a203b8dc36c049c62ae4ddf6a4a397cd",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW151012_095443_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW151012_095443_PEDataRelease_skymap_stats.txt",
+   "size": 480,
+   "checksum": "md5:68370d0f11cb6389a3bc51b672a8faf0",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW151012_095443_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW151226_033853_PEDataRelease_mixed_cosmo.h5",
+   "size": 225713479,
+   "checksum": "md5:28f68210c10684ce766afc2687c30fa5",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW151226_033853_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW151226_033853_PEDataRelease_mixed_nocosmo.h5",
+   "size": 429949344,
+   "checksum": "md5:5b04f5ecad7baeb653f737361a1d8a86",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW151226_033853_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW151226_033853_PEDataRelease_skymap_stats.txt",
+   "size": 488,
+   "checksum": "md5:82ec7bc1c400618ec12bf5b8ab44fd77",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW151226_033853_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170104_101158_PEDataRelease_mixed_cosmo.h5",
+   "size": 87040953,
+   "checksum": "md5:30db930b5e63c0e2551cde163ccf58c5",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170104_101158_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170104_101158_PEDataRelease_mixed_nocosmo.h5",
+   "size": 282381128,
+   "checksum": "md5:7cb98cdff8c08f33c7b3c90f7880db37",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170104_101158_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170104_101158_PEDataRelease_skymap_stats.txt",
+   "size": 480,
+   "checksum": "md5:0bbeab38c8a4a2d15a31a70b73cefa69",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170104_101158_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170608_020116_PEDataRelease_mixed_cosmo.h5",
+   "size": 202728926,
+   "checksum": "md5:cb9d5df65a1630222e699c66dfc5a828",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170608_020116_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170608_020116_PEDataRelease_mixed_nocosmo.h5",
+   "size": 383121794,
+   "checksum": "md5:ee94ab244525300b7899f9b158365cd5",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170608_020116_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170608_020116_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:b7d84d907ed0bf4283426b76e68f9871",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170608_020116_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170729_185629_PEDataRelease_mixed_cosmo.h5",
+   "size": 51777376,
+   "checksum": "md5:02ffa19ef0b96a1096cad7b792383a87",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170729_185629_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170729_185629_PEDataRelease_mixed_nocosmo.h5",
+   "size": 338348008,
+   "checksum": "md5:47f525263d23560730ad138be24515d4",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170729_185629_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170729_185629_PEDataRelease_skymap_stats.txt",
+   "size": 486,
+   "checksum": "md5:ab6b4f3dd82aeb7ef264fb0d069aa862",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170729_185629_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170809_082821_PEDataRelease_mixed_cosmo.h5",
+   "size": 112432447,
+   "checksum": "md5:6fe785fc205228b19a31f076e463fda9",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170809_082821_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170809_082821_PEDataRelease_mixed_nocosmo.h5",
+   "size": 347005608,
+   "checksum": "md5:1a3707cc6bc098628e706345b0ea74ed",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170809_082821_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170809_082821_PEDataRelease_skymap_stats.txt",
+   "size": 486,
+   "checksum": "md5:a011f1406f0272091f24ff7ad837fb72",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170809_082821_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170814_103043_PEDataRelease_mixed_cosmo.h5",
+   "size": 159158978,
+   "checksum": "md5:45cd35355f073ea856c8de54609d4402",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170814_103043_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170814_103043_PEDataRelease_mixed_nocosmo.h5",
+   "size": 508009968,
+   "checksum": "md5:75d3fcf027f903f5fe294651436d26bf",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170814_103043_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170814_103043_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:677ad3497f5128f132ea019d49df0a2c",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170814_103043_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170818_022509_PEDataRelease_mixed_cosmo.h5",
+   "size": 107619894,
+   "checksum": "md5:a3679d650bda0823125534314e7b0c96",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170818_022509_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170818_022509_PEDataRelease_mixed_nocosmo.h5",
+   "size": 472748744,
+   "checksum": "md5:64270ab914aa7016445860647f2f4327",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170818_022509_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170818_022509_PEDataRelease_skymap_stats.txt",
+   "size": 484,
+   "checksum": "md5:ca8280c4b0fdbfd4401dad5bf3bd5ee5",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170818_022509_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170823_131358_PEDataRelease_mixed_cosmo.h5",
+   "size": 47114332,
+   "checksum": "md5:c068d01b146c8a3684f3f7c5d8cbbb65",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170823_131358_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170823_131358_PEDataRelease_mixed_nocosmo.h5",
+   "size": 215129920,
+   "checksum": "md5:9780d34748f383bc4bb8abd90e74e191",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170823_131358_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW170823_131358_PEDataRelease_skymap_stats.txt",
+   "size": 481,
+   "checksum": "md5:343bd0b3efc9e13afa23e8ba9bb14af2",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW170823_131358_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190403_051519_PEDataRelease_mixed_cosmo.h5",
+   "size": 18602535,
+   "checksum": "md5:ec6213f8ee5388baf357bb2a372ceba3",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190403_051519_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190403_051519_PEDataRelease_mixed_nocosmo.h5",
+   "size": 303032432,
+   "checksum": "md5:fb24cd62c46ce755229bb344cdf7b535",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190403_051519_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190403_051519_PEDataRelease_skymap_stats.txt",
+   "size": 492,
+   "checksum": "md5:2b0c825169d34db441a44d3f517379de",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190403_051519_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190408_181802_PEDataRelease_mixed_cosmo.h5",
+   "size": 65869304,
+   "checksum": "md5:97275174105fffda160fdca45d2b949a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190408_181802_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190408_181802_PEDataRelease_mixed_nocosmo.h5",
+   "size": 401689304,
+   "checksum": "md5:11b0382c160c230c868c1ba255227dc3",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190408_181802_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190408_181802_PEDataRelease_skymap_stats.txt",
+   "size": 480,
+   "checksum": "md5:8390cb8c34b91dd01003812ac4e41730",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190408_181802_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190412_053044_PEDataRelease_mixed_cosmo.h5",
+   "size": 189113078,
+   "checksum": "md5:a4dfba44c7eec4e9b9fe27522760a0d4",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190412_053044_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190412_053044_PEDataRelease_mixed_nocosmo.h5",
+   "size": 582255088,
+   "checksum": "md5:58c9df829fa82a5936b7f0d81d58b4b6",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190412_053044_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190412_053044_PEDataRelease_skymap_stats.txt",
+   "size": 483,
+   "checksum": "md5:913e3e87afd9a219af5ecf5694f7d3d9",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190412_053044_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190413_052954_PEDataRelease_mixed_cosmo.h5",
+   "size": 59970435,
+   "checksum": "md5:517787ef8a4a2b42f56c6953ceeb3f11",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190413_052954_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190413_052954_PEDataRelease_mixed_nocosmo.h5",
+   "size": 505072696,
+   "checksum": "md5:92a9083801aefa4345605865573f901a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190413_052954_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190413_052954_PEDataRelease_skymap_stats.txt",
+   "size": 480,
+   "checksum": "md5:50294ca0d26d8c087607bff900aeab25",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190413_052954_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190413_134308_PEDataRelease_mixed_cosmo.h5",
+   "size": 52078867,
+   "checksum": "md5:cdda6001b2823c24e061bd51aec7a403",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190413_134308_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190413_134308_PEDataRelease_mixed_nocosmo.h5",
+   "size": 534181368,
+   "checksum": "md5:d8d625ac884e31d2afa67e7185ea60c0",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190413_134308_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190413_134308_PEDataRelease_skymap_stats.txt",
+   "size": 478,
+   "checksum": "md5:1c659d62b0a676087d6a9b95b35bc34d",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190413_134308_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190421_213856_PEDataRelease_mixed_cosmo.h5",
+   "size": 53969428,
+   "checksum": "md5:8af0cdb5f6980f9c3bce23198631d0dc",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190421_213856_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190421_213856_PEDataRelease_mixed_nocosmo.h5",
+   "size": 335148848,
+   "checksum": "md5:41a4492e3b7e194c4ab4d24b20f90959",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190421_213856_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190421_213856_PEDataRelease_skymap_stats.txt",
+   "size": 485,
+   "checksum": "md5:373723a745a479f06873d1a85604f096",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190421_213856_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190425_081805_PEDataRelease_mixed_cosmo.h5",
+   "size": 50890592,
+   "checksum": "md5:0287c036076b25fe69badaeabc03a3e6",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190425_081805_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190425_081805_PEDataRelease_mixed_nocosmo.h5",
+   "size": 45762144,
+   "checksum": "md5:f8faf5b65534804b1dc4c9bc63efde36",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190425_081805_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190425_081805_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:f233bb346bf9c7ba9b80d289e0f48856",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190425_081805_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190426_190642_PEDataRelease_mixed_cosmo.h5",
+   "size": 38083680,
+   "checksum": "md5:79dc5c65a69fe41efb4772fa31ab5d48",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190426_190642_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190426_190642_PEDataRelease_mixed_nocosmo.h5",
+   "size": 440560824,
+   "checksum": "md5:8a162e15ac25ccee795d6cc041b8ef61",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190426_190642_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190426_190642_PEDataRelease_skymap_stats.txt",
+   "size": 493,
+   "checksum": "md5:e6e6fd5ce11685dfc580a3ff214d3eb0",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190426_190642_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190503_185404_PEDataRelease_mixed_cosmo.h5",
+   "size": 83139260,
+   "checksum": "md5:990e0ecb81282628299c4ff5e3c27e61",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190503_185404_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190503_185404_PEDataRelease_mixed_nocosmo.h5",
+   "size": 479157080,
+   "checksum": "md5:04c02e20e3cfced6d9e5f4bdc85165c4",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190503_185404_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190503_185404_PEDataRelease_skymap_stats.txt",
+   "size": 481,
+   "checksum": "md5:98023a9ea633b070e7f3dac5feacd3ae",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190503_185404_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190512_180714_PEDataRelease_mixed_cosmo.h5",
+   "size": 91372590,
+   "checksum": "md5:ecf704ab08980be777358120f094a919",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190512_180714_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190512_180714_PEDataRelease_mixed_nocosmo.h5",
+   "size": 414807752,
+   "checksum": "md5:7d0f539ce60ba3d98d3b1b932fbe6c03",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190512_180714_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190512_180714_PEDataRelease_skymap_stats.txt",
+   "size": 486,
+   "checksum": "md5:63cd9a1fc2cb2d441f09cae24cc1d9af",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190512_180714_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190513_205428_PEDataRelease_mixed_cosmo.h5",
+   "size": 61687267,
+   "checksum": "md5:e67b5dd8751329a40aad3ed042a8936e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190513_205428_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190513_205428_PEDataRelease_mixed_nocosmo.h5",
+   "size": 414416128,
+   "checksum": "md5:6906da3e20fdbd390ee8564a554c502a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190513_205428_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190513_205428_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:f94b2cc59f4efbf28a29b7f33f6e2a4a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190513_205428_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190514_065416_PEDataRelease_mixed_cosmo.h5",
+   "size": 21713873,
+   "checksum": "md5:a362b3fed9752ba32196969a014df52c",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190514_065416_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190514_065416_PEDataRelease_mixed_nocosmo.h5",
+   "size": 196676504,
+   "checksum": "md5:a80397d83d97d4fe8ba1208f1bb8f5e8",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190514_065416_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190514_065416_PEDataRelease_skymap_stats.txt",
+   "size": 478,
+   "checksum": "md5:d21ad637184a6956fc5836d6b3f6fe8a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190514_065416_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190517_055101_PEDataRelease_mixed_cosmo.h5",
+   "size": 75609885,
+   "checksum": "md5:129a4483dd30718158494c76fcece549",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190517_055101_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190517_055101_PEDataRelease_mixed_nocosmo.h5",
+   "size": 463354360,
+   "checksum": "md5:fa713aa8cdf4467c3c4b9af46fc6a6b7",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190517_055101_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190517_055101_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:a3bca2085c2e2fd60281c4a1fda00ee4",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190517_055101_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190519_153544_PEDataRelease_mixed_cosmo.h5",
+   "size": 54066987,
+   "checksum": "md5:11bd2027d08efa5f5070327f54451053",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190519_153544_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190519_153544_PEDataRelease_mixed_nocosmo.h5",
+   "size": 291538272,
+   "checksum": "md5:ce75a83120e850bd145c9a080c4e33c3",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190519_153544_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190519_153544_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:530ca4276396c66082d5677f4d6b63ed",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190519_153544_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190521_030229_PEDataRelease_mixed_cosmo.h5",
+   "size": 98869272,
+   "checksum": "md5:1deb959cc9a8e0ac46e349e9a69446ae",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190521_030229_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190521_030229_PEDataRelease_mixed_nocosmo.h5",
+   "size": 261950056,
+   "checksum": "md5:e9400820a6ab597836997f044c543902",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190521_030229_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190521_030229_PEDataRelease_skymap_stats.txt",
+   "size": 488,
+   "checksum": "md5:d01f5c0b720574dfc6e0e687dc637b11",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190521_030229_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190521_074359_PEDataRelease_mixed_cosmo.h5",
+   "size": 93393261,
+   "checksum": "md5:74c545179919d63bfa1d483e93e655fc",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190521_074359_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190521_074359_PEDataRelease_mixed_nocosmo.h5",
+   "size": 298772256,
+   "checksum": "md5:7e2dbc147e4c8ab211aa1393586e4f9e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190521_074359_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190521_074359_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:023e105a1a7dae69379381a659d726b7",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190521_074359_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190527_092055_PEDataRelease_mixed_cosmo.h5",
+   "size": 35687370,
+   "checksum": "md5:84b745ed7ffeca92886bc19cffaafd0e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190527_092055_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190527_092055_PEDataRelease_mixed_nocosmo.h5",
+   "size": 215194984,
+   "checksum": "md5:281c151f07e20bfbf61b1e7a7fbb268e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190527_092055_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190527_092055_PEDataRelease_skymap_stats.txt",
+   "size": 478,
+   "checksum": "md5:52207d9b3e6b5734deabb156f9b1c0aa",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190527_092055_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190602_175927_PEDataRelease_mixed_cosmo.h5",
+   "size": 72966533,
+   "checksum": "md5:432e02c88129a4555f972abd8a5455c2",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190602_175927_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190602_175927_PEDataRelease_mixed_nocosmo.h5",
+   "size": 459003128,
+   "checksum": "md5:43ac5177a01862b79e134878e62d3c6e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190602_175927_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190602_175927_PEDataRelease_skymap_stats.txt",
+   "size": 488,
+   "checksum": "md5:fd4fe6c348e9829ab545050ac8332a49",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190602_175927_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190620_030421_PEDataRelease_mixed_cosmo.h5",
+   "size": 36306568,
+   "checksum": "md5:1ecd1dc4bfa7ea19b8c3f77049bb6dc9",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190620_030421_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190620_030421_PEDataRelease_mixed_nocosmo.h5",
+   "size": 203410640,
+   "checksum": "md5:33f25110b7086a386e5a3f4238462131",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190620_030421_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190620_030421_PEDataRelease_skymap_stats.txt",
+   "size": 478,
+   "checksum": "md5:3def5bb23c6bae59af12bc9d55cd8aa3",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190620_030421_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190630_185205_PEDataRelease_mixed_cosmo.h5",
+   "size": 85534183,
+   "checksum": "md5:3dc9f338052ea2fc81568acdaecc6424",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190630_185205_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190630_185205_PEDataRelease_mixed_nocosmo.h5",
+   "size": 266085488,
+   "checksum": "md5:de53f530f9d6bbcbab7903fc1462c1fd",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190630_185205_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190630_185205_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:4331d448f15d4000a4ce10db160be9b1",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190630_185205_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190701_203306_PEDataRelease_mixed_cosmo.h5",
+   "size": 73110328,
+   "checksum": "md5:501dd89448f2b3ffe782a6550248671e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190701_203306_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190701_203306_PEDataRelease_mixed_nocosmo.h5",
+   "size": 473988264,
+   "checksum": "md5:71b64a3796a8853a78fa60e0376fc03a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190701_203306_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190701_203306_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:1a92e7d64b5a72fe5714057170090b65",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190701_203306_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190706_222641_PEDataRelease_mixed_cosmo.h5",
+   "size": 28213767,
+   "checksum": "md5:b74f257eea293c3002ab8137a2054d5c",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190706_222641_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190706_222641_PEDataRelease_mixed_nocosmo.h5",
+   "size": 241253536,
+   "checksum": "md5:41698cc98b3a7764015b41a893eb908e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190706_222641_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190706_222641_PEDataRelease_skymap_stats.txt",
+   "size": 486,
+   "checksum": "md5:d2f12b9bd5b774aae465d0ecab5f8998",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190706_222641_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190707_093326_PEDataRelease_mixed_cosmo.h5",
+   "size": 178346855,
+   "checksum": "md5:b290486b7ef4d452f97f1fddc2cc54d0",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190707_093326_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190707_093326_PEDataRelease_mixed_nocosmo.h5",
+   "size": 434447216,
+   "checksum": "md5:d9fbb93c21bde485cd26f38190e24ad3",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190707_093326_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190707_093326_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:856ab6463eead539a96a7d965f867d21",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190707_093326_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190708_232457_PEDataRelease_mixed_cosmo.h5",
+   "size": 57037548,
+   "checksum": "md5:b4e5eaa8c8f4d156cd54ef9995dad189",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190708_232457_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190708_232457_PEDataRelease_mixed_nocosmo.h5",
+   "size": 136575920,
+   "checksum": "md5:2064a34c15ce2a983e3ff2ff64622963",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190708_232457_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190708_232457_PEDataRelease_skymap_stats.txt",
+   "size": 487,
+   "checksum": "md5:17b872823ae9ac93d8a9d35128d9264f",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190708_232457_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190719_215514_PEDataRelease_mixed_cosmo.h5",
+   "size": 37466682,
+   "checksum": "md5:a9a5a4ba660c2a20a5d72876d5ccc912",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190719_215514_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190719_215514_PEDataRelease_mixed_nocosmo.h5",
+   "size": 347669360,
+   "checksum": "md5:80fa386bd7ffd29550b90de830056ba5",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190719_215514_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190719_215514_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:afed544f3e6ad69940f9d282c9f5ecf6",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190719_215514_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190720_000836_PEDataRelease_mixed_cosmo.h5",
+   "size": 104463350,
+   "checksum": "md5:3f321216fecc3b547d936d9607973538",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190720_000836_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190720_000836_PEDataRelease_mixed_nocosmo.h5",
+   "size": 396827944,
+   "checksum": "md5:344c8870a0bf71f35f69d617117a1765",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190720_000836_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190720_000836_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:901ab79d738ea7ac7a0c19359972a201",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190720_000836_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190725_174728_PEDataRelease_mixed_cosmo.h5",
+   "size": 160911968,
+   "checksum": "md5:b17a8b8a1c037962915d5756b7f5e5fd",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190725_174728_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190725_174728_PEDataRelease_mixed_nocosmo.h5",
+   "size": 443661936,
+   "checksum": "md5:05b60e342b3f85372b469d3f7fd4a07e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190725_174728_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190725_174728_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:9b1499c494ca8451c5eef1701e501814",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190725_174728_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190727_060333_PEDataRelease_mixed_cosmo.h5",
+   "size": 51438690,
+   "checksum": "md5:6b32cb3632ed40e9a96f064c91f98fab",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190727_060333_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190727_060333_PEDataRelease_mixed_nocosmo.h5",
+   "size": 463951368,
+   "checksum": "md5:d7dc060eea8c0b86e1ce00983e740057",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190727_060333_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190727_060333_PEDataRelease_skymap_stats.txt",
+   "size": 478,
+   "checksum": "md5:3ac7fe3f09f591f8a1f5d361477d18ea",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190727_060333_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190728_064510_PEDataRelease_mixed_cosmo.h5",
+   "size": 27468984,
+   "checksum": "md5:25b5972795159977d430d84caade68ce",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190728_064510_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190728_064510_PEDataRelease_mixed_nocosmo.h5",
+   "size": 250414568,
+   "checksum": "md5:388c744e2b1b6b4784756f4b3aaed528",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190728_064510_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190728_064510_PEDataRelease_skymap_stats.txt",
+   "size": 477,
+   "checksum": "md5:195b7c30f632f692b634713c700e7540",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190728_064510_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190731_140936_PEDataRelease_mixed_cosmo.h5",
+   "size": 25452474,
+   "checksum": "md5:2084b68113066cc8fe5eacb5ebf10b2a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190731_140936_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190731_140936_PEDataRelease_mixed_nocosmo.h5",
+   "size": 175992008,
+   "checksum": "md5:7dd8a067bd02a04487060fc639fb7f27",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190731_140936_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190731_140936_PEDataRelease_skymap_stats.txt",
+   "size": 478,
+   "checksum": "md5:1a3e6b814d97c92f858750f97f0ac550",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190731_140936_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190803_022701_PEDataRelease_mixed_cosmo.h5",
+   "size": 45788874,
+   "checksum": "md5:308dd5fbca8754009dad1dea9c75bd48",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190803_022701_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190803_022701_PEDataRelease_mixed_nocosmo.h5",
+   "size": 311057592,
+   "checksum": "md5:5d001778a679b1a8f2c608b7abbebe38",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190803_022701_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190803_022701_PEDataRelease_skymap_stats.txt",
+   "size": 480,
+   "checksum": "md5:f9254c7177faa8d9fd81016c22a46ff6",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190803_022701_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190805_211137_PEDataRelease_mixed_cosmo.h5",
+   "size": 21293805,
+   "checksum": "md5:b4fe79a16a8c7ffd177d1c4ba093fecc",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190805_211137_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190805_211137_PEDataRelease_mixed_nocosmo.h5",
+   "size": 335235368,
+   "checksum": "md5:48f54be02ce96a88289f9b993f6f169b",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190805_211137_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190805_211137_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:cdf773810e9eed2e0a515c03b9855447",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190805_211137_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190814_211039_PEDataRelease_mixed_cosmo.h5",
+   "size": 167336282,
+   "checksum": "md5:0231d2a2338fd8f042887280a2ad4a6a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190814_211039_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190814_211039_PEDataRelease_mixed_nocosmo.h5",
+   "size": 332620480,
+   "checksum": "md5:cddf95a9932df3b2c0b72ad557e79dd3",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190814_211039_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190814_211039_PEDataRelease_skymap_stats.txt",
+   "size": 488,
+   "checksum": "md5:69a0757bf5939850a8dee86eedc2b625",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190814_211039_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190828_063405_PEDataRelease_mixed_cosmo.h5",
+   "size": 225016368,
+   "checksum": "md5:b5b4653f110877e1b2a90958b1a8785d",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190828_063405_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190828_063405_PEDataRelease_mixed_nocosmo.h5",
+   "size": 407659576,
+   "checksum": "md5:91bca9807b25fd563ea15d4fd29a9131",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190828_063405_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190828_063405_PEDataRelease_skymap_stats.txt",
+   "size": 489,
+   "checksum": "md5:649eaa571a8a97153e03ccdcb791bd94",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190828_063405_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190828_065509_PEDataRelease_mixed_cosmo.h5",
+   "size": 144553845,
+   "checksum": "md5:e57f1c20a186f305d7e5eca3bc89cb9e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190828_065509_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190828_065509_PEDataRelease_mixed_nocosmo.h5",
+   "size": 531303360,
+   "checksum": "md5:8a78deb714c9271d63c9f87d2f62301e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190828_065509_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190828_065509_PEDataRelease_skymap_stats.txt",
+   "size": 477,
+   "checksum": "md5:2dcb02f2d3ad1f4754c948f73c049321",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190828_065509_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190910_112807_PEDataRelease_mixed_cosmo.h5",
+   "size": 59877724,
+   "checksum": "md5:af2f4d27a7bb65f3f142a814a42141a0",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190910_112807_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190910_112807_PEDataRelease_mixed_nocosmo.h5",
+   "size": 217312056,
+   "checksum": "md5:b94149ed8b1636385a45f2282c3f9671",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190910_112807_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190910_112807_PEDataRelease_skymap_stats.txt",
+   "size": 477,
+   "checksum": "md5:c1722011d7b4be569fa72f6fe208522c",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190910_112807_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190915_235702_PEDataRelease_mixed_cosmo.h5",
+   "size": 67663403,
+   "checksum": "md5:ae30876755187acd8310ca754eb46052",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190915_235702_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190915_235702_PEDataRelease_mixed_nocosmo.h5",
+   "size": 299057072,
+   "checksum": "md5:a1b4d4257abbd9ac861fdc76d349c4c8",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190915_235702_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190915_235702_PEDataRelease_skymap_stats.txt",
+   "size": 481,
+   "checksum": "md5:0e3432da77346d06fcf5f3c804c652ab",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190915_235702_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190916_200658_PEDataRelease_mixed_cosmo.h5",
+   "size": 23740163,
+   "checksum": "md5:78a5868e8bc897aed4d0be93faa0f597",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190916_200658_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190916_200658_PEDataRelease_mixed_nocosmo.h5",
+   "size": 209592024,
+   "checksum": "md5:aa9c6cdd06523b2dc78eee428fee96a9",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190916_200658_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190916_200658_PEDataRelease_skymap_stats.txt",
+   "size": 499,
+   "checksum": "md5:818ddbbfab4ede88fd5314397f0fb81a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190916_200658_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190917_114630_PEDataRelease_mixed_cosmo.h5",
+   "size": 31758100,
+   "checksum": "md5:b557b5acb337bc6ab6335256fb5e9e0c",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190917_114630_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190917_114630_PEDataRelease_mixed_nocosmo.h5",
+   "size": 80695736,
+   "checksum": "md5:b80cbbb1325bdb458a197e47fe3e2e5c",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190917_114630_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190917_114630_PEDataRelease_skymap_stats.txt",
+   "size": 480,
+   "checksum": "md5:ca3813d486f5eb4e422c158d07cad6b2",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190917_114630_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190924_021846_PEDataRelease_mixed_cosmo.h5",
+   "size": 64845102,
+   "checksum": "md5:5ce4685a4b6a6401aff9933e68a66f4a",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190924_021846_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190924_021846_PEDataRelease_mixed_nocosmo.h5",
+   "size": 155935416,
+   "checksum": "md5:26488231313495909354b1886199c60f",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190924_021846_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190924_021846_PEDataRelease_skymap_stats.txt",
+   "size": 487,
+   "checksum": "md5:e20f9b14fcd9526a99646c2641a5df23",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190924_021846_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190925_232845_PEDataRelease_mixed_cosmo.h5",
+   "size": 93682104,
+   "checksum": "md5:d07c71d05e47b27f23b7acd2267d3047",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190925_232845_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190925_232845_PEDataRelease_mixed_nocosmo.h5",
+   "size": 278544624,
+   "checksum": "md5:9e03629caab8e2f44ebaf61e99724184",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190925_232845_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190925_232845_PEDataRelease_skymap_stats.txt",
+   "size": 499,
+   "checksum": "md5:21b38acd869737f0539d9e1e142dd04b",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190925_232845_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190926_050336_PEDataRelease_mixed_cosmo.h5",
+   "size": 41893833,
+   "checksum": "md5:90b3e169261c8fdddf3303149236134e",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190926_050336_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190926_050336_PEDataRelease_mixed_nocosmo.h5",
+   "size": 465455800,
+   "checksum": "md5:f7d95846c8192b2f6d40a5d1c1dd5fc2",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190926_050336_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190926_050336_PEDataRelease_skymap_stats.txt",
+   "size": 487,
+   "checksum": "md5:def7507d73739e32556182c3eb0afecb",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190926_050336_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190929_012149_PEDataRelease_mixed_cosmo.h5",
+   "size": 65745165,
+   "checksum": "md5:15875069efc8c1371aeaa8f58d149f76",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190929_012149_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190929_012149_PEDataRelease_mixed_nocosmo.h5",
+   "size": 435633976,
+   "checksum": "md5:1b66d842281c4b516faaf23455dbae2b",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190929_012149_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190929_012149_PEDataRelease_skymap_stats.txt",
+   "size": 479,
+   "checksum": "md5:692d54d69f3ade0ed6423c1ffd6e398b",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190929_012149_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190930_133541_PEDataRelease_mixed_cosmo.h5",
+   "size": 90736897,
+   "checksum": "md5:547416b6b80153c7fbf4fa0d863421d4",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190930_133541_PEDataRelease_mixed_cosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190930_133541_PEDataRelease_mixed_nocosmo.h5",
+   "size": 212608488,
+   "checksum": "md5:9ee67863c5b60adf1288ede818a1cc01",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190930_133541_PEDataRelease_mixed_nocosmo.h5/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-GW190930_133541_PEDataRelease_skymap_stats.txt",
+   "size": 480,
+   "checksum": "md5:3ac4bc277f0a124629339dfe3c1c82cd",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-GW190930_133541_PEDataRelease_skymap_stats.txt/content"
+  },
+  {
+   "key": "IGWN-GWTC2p1-v2-PESkyMaps.tar.gz",
+   "size": 87364125,
+   "checksum": "md5:9c849ace957e829f35218db09fa6d5be",
+   "url": "https://zenodo.org/api/records/6513631/files/IGWN-GWTC2p1-v2-PESkyMaps.tar.gz/content"
+  },
+  {
+   "key": "PEDataReleaseExample.ipynb",
+   "size": 2173115,
+   "checksum": "md5:c5138e55fa79722873a760920be948c2",
+   "url": "https://zenodo.org/api/records/6513631/files/PEDataReleaseExample.ipynb/content"
+  }
+ ]
+}

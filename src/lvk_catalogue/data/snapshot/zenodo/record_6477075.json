@@ -1,0 +1,63 @@
+{
+ "id": 6477076,
+ "doi": "10.5281/zenodo.6477076",
+ "title": "GWTC-2.1: Deep Extended Catalog of Compact Binary Coalescences Observed by LIGO and Virgo During the First Half of the Third Observing Run - Glitch modelling for events",
+ "version": null,
+ "publication_date": "2022-04-22",
+ "files": [
+  {
+   "key": "Glitch_model_for_GWTC-2.1.html",
+   "size": 781831,
+   "checksum": "md5:f548029c41682254f586c1390fbae95c",
+   "url": "https://zenodo.org/api/records/6477076/files/Glitch_model_for_GWTC-2.1.html/content"
+  },
+  {
+   "key": "Glitch_model_for_GWTC-2.1.ipynb",
+   "size": 501283,
+   "checksum": "md5:dcfb6704be87dc2e7583c89051d5ea30",
+   "url": "https://zenodo.org/api/records/6477076/files/Glitch_model_for_GWTC-2.1.ipynb/content"
+  },
+  {
+   "key": "L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1239195648-4096.gwf",
+   "size": 1610626244,
+   "checksum": "md5:00c48f3b0a213babaccfd4d8ed3f058a",
+   "url": "https://zenodo.org/api/records/6477076/files/L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1239195648-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1240211456-4096.gwf",
+   "size": 1610626244,
+   "checksum": "md5:c3f8906a9dd9b2e048a45cb731cefe3d",
+   "url": "https://zenodo.org/api/records/6477076/files/L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1240211456-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1240944640-4096.gwf",
+   "size": 1610626244,
+   "checksum": "md5:1a0c9e223a46c4575d9f7d4c149dd1cd",
+   "url": "https://zenodo.org/api/records/6477076/files/L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1240944640-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1241812992-4096.gwf",
+   "size": 1610626244,
+   "checksum": "md5:962233a11d3b661d62784144e70c9bd0",
+   "url": "https://zenodo.org/api/records/6477076/files/L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1241812992-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1241849856-2591.gwf",
+   "size": 1018836164,
+   "checksum": "md5:a53c88f43679a81a8ffd2e587d5ea946",
+   "url": "https://zenodo.org/api/records/6477076/files/L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1241849856-2591.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1246048256-4096.gwf",
+   "size": 1610626244,
+   "checksum": "md5:a727ce2aeb59f7666ca5d7e7efd0d72e",
+   "url": "https://zenodo.org/api/records/6477076/files/L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1246048256-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1253322752-4096.gwf",
+   "size": 1610626244,
+   "checksum": "md5:0af2537c0824a6ef66e1437b0c030683",
+   "url": "https://zenodo.org/api/records/6477076/files/L-L1_HOFT_CLEAN_SUB60HZ_C01_T1700406_v4-1253322752-4096.gwf/content"
+  }
+ ]
+}

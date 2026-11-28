@@ -1,0 +1,135 @@
+{
+ "id": 20348006,
+ "doi": "10.5281/zenodo.20348006",
+ "title": "GWTC-5.0: Parameter estimation data release (Part 2 of 2)",
+ "version": null,
+ "publication_date": "2026-05-26",
+ "files": [
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW241201_055758-combined_PEDataRelease.hdf5",
+   "size": 253799108,
+   "checksum": "md5:21eccd07e07ad55f15a59bea92fc5d0c",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW241201_055758-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW241210_060606-combined_PEDataRelease.hdf5",
+   "size": 331836704,
+   "checksum": "md5:14ba29f53301486bece3a297cf062e94",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW241210_060606-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW241210_120900-combined_PEDataRelease.hdf5",
+   "size": 173545500,
+   "checksum": "md5:99a5392695550824561cacf89094c0d4",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW241210_120900-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW241225_042553-combined_PEDataRelease.hdf5",
+   "size": 204698344,
+   "checksum": "md5:96d3c5d49d3876babce40fdc3a06c565",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW241225_042553-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW241225_082815-combined_PEDataRelease.hdf5",
+   "size": 252309884,
+   "checksum": "md5:43a3a0f36e7212131039b7e806e7b189",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW241225_082815-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW241229_155844-combined_PEDataRelease.hdf5",
+   "size": 208635964,
+   "checksum": "md5:254d9593898315151d2dd99c5310e40f",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW241229_155844-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW241230_084504-combined_PEDataRelease.hdf5",
+   "size": 160549876,
+   "checksum": "md5:248f6aa86c41aabe58e4a1ec3289596d",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW241230_084504-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW241230_233618-combined_PEDataRelease.hdf5",
+   "size": 357691108,
+   "checksum": "md5:93ddf0bc482d9ab7f1fb857cc5969005",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW241230_233618-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW241231_054133-combined_PEDataRelease.hdf5",
+   "size": 436653664,
+   "checksum": "md5:0378341e35688c394ee0f8f0b9749e0c",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW241231_054133-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250101_011205-combined_PEDataRelease.hdf5",
+   "size": 486514224,
+   "checksum": "md5:8d130c93b813682cff19f083b660000d",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250101_011205-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250104_015122-combined_PEDataRelease.hdf5",
+   "size": 221028524,
+   "checksum": "md5:b112f279a582a0c7a3587ff9fc3e5afc",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250104_015122-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250108_152221-combined_PEDataRelease.hdf5",
+   "size": 274199980,
+   "checksum": "md5:42e2060a23d0694eb212f60f94c6cfa0",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250108_152221-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250109_010541-combined_PEDataRelease.hdf5",
+   "size": 507508740,
+   "checksum": "md5:e3c6d6644de5a8ab1770a7f2d4e1d11f",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250109_010541-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250109_074552-combined_PEDataRelease.hdf5",
+   "size": 170071532,
+   "checksum": "md5:1a07a34fd480bf6ccc3b852ab0857d8c",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250109_074552-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250114_082203-combined_PEDataRelease.hdf5",
+   "size": 1735932504,
+   "checksum": "md5:c19521744221e3117e799739b672f9b0",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250114_082203-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250116_015318-combined_PEDataRelease.hdf5",
+   "size": 153897552,
+   "checksum": "md5:47f6e737709b4cf88548dd885ddf3026",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250116_015318-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250118_023225-combined_PEDataRelease.hdf5",
+   "size": 248098780,
+   "checksum": "md5:6f7247404942702c1db5e0af80a6f67c",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250118_023225-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250118_055802-combined_PEDataRelease.hdf5",
+   "size": 761426984,
+   "checksum": "md5:2e092ced095294d7910b65bdf7215b7a",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250118_055802-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250118_170523-combined_PEDataRelease.hdf5",
+   "size": 248777060,
+   "checksum": "md5:5d1f1146004e7b437ebba33ec3f5fbf2",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250118_170523-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250119_025138-combined_PEDataRelease.hdf5",
+   "size": 418169812,
+   "checksum": "md5:3ba41a66fd5bce528b7fc982f9374651",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250119_025138-combined_PEDataRelease.hdf5/content"
+  },
+  {
+   "key": "IGWN-GWTC5p0-29ebe06b7_25-GW250119_190238-combined_PEDataRelease.hdf5",
+   "size": 1351276824,
+   "checksum": "md5:33638594bcbb8ecf30588fa627804f1e",
+   "url": "https://zenodo.org/api/records/20348006/files/IGWN-GWTC5p0-29ebe06b7_25-GW250119_190238-combined_PEDataRelease.hdf5/content"
+  }
+ ]
+}
