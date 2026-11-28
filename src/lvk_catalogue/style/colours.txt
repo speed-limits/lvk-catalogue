@@ -1,0 +1,11 @@
+# The paper's colour map: one role -> one colour, used by every figure (speedlimit.plotting.C).
+# Follows the house figure rules (style/FIGURES.md): orange for our main result, pink/purple for comparisons,
+# light blue for data, black (dashed) for truth / reference values, grey for published reference posteriors.
+main:        #ff6600   # our result (the run a figure is about)
+comparison:  #c2187a   # a second method / model of ours
+comparison2: #6a3d9a   # a third
+reference:   #808080   # published reference posteriors (bilby, GWTC-1, LVK), drawn filled / grey
+data:        #6baed6   # strain / data
+truth:       #000000   # truth or reference value, dashed
+rtx:         #ff6600   # RTX 4500 Ada in timing figures
+a100:        #6a3d9a   # A100 in timing figures
