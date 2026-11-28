@@ -106,42 +106,45 @@ EXPECTED_CLASSES = {"BBH": 273, "BNS": 2, "NSBH": 8}
 # 4 kHz files' Nyquist frequency, where GWOSC's decimation filter is off by a few percent). This package takes 16 kHz for
 # every GWOSC detector anyway.
 
-# The LVK analysis followed per NS event: the one speed-limit's NS catalogue pass compares with (speed-limit
-# results/catalogue_ns/README.md, PI decisions D1, D5, D7 of 2026-11-11; make_configs_tidal.py, make_configs_xphm.py):
-#  - route "xphm": the LVK analysed it only with BBH models: its IMRPhenomXPHM analysis, config exactly as a BBH's
-#    (GW190814, GW190917, GW200210; flag ns_pass_xphm);
-#  - route "tidal": the nearest tidal analysis: NRTidal low-spin for the BNSs (D1; flag lvk_nrtidal_v1), the LVK's
-#    low-spin IMRPhenomNSBH for the NSBHs (D5).
-# Every NS event has a precedent there; the fallback rule for a future event without one would be GWOSC's preferred
-# analysis (pe.default_analysis), as for the BBHs.
+# Which LVK analysis each event folder holds (a curation rule of this dataset; one analysis per event):
+#  - default (BBHs, and NS events the LVK analysed only with BBH models): GWOSC's preferred analysis if it carries
+#    PSDs; for GWTC-2.1/3's "Mixed" samples (no PSDs of their own), the IMRPhenomXPHM analysis (pe.default_analysis).
+#    This gives IMRPhenomXPHM for every BBH: C01:IMRPhenomXPHM (GWTC-2.1/3), C00:IMRPhenomXPHM-SpinTaylor (GWTC-4.1/5.0).
+#  - NS events with a tidal LVK analysis: the low-spin tidal analysis (NRTidal for the BNSs, IMRPhenomNSBH for the NSBHs),
+#    from the release that holds it with its PSDs (GWTC-1 for GW170817; the discovery release where the catalogue file
+#    has no PSDs or no such analysis). Low spin, because those are the analyses with astrophysically expected NS spins;
+#    the same choices as the speed-limit project's NS catalogue pass (results/catalogue_ns/README.md, decisions D1, D5).
 GWTC1 = "https://dcc.ligo.org/public/0157/P1800370/005/GW170817_GWTC-1.hdf5"
 GWTC1_PSD_GW170817 = "https://dcc.ligo.org/public/0158/P1900011/001/GWTC1_GW170817_PSDs.dat"
 GWTC1_CAL_GW170817 = "https://dcc.ligo.org/public/0158/P1900040/001/GWTC1_GW170817_CalEnv.tar.gz"
 T1700406_GW170817 = "https://dcc.ligo.org/public/0144/T1700406/003/L-L1_CLEANED_HOFT_C02_T1700406_v3-1187008667-4096.gwf"
 NS_ANALYSIS = {
-    "GW170817": dict(route="tidal", release="GWTC-1", source="LIGO-P1800370 (GWTC-1)", url=GWTC1, md5=None,
-                     analysis="IMRPhenomPv2NRT_lowSpin_posterior", waveform="IMRPhenomD_NRTidalv2",
-                     flags=["lvk_nrtidal_v1: the LVK analysis is IMRPhenomPv2_NRTidal (NRTidal v1, precessing spins); ours IMRPhenomD_NRTidalv2 (aligned)",
-                            "lvk_sky_fixed: the LVK fixed the sky at NGC 4993 (GWTC-1); so does this analysis"]),
-    "GW190425_081805": dict(route="tidal", release="discovery", source="LIGO-P2000026 (discovery paper)",
-                            url="https://dcc.ligo.org/public/0165/P2000026/002/posterior_samples.h5", md5=None,
-                            analysis="PhenomDNRT-LS", waveform="IMRPhenomD_NRTidalv2",
-                            flags=["lvk_nrtidal_v1: the LVK analysis is IMRPhenomD_NRTidal (NRTidal v1); ours IMRPhenomD_NRTidalv2"]),
-    "GW190814_211039": dict(route="xphm"),
-    "GW190917_114630": dict(route="xphm"),
-    "GW200210_092254": dict(route="xphm"),
-    "GW191219_163120": dict(route="tidal", analysis="C01:IMRPhenomNSBH:LowSpin", waveform="IMRPhenomNSBH", flags=[]),
-    "GW200105_162426": dict(route="tidal", release="discovery", source="LIGO-P2100143 (discovery paper)",
+    "GW170817": dict(release="GWTC-1", source="LIGO-P1800370 (GWTC-1)", url=GWTC1, md5=None,
+                     analysis="IMRPhenomPv2NRT_lowSpin_posterior",
+                     why="GWTC-1's low-spin IMRPhenomPv2_NRTidal analysis (GW170817 is not in the GWTC-2.1 release)"),
+    "GW190425_081805": dict(release="discovery", source="LIGO-P2000026 (discovery paper)",
+                            url="https://dcc.ligo.org/public/0165/P2000026/002/posterior_samples.h5", md5=None, analysis="PhenomDNRT-LS",
+                            why="the discovery release's low-spin IMRPhenomD_NRTidal analysis (the GWTC-2.1 file has no PSDs, config or priors)"),
+    "GW190814_211039": dict(why="default rule: the LVK released only BBH-model analyses (IMRPhenomXPHM)"),
+    "GW190917_114630": dict(why="default rule: the LVK released only BBH-model analyses (IMRPhenomXPHM)"),
+    "GW200210_092254": dict(why="default rule: the LVK released only BBH-model analyses (IMRPhenomXPHM)"),
+    "GW191219_163120": dict(analysis="C01:IMRPhenomNSBH:LowSpin", why="GWTC-3's low-spin IMRPhenomNSBH analysis"),
+    "GW200105_162426": dict(release="discovery", source="LIGO-P2100143 (discovery paper)",
                             url="https://dcc.ligo.org/public/0175/P2100143/002/GW200105_162426_posterior_samples_v2.h5", md5=None,
-                            analysis="C01:PhenomNSBH_low_spin", waveform="IMRPhenomNSBH",
-                            flags=["marginal: GWTC-3 marginal candidate (p_astro 0.36); included (PI decision D7)"]),
-    "GW200115_042309": dict(route="tidal", analysis="C01:IMRPhenomNSBH:LowSpin", waveform="IMRPhenomNSBH",
-                            flags=["config_mismatch: the release's config_file says 128 s / 4096 Hz / 20-1792 Hz; the run's own copy "
-                                   "(meta_data/other/config_file) and meta_data say 64 s / 8192 Hz / 20-2048 Hz: the run's own is followed"]),
-    "GW230518_125908": dict(route="tidal", analysis="C00:IMRPhenomNSBH:LowSpin", waveform="IMRPhenomNSBH", flags=[]),
-    "GW230529_181500": dict(route="tidal", release="discovery", source="zenodo 10845779 (discovery paper)",
+                            analysis="C01:PhenomNSBH_low_spin",
+                            why="the discovery release's low-spin IMRPhenomNSBH analysis (GWTC-3 released only the high-spin one and no PSDs)"),
+    "GW200115_042309": dict(analysis="C01:IMRPhenomNSBH:LowSpin", why="GWTC-3's low-spin IMRPhenomNSBH analysis"),
+    "GW230518_125908": dict(analysis="C00:IMRPhenomNSBH:LowSpin", why="GWTC-4.1's low-spin IMRPhenomNSBH analysis"),
+    "GW230529_181500": dict(release="discovery", source="zenodo 10845779 (discovery paper)",
                             url="https://zenodo.org/api/records/10845779/files/posterior_samples.h5/content",
-                            md5="977a32b646fbdf72c9e525874cd7ddf2", doi="10.5281/zenodo.10845779",
-                            analysis="IMRPhenomNSBH", waveform="IMRPhenomNSBH", flags=[]),
+                            md5="977a32b646fbdf72c9e525874cd7ddf2", doi="10.5281/zenodo.10845779", analysis="IMRPhenomNSBH",
+                            why="the discovery release's IMRPhenomNSBH analysis (low NS spin; the GWTC-4.1 file has no PSDs for it)"),
 }
-SEARCH_MC_TIDAL = (0.8, 9.0)          # speed-limit's tidal pipeline: search bank M_c range (config "search_mc")
+
+
+def analysis_rule(event, cls):
+    """why the folder holds the analysis it holds (lvk_metadata.json why_this_analysis)"""
+    if event in NS_ANALYSIS:
+        return NS_ANALYSIS[event]["why"]
+    return ("default rule: GWOSC's preferred analysis if it carries PSDs, else the IMRPhenomXPHM analysis "
+            "(GWTC-2.1/3 'Mixed' samples have no PSDs of their own; read from the nocosmo file)")

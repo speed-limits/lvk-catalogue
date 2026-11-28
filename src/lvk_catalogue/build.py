@@ -2,7 +2,7 @@
 
     lvk-catalogue build [--events ...] [--out DIR]
 
-Per event (events/<event>/): config.json, strain/<IFO>.npz, psd/<IFO>.txt, calibration/<IFO>*.txt,
+Per event (events/<event>/): event.json, strain/<IFO>.npz, psd/<IFO>.txt, calibration/<IFO>*.txt,
 lvk_posterior.parquet, lvk_metadata.json. Then the index files (finalize): events.parquet / events.csv,
 metadata.jsonl (the viewer gallery, once plots exist), README.md (the dataset card) and SHA256SUMS.
 """
@@ -12,26 +12,22 @@ import subprocess
 from pathlib import Path
 
 from . import __version__
-from .config import chnorm, make_config, pe_channels
-from .config_tidal import make_config_tidal
+from .event import event_record
+from .lvk import analysis_settings, config_discrepancies, model_settings
+from .sources import analysis_rule
 from .select import select
 from .util import Log, dump, load, sha256
 
 PLOTS = ("posterior", "asd", "qtransform", "calibration")
 
 
-def strain_records(work, ev, analyses):
-    """det -> strain record (strain.fetch_cut) with npz path, version and channel check"""
-    pch = pe_channels(analyses)
+def strain_records(work, ev):
+    """det -> strain record (strain.fetch_cut) with its npz path"""
     out = {}
     for p in sorted((Path(work) / "strain" / ev).glob("*.json")):
         r = load(p)
-        d = r["detector"]
-        pe_ch = {chnorm(c) for c in pch.get(d, [])}
         r["npz"] = p.with_suffix(".npz")
-        r["version"] = "cleaned" if r["kind"] == "lvk_glitch_subtracted" else "gwosc"
-        r["channel_matches_pe"] = (chnorm(r["channel"]) in pe_ch) if (r.get("channel") and pe_ch) else None
-        out[d] = r
+        out[r["detector"]] = r
     return out
 
 
@@ -44,40 +40,39 @@ def copy(src, dst):
     tmp.replace(dst)
 
 
+def lvk_metadata(sel, a, analyses, S, meta, disc):
+    """lvk_metadata.json: the release's metadata of the analysis (pe.extract) + its settings as the release states them"""
+    T = a.get("tidal_inputs") or {}
+    return dict(meta, why_this_analysis=analysis_rule(sel["event"], sel["cls"]),
+                settings=dict({k: v for k, v in S.items() if k not in ("assumed",)}, assumed=S["assumed"], **model_settings(a, meta)),
+                config_discrepancies=disc,
+                **({"prior_samples_range": T["prior_sample_bounds"]} if T.get("prior_sample_bounds") else {}),
+                analyses_in_release=[{k: r.get(k) for k in ("analysis", "approximant", "nsamples", "sampler_ln_bayes_factor", "psd_ifos")}
+                                     for r in analyses])
+
+
 def build_event(e, work, out):
     ev = e["event"]
     W = Path(work) / "pe" / ev
     a = load(W / "analysis.json")
     analyses = load(W / "analyses.json")
-    st = strain_records(work, ev, analyses)
-    mism = ";".join(f"{d}:{chnorm(r['channel'])}" for d, r in sorted(st.items()) if r["channel_matches_pe"] is False)
-    if a.get("route") == "tidal":                     # NS events followed through a tidal analysis (config_tidal.py)
-        cfg, psd_files = make_config_tidal(e, a, W / "files", st)
-    else:
-        cfg, psd_files = make_config(ev, e, a, a["priors_analytic"], W / "files", st, mism,
-                                     gwtc1_dir=(W / "gwtc1") if (W / "gwtc1").exists() else None)
-        if e["cls"] != "BBH":                         # an NS event the LVK analysed only with BBH models (route "xphm")
-            cfg["ns_class"] = e["cls"]
-            cfg["flags"].append(f"ns_pass_xphm: GWOSC class {e['cls']} (m2_source < 3 Msun); the LVK analysed it with the BBH model "
-                                "followed here (no tides), as the BBH pass")
-    cfg["selection"] = e["selection"]
+    meta = load(W / "metadata.json")
+    S = analysis_settings(e, a)
+    disc = config_discrepancies(meta)
+    rec, files = event_record(e, a, S, strain_records(work, ev), analyses, W / "files",
+                              (W / "gwtc1") if (W / "gwtc1").exists() else None, disc)
     E = Path(out) / "events" / ev
-    if E.exists():                       # stale files of a detector no longer in the config
-        for p in list(E.glob("strain/*.npz")) + list(E.glob("psd/*.txt")) + list(E.glob("calibration/*.txt")):
-            if p.name.split(".")[0].split("_")[0] not in cfg["detectors"]:
+    if E.exists():                       # files no longer produced (a changed build): removed
+        keep = set(files) | {"event.json", "lvk_metadata.json", "lvk_posterior.parquet"}
+        for p in E.rglob("*"):
+            if p.is_file() and p.parent.name != "plots" and p.relative_to(E).as_posix() not in keep:
                 p.unlink()
-    for d in cfg["detectors"]:
-        copy(st[d]["npz"], E / "strain" / f"{d}.npz")
-        for stem, name in (("calibration", f"{d}.txt"), ("calibration_raw", f"{d}_raw.txt"),
-                           ("calibration_envelope", f"{d}_pesummary_envelope.txt")):
-            if (W / "files" / f"{stem}_{d}.txt").exists():
-                copy(W / "files" / f"{stem}_{d}.txt", E / "calibration" / name)
-    for rel, src in psd_files.items():
+    for rel, src in files.items():
         copy(src, E / rel)
     copy(W / "posterior.parquet", E / "lvk_posterior.parquet")
-    copy(W / "metadata.json", E / "lvk_metadata.json")
-    dump(cfg, E / "config.json")
-    return cfg
+    dump(lvk_metadata(e, a, analyses, S, meta, disc), E / "lvk_metadata.json")
+    dump(rec, E / "event.json")
+    return rec
 
 
 def run(S, log=None):
@@ -89,9 +84,9 @@ def run(S, log=None):
             nskip += 1
             continue
         try:
-            cfg = build_event(e, S.work, S.out)
-            if not cfg["runnable"]:
-                log(f"build {e['event']}: not runnable as is: {cfg['reasons']}")
+            rec = build_event(e, S.work, S.out)
+            if rec["notes"]:
+                log(f"build {e['event']}: notes " + ", ".join(n["code"] for n in rec["notes"]))
         except Exception as x:  # noqa: BLE001
             nf += 1
             log(f"build FAIL {e['event']}: {type(x).__name__}: {x}")
@@ -117,23 +112,23 @@ def code_version():
 
 def event_rows(out):
     rows = []
-    for p in sorted((Path(out) / "events").glob("*/config.json")):
-        c = json.loads(p.read_text())
+    for p in sorted((Path(out) / "events").glob("*/event.json")):
+        r = json.loads(p.read_text())
         md = json.loads((p.parent / "lvk_metadata.json").read_text())
-        ev = c["event"]
-        row = dict(event=ev, release=c["catalog"].replace("-confident", "").replace("-marginal", ""), catalog=c["catalog"],
-                   **{"class": c.get("ns_class", "BBH")}, selection=c.get("selection"), run=c["run"], gps=c["gps_gwosc"],
-                   trigger_time=c["trigger_time"], detectors=",".join(c["detectors"]), n_detectors=len(c["detectors"]),
-                   duration=c["duration"], post_trigger_duration=c["post_trigger_duration"],
-                   f_min=min(c["f_min"].values()), f_max=max(c["f_max"].values()), f_ref=c["f_ref"],
-                   **{f"strain_{d}": c["strain"][d]["kind"] if d in c["strain"] else None for d in ("H1", "L1", "V1")},
-                   lvk_release=c["lvk"]["release"], lvk_analysis=c["lvk"]["analysis"], lvk_file=md["file"],
-                   waveform=c.get("waveform"), lvk_doi=md.get("doi"), lvk_nsamples=c["lvk"]["nsamples"],
-                   lvk_sampling_frequency=c["lvk"]["sampling_frequency"], lvk_ln_bayes_factor=c["lvk"]["ln_bayes_factor"],
-                   network_snr_gwosc=c["network_snr_gwosc"],
-                   flags=";".join(f.split(":")[0] for f in c["flags"]), runnable=c["runnable"], folder=f"events/{ev}",
-                   **{f"{k}_plot": f"events/{ev}/plots/{k}.png" for k in PLOTS})
-        rows.append(row)
+        st = md["settings"]
+        ev = r["event"]
+        rows.append(dict(event=ev, gwosc_name=r["gwosc_name"], **{"class": r["class"]}, selection=r["selection"], release=r["release"],
+                         catalog=r["catalog"], run=r["run"], gps=r["gps_gwosc"], network_snr_gwosc=r["network_snr_gwosc"],
+                         p_astro=r["p_astro"], trigger_time=r["analysis_segment"]["trigger_time"],
+                         segment_start=r["analysis_segment"]["start"], duration=r["analysis_segment"]["duration"],
+                         detectors_lvk=",".join(r["detectors_lvk"]), detectors_with_strain=",".join(r["detectors_with_strain"]),
+                         **{f"strain_{d}": r["strain"][d]["kind"] if d in r["strain"] else None for d in ("H1", "L1", "V1")},
+                         lvk_f_min=min(st["f_min"].values()), lvk_f_max=max(st["f_max"].values()), lvk_f_ref=st["f_ref"],
+                         lvk_sampling_frequency=st["sampling_frequency"], lvk_approximant=st.get("approximant"),
+                         lvk_release=r["lvk"]["release"], lvk_analysis=r["lvk"]["analysis"], lvk_file=md["file"], lvk_doi=md.get("doi"),
+                         lvk_nsamples=md["nsamples"], lvk_ln_bayes_factor=md.get("ln_bayes_factor"),
+                         notes=";".join(sorted({n["code"] for n in r["notes"]})), folder=f"events/{ev}",
+                         **{f"{k}_plot": f"events/{ev}/plots/{k}.png" for k in PLOTS}))
     return rows
 
 
@@ -153,7 +148,8 @@ def finalize(S, log=print):
     if have_plots:
         with open(out / "metadata.jsonl", "w") as f:
             for r in rows:
-                f.write(json.dumps(dict(event=r["event"], release=r["release"], run=r["run"], detectors=r["detectors"],
+                f.write(json.dumps(dict(event=r["event"], **{"class": r["class"]}, release=r["release"], run=r["run"],
+                                        detectors=r["detectors_with_strain"],
                                         network_snr=r["network_snr_gwosc"],
                                         **{f"{k}_file_name": r[f"{k}_plot"] for k in PLOTS})) + "\n")
     elif (out / "metadata.jsonl").exists():

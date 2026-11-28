@@ -59,14 +59,14 @@ def pe_event(e, work, min_free_gb, keep_raw, expected):
             label = f"pe/discovery/{ev}/{f['source'].split(' (')[0].replace(' ', '_')}_posterior_samples.h5"
         recs = inspect(raw, ev, f["release"], f["key"], got["sha256"], label)
         pref = preferred_label(load(SNAPSHOT / "gwosc_events" / f"{ev}.json"))
-        if spec.get("route") == "tidal":
+        if "analysis" in spec:                              # named in sources.NS_ANALYSIS
             a = next((r for r in recs if r["analysis"] == spec["analysis"]), None)
         else:
             a = default_analysis(recs, pref)
         if a is None:
             raise RuntimeError(f"{ev}: no analysis to follow in {f['key']}")
-        pri = extract(raw, ev, f["release"], info, a["analysis"], d, extra=NS_EXTRA if spec.get("route") == "tidal" else ())
-        if spec.get("route") == "tidal":
+        pri = extract(raw, ev, f["release"], info, a["analysis"], d, extra=NS_EXTRA if "analysis" in spec else ())
+        if "analysis" in spec:                              # the run's own config copy, meta_data and prior ranges (lvk.analysis_settings)
             a = dict(a, tidal_inputs=tidal_inputs(raw, a["analysis"]))
     if ev in GWTC1_PSD_FALLBACK:
         url = GWTC1_PSD_FALLBACK[ev]
@@ -76,7 +76,7 @@ def pe_event(e, work, min_free_gb, keep_raw, expected):
         extra.append(dict(kind="gwtc1_psd", event=ev, url=url, bytes=g1["bytes"], sha256=g1["sha256"], md5=g1["md5"], md5_published=False))
         tmp.append(dat)
     dump(recs, d / "analyses.json")
-    dump(dict(a, priors_analytic=pri, preferred_label=pref, route=spec.get("route", "bbh")), d / "analysis.json")
+    dump(dict(a, priors_analytic=pri, preferred_label=pref), d / "analysis.json")
     done = dict(kind="pe", event=ev, url=f["url"], key=f["key"], release=f["release"], source=f.get("source"),
                 zenodo_record=f.get("zenodo_record"), doi=f.get("doi"), bytes=got["bytes"], sha256=got["sha256"], md5=got["md5"],
                 md5_published=bool(f.get("md5")), analysis=a["analysis"], download_seconds=got["seconds"], retries=got["retries"],
@@ -91,11 +91,10 @@ def pe_event(e, work, min_free_gb, keep_raw, expected):
 
 def plan_event(e, work):
     """the strain sources of an event: one per detector of its LVK analysis"""
-    from .config import settings
-    from .config_tidal import settings_tidal
+    from .lvk import analysis_settings
     a = load(Path(work) / "pe" / e["event"] / "analysis.json")
-    S = settings_tidal(e, a) if a.get("route") == "tidal" else settings(a, e["gps"])
-    return {d: plan_detector(e["event"], e["gps"], d, S["seg_start"], S["duration"]) for d in S["dets"]}
+    S = analysis_settings(e, a)
+    return {d: plan_detector(e["event"], e["gps"], d, S["start"], S["duration"]) for d in S["detectors"]}
 
 
 def strain_job(e, det, src, work, min_free_gb, keep_raw, expected):

@@ -260,7 +260,7 @@ def chosen(work, event):
     return load(d / "analysis.json"), d
 
 
-# ------------------------------------------------------------------------------------------- the NS events (tidal route)
+# ------------------------------------------------- the NS analyses named in sources.NS_ANALYSIS
 def dec(v):
     """speed-limit make_configs_tidal.dec: a dataset's first element, decoded"""
     v = v[()] if hasattr(v, "shape") else v
@@ -270,7 +270,7 @@ def dec(v):
 
 
 def tidal_inputs(path, analysis):
-    """what speed-limit's make_configs_tidal.py reads from the h5 file, so the config can be made offline: the run's
+    """the LVK settings of a named NS analysis that lvk.analysis_settings reads, kept so the build is offline: the run's
     own config copy (meta_data/other/config_file, else config_file/config), meta_data, analytic priors and the
     extremes of the released prior samples"""
     with h5py.File(path, "r") as h:

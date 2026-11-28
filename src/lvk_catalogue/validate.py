@@ -6,10 +6,11 @@ Checks, each reported per event and summarised:
   checksums     every file in SHA256SUMS exists with that sha256, and every file is listed
   counts        BBH events per (release, run) equal sources.EXPECTED_COUNTS and events per class sources.EXPECTED_CLASSES
                 (BBH 273, BNS 2, NSBH 8; only for a full build, not with --events / --class)
-  loads         every config.json / lvk_metadata.json parses, every npz loads without pickle, every parquet reads,
+  loads         every event.json / lvk_metadata.json parses, every npz loads without pickle, every parquet reads,
                 every PSD / calibration text file parses as a finite numeric table, every PNG decodes
-  config        every path in config.json exists; strain sha256 in the config equals the npz's
-  segments      the analysis segment cut from each npz (strain.segment) is finite, and its sha256 equals the one in
+  event         every path in event.json exists; the npz sha256, rate and start equal event.json's; every cut contains
+                the LVK analysis segment; NaN samples in the segment only where event.json records them
+  segments      the analysis segment cut from each npz (strain.segment) has its sha256 equal to the one in
                 data/reference_segments.json (the segment speed-limit's catalogue.segment cut from its own files;
                 written by `lvk-catalogue compare`) where that file lists it
   psd           per detector, the median ratio of the strain's Welch ASD to the LVK ASD over the analysis band is
@@ -87,10 +88,12 @@ def check_event(E, require_plots, ref):
     from PIL import Image
     import pyarrow.parquet as pq
     errs, info = [], {}
-    cfg = json.loads((E / "config.json").read_text())
+    rec = json.loads((E / "event.json").read_text())
     md = json.loads((E / "lvk_metadata.json").read_text())
-    if md["analysis"] != cfg["lvk"]["analysis"] or md["sha256"] != cfg["lvk"]["file_sha256"]:
-        errs.append("lvk_metadata.json does not match config.json lvk")
+    st = md["settings"]
+    seg_ = rec["analysis_segment"]
+    if md["analysis"] != rec["lvk"]["analysis"] or md["sha256"] != rec["lvk"]["file_sha256"]:
+        errs.append("lvk_metadata.json does not match event.json lvk")
     t = pq.read_table(E / "lvk_posterior.parquet")
     for k in [k for k in SAMPLED if k not in md.get("posterior_columns_not_in_release", [])]:
         if k not in t.column_names:
@@ -99,33 +102,44 @@ def check_event(E, require_plots, ref):
             col = t[k].to_numpy()
             if col.dtype != np.float64 or not np.all(np.isfinite(col)):   # (every sampled parameter the release has)
                 errs.append(f"posterior: {k} not finite float64")
-    if t.num_rows != cfg["lvk"]["nsamples"]:
-        errs.append(f"posterior rows {t.num_rows} != nsamples {cfg['lvk']['nsamples']}")
-    for d in cfg["detectors"]:
-        s = cfg["strain"][d]
+    if t.num_rows != md["nsamples"]:
+        errs.append(f"posterior rows {t.num_rows} != nsamples {md['nsamples']}")
+    for d in rec["detectors_with_strain"]:
+        s = rec["strain"][d]
         p = E / s["path"]
         if not p.exists():
             errs.append(f"{d}: {s['path']} missing")
             continue
         if sha256(p) != s["sha256"]:
-            errs.append(f"{d}: npz sha256 != config")
+            errs.append(f"{d}: npz sha256 != event.json")
         z = read_npz(p)
         x, t0, dt, _ = load_cut(p)
-        if x.dtype != np.float64:
-            errs.append(f"{d}: strain not float64")
-        seg, t_start = segment(x, t0, dt, cfg["trigger_time"], cfg["post_trigger_duration"], cfg["duration"])
-        if not np.all(np.isfinite(seg)):
-            errs.append(f"{d}: non-finite strain in the analysis segment")
+        if x.dtype != np.float64 or float(z["sample_rate"]) != s["sample_rate"] or int(z["gps_start"]) != s["gps_start"]:
+            errs.append(f"{d}: npz contents disagree with event.json")
+        if not (t0 <= seg_["start"] and seg_["start"] + seg_["duration"] <= t0 + len(x) * dt):
+            errs.append(f"{d}: the cut does not contain the analysis segment")
+        seg, t_start = segment(x, t0, dt, seg_["trigger_time"], seg_["post_trigger_duration"], seg_["duration"])
+        n_nan = int(np.sum(~np.isfinite(seg)))
+        if n_nan and not s["nan_samples_in_segment"]:
+            errs.append(f"{d}: unrecorded non-finite strain in the analysis segment")
         h = sha256_bytes(np.ascontiguousarray(seg).tobytes())
-        key = f"{cfg['event']}/{d}"
+        key = f"{rec['event']}/{d}"
         if key in ref:
             if ref[key]["sha256"] != h or abs(ref[key]["t_start"] - t_start) > 1e-9:
                 errs.append(f"{d}: analysis segment differs from the reference (speed-limit catalogue.segment)")
             info.setdefault("segment_reference", []).append(d)
-        psd = np.loadtxt(E / cfg["psd"][d])
+        if d not in rec["psd"]:
+            errs.append(f"{d}: no PSD")
+            continue
+        psd = np.loadtxt(E / rec["psd"][d]["path"])
         if psd.ndim != 2 or psd.shape[1] != 2 or not np.all(np.isfinite(psd)):
             errs.append(f"{d}: PSD file not a finite 2-column table")
-        r = asd_ratio(x[np.isfinite(x)] if not np.all(np.isfinite(x)) else x, dt, psd[:, 0], psd[:, 1], cfg["f_min"][d], cfg["f_max"][d])
+        if s["nan_samples"]:                     # the ASD check on the longest finite stretch of the cut
+            ok = np.isfinite(x)
+            edges = np.flatnonzero(np.diff(np.concatenate([[0], ok.astype(np.int8), [0]])))
+            a_, b_ = max(zip(edges[::2], edges[1::2]), key=lambda r: r[1] - r[0])
+            x = x[a_:b_]
+        r = asd_ratio(x, dt, psd[:, 0], psd[:, 1], st["f_min"][d], st["f_max"][d])
         info.setdefault("asd_ratio", {})[d] = round(r, 3)
         if not (1 / ASD_FACTOR <= r <= ASD_FACTOR):
             errs.append(f"{d}: median ASD(data) / ASD(LVK PSD) in band = {r:.2f}, outside a factor {ASD_FACTOR:g}")

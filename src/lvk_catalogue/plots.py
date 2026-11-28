@@ -41,7 +41,7 @@ def psd_of(E, cfg, det):
 
 
 def analysis_rate(cfg):
-    fmax = max(cfg["f_max"].values())
+    fmax = max(cfg["f_max"][d] for d in cfg["detectors"])
     r = 4096.0
     while r / 2 < fmax / 0.875 - 1e-9:
         r *= 2
@@ -78,7 +78,7 @@ def lvk_samples(E, n_draw, rng):
 
 def waveform_arguments(cfg, md):
     wargs = dict(waveform_approximant=md.get("waveform_approximant") or "IMRPhenomXPHM", reference_frequency=cfg["f_ref"],
-                 minimum_frequency=min(cfg["f_min"].values()))
+                 minimum_frequency=min(cfg["f_min"][d] for d in cfg["detectors"]))
     wa = cfg["lvk"].get("waveform_arguments")
     if isinstance(wa, str):
         wa = ast.literal_eval(wa)
@@ -277,6 +277,19 @@ def plot_cal(cfg, E, outdir, plt, C):
     plt.close(fig)
 
 
+def plot_config(rec, md):
+    """what the plots read, from event.json and the LVK's settings (lvk_metadata.json). Detectors whose strain has NaN
+    samples in the analysis segment are not drawn (no whitening across a gap)."""
+    st = md["settings"]
+    dets = [d for d in rec["detectors_with_strain"] if not rec["strain"][d]["nan_samples_in_segment"]]
+    seg = rec["analysis_segment"]
+    return dict(event=rec["event"], catalog=rec["catalog"], run=rec["run"], detectors=dets,
+                strain={d: rec["strain"][d] for d in dets}, psd={d: rec["psd"][d]["path"] for d in dets},
+                trigger_time=seg["trigger_time"], post_trigger_duration=seg["post_trigger_duration"], duration=seg["duration"],
+                tukey_roll_off=st["tukey_roll_off"], f_min=st["f_min"], f_max={d: st["f_max"][d] for d in st["f_max"]},
+                f_ref=st["f_ref"], lvk=dict(analysis=rec["lvk"]["analysis"], waveform_arguments=st.get("waveform_arguments")))
+
+
 def one(args):
     ev, root, draws = args
     import gwpy.frequencyseries  # noqa: F401  (gwpy changes rcParams on import: load it before the house style)
@@ -285,8 +298,8 @@ def one(args):
     plt = use_style()
     plt.rcParams["axes.grid"] = False
     E = Path(root) / "events" / ev
-    cfg = json.loads((E / "config.json").read_text())
     md = json.loads((E / "lvk_metadata.json").read_text())
+    cfg = plot_config(json.loads((E / "event.json").read_text()), md)
     outdir = E / "plots"
     outdir.mkdir(exist_ok=True)
     X, dr, keys = lvk_samples(E, draws, np.random.default_rng(1))

@@ -10,8 +10,10 @@ For every event and detector of the build:
   psd / cal    the PSD and calibration text files equal the reference's extracted files (data rows; the header line
                names the source differently)
   PE file      the sha256 of the LVK release file equals pe_files.csv
-  config       config.json equals results/catalogue/config/<event>.json except the fields that are paths in one
-               layout or the other (PATH_FIELDS) and the fields this package adds (ADDED)
+  LVK facts    the data and LVK-settings fields of speed-limit's config (results/catalogue/config, catalogue_ns/*/config)
+               equal event.json / lvk_metadata.json: GWOSC identity, segment, band, f_ref, roll-off, LVK analysis, file,
+               nsamples, ln BF / ln Z, sampling rate, waveform arguments, channels (lvk_fields). The config's analysis
+               choices (DERIVED_BY_ANALYSIS) are not in the dataset and are not compared
 --write-reference also writes data/reference_segments.json (event/IFO -> segment sha256 and start), which
 `validate` then checks anywhere, without the reference checkout.
 """
@@ -26,9 +28,48 @@ import numpy as np
 from .strain import load_cut
 from .util import DATA, Log, dump, load, sha256_bytes, text_rows
 
-ADDED = {("strain", "*", "kind"), ("lvk", "posterior"), ("lvk", "metadata"), ("selection",), ("lvk", "release"), ("lvk", "file_sha256")}
-PATH_FIELDS = {("psd", "*"), ("strain", "*", "path"), ("strain", "*", "sha256")}
-REFERENCE_ONLY = {("root",), ("generator",)}      # speed-limit's output folder / generator record (NS configs): not dataset fields
+# speed-limit config fields that are its analysis' choices, derived from the data and the LVK's settings by its own rules:
+# not stored in the dataset, so not compared (a speed-limit adapter derives them from the dataset)
+DERIVED_BY_ANALYSIS = ["calibration (spline-node priors)", "prior (bounds)", "flags", "notes", "runnable", "reasons", "group",
+                       "strain_rate", "waveform", "search_mc", "root", "generator", "psd / strain paths",
+                       "detectors (speed-limit drops a detector with a data gap)"]
+
+
+def lvk_fields(rec, md):
+    """the dataset's values of the speed-limit config fields that are data or LVK facts"""
+    st, seg = md["settings"], rec["analysis_segment"]
+    return dict(catalog=rec["catalog"], run=rec["run"], gps_gwosc=rec["gps_gwosc"], network_snr_gwosc=rec["network_snr_gwosc"],
+                trigger_time=seg["trigger_time"], duration=seg["duration"], post_trigger_duration=seg["post_trigger_duration"],
+                tukey_roll_off=st["tukey_roll_off"], f_min=st["f_min"], f_max=st["f_max"], f_ref=st["f_ref"],
+                lvk=dict(file=rec["lvk"]["file"], analysis=rec["lvk"]["analysis"], nsamples=md["nsamples"],
+                         ln_bayes_factor=md.get("ln_bayes_factor"), ln_evidence=md.get("ln_evidence"),
+                         ln_evidence_error=md.get("ln_evidence_error"), sampling_frequency=st["sampling_frequency"],
+                         precession_version=st.get("precession_version"), time_reference=st.get("time_reference"),
+                         phase_marginalization=st.get("phase_marginalization"), distance_marginalization=st.get("distance_marginalization"),
+                         waveform_arguments=st.get("waveform_arguments")),
+                strain={d: dict(channel=v["channel"], channel_matches_pe=v["channel_matches_lvk"],
+                                version="cleaned" if v["kind"] == "lvk_glitch_subtracted" else "gwosc") for d, v in rec["strain"].items()},
+                ns_class=rec["class"])
+
+
+def lvk_diffs(rec, md, theirs):
+    """differences in the fields both hold (a field speed-limit lacks, or restricts to its detectors, is not a difference)"""
+    mine = lvk_fields(rec, md)
+    dets = theirs["detectors"]
+    out = []
+    for path, a, b in diff(mine, theirs):
+        if a == "<absent>" or b == "<absent>" or path[0] in ("strain", "f_min", "f_max") and path[1] not in dets:
+            continue
+        if path[0] == "lvk" and path[1] == "file_sha256":
+            continue
+        if path[0] == "lvk" and path[1] == "waveform_arguments" and str(a) == str(b):
+            continue
+        if path == ("ns_class",) and b == "<absent>":
+            continue
+        if path[0] == "strain" and path[-1] == "channel_matches_pe" and b is None:
+            continue
+        out.append((path, a, b))
+    return out
 
 
 def reference_config(ref, ev):
@@ -98,7 +139,7 @@ def run(S, ref, py=None, write_reference=False, log=None):
     CAT = ref / "data" / "catalogue"
     py = Path(py) if py else ref / ".venv" / "bin" / "python"
     out = Path(S.out)
-    events = sorted(p.name for p in (out / "events").iterdir() if (p / "config.json").exists())
+    events = sorted(p.name for p in (out / "events").iterdir() if (p / "event.json").exists())
     if S.events:
         events = [e for e in events if e in S.events]
     pe_sha = {r["path"]: r["sha256"] for r in csv.DictReader(open(CAT / "pe_files.csv"))}
@@ -114,22 +155,23 @@ def run(S, ref, py=None, write_reference=False, log=None):
     rep = dict(reference=str(ref), events={}, summary={})
     tally = dict(strain_identical=0, strain_differ=0, segment_identical=0, segment_differ=0, source_sha_equal=0,
                  source_sha_differ=0, source_sha_unknown=0, psd_identical=0, psd_differ=0, cal_identical=0, cal_differ=0,
-                 cal_missing_in_reference=0, pe_sha_equal=0, pe_sha_differ=0, config_identical=0, config_differ=0)
+                 cal_missing_in_reference=0, pe_sha_equal=0, pe_sha_differ=0, lvk_fields_identical=0, lvk_fields_differ=0)
     for ev in events:
         E = out / "events" / ev
-        mine = json.loads((E / "config.json").read_text())
+        mine = json.loads((E / "event.json").read_text())
+        md = json.loads((E / "lvk_metadata.json").read_text())
         rp_ = reference_config(ref, ev)
         if rp_ is None:
             rep["events"][ev] = dict(note="no speed-limit configuration for this event")
             tally["no_reference_config"] = tally.get("no_reference_config", 0) + 1
             continue
         theirs = json.loads(rp_.read_text())
-        R = dict(reference_config=str(rp_.relative_to(ref)), strain={}, psd={}, calibration={}, config_diffs=[])
-        for d in mine["detectors"]:
+        R = dict(reference_config=str(rp_.relative_to(ref)), strain={}, psd={}, calibration={}, lvk_field_diffs=[])
+        for d in mine["detectors_with_strain"]:
             x, t0, dt, z = load_cut(E / mine["strain"][d]["path"])
             if d not in theirs["strain"]:
-                R["strain"][d] = "detector not in the reference config"
-                tally["strain_differ"] += 1
+                R["strain"][d] = "not in speed-limit's config (dropped there by its data-gap rule): nothing to compare"
+                tally["strain_not_in_reference"] = tally.get("strain_not_in_reference", 0) + 1
                 continue
             rx, rt0, rdt = h5_strain(ref / theirs["strain"][d]["path"])
             i0 = int(round((t0 - rt0) / rdt))
@@ -138,7 +180,8 @@ def run(S, ref, py=None, write_reference=False, log=None):
             tally["strain_identical" if same else "strain_differ"] += 1
             # the analysis segment (ours as validate cuts it, theirs from speed-limit's own function)
             from .strain import segment
-            seg, t_start = segment(x, t0, dt, mine["trigger_time"], mine["post_trigger_duration"], mine["duration"])
+            sg = mine["analysis_segment"]
+            seg, t_start = segment(x, t0, dt, sg["trigger_time"], sg["post_trigger_duration"], sg["duration"])
             s = segs.get(f"{ev}/{d}")
             seg_ok = s is not None and s["sha256"] == sha256_bytes(np.ascontiguousarray(seg).tobytes()) and abs(s["t_start"] - t_start) < 1e-9
             tally["segment_identical" if seg_ok else "segment_differ"] += 1
@@ -155,7 +198,7 @@ def run(S, ref, py=None, write_reference=False, log=None):
                                   source_sha256_equal=None if rsha is None else rsha == src)
             # PSD and calibration
             rp = ref / theirs["psd"][d]
-            ok = text_rows(E / mine["psd"][d]) == text_rows(rp)
+            ok = text_rows(E / mine["psd"][d]["path"]) == text_rows(rp)
             tally["psd_identical" if ok else "psd_differ"] += 1
             R["psd"][d] = ok
             rdir = next((ref / p_ for p_ in theirs["psd"].values() if "/GWTC-1/GWTC1_P1900011/" not in p_), rp).parent   # the analysis' folder
@@ -176,16 +219,15 @@ def run(S, ref, py=None, write_reference=False, log=None):
             R["pe_sha256_note"] = f"{theirs['lvk']['file']} not in pe_files.csv"
         tally["pe_sha_equal" if ok else "pe_sha_differ"] += 1
         R["pe_sha256_equal"] = ok
-        dd = [(p, a, b) for p, a, b in diff(mine, theirs)
-              if not match(p, PATH_FIELDS) and not (match(p, ADDED) and b == "<absent>")
-              and not (match(p, REFERENCE_ONLY) and a == "<absent>")
-              and not (match(p, {("calibration", "*", "source")}) and "(envelope, read as bilby" in str(a) and str(a).split(" (", 1)[1] == str(b).split(" (", 1)[-1])]
-        R["config_diffs"] = [dict(field=".".join(map(str, p)), ours=a, reference=b) for p, a, b in dd]
-        tally["config_identical" if not dd else "config_differ"] += 1
+        dd = lvk_diffs(mine, md, theirs)
+        R["detectors"] = dict(lvk=mine["detectors_lvk"], with_strain=mine["detectors_with_strain"], speed_limit=theirs["detectors"])
+        R["lvk_field_diffs"] = [dict(field=".".join(map(str, p)), ours=a, reference=b) for p, a, b in dd]
+        tally["lvk_fields_identical" if not dd else "lvk_fields_differ"] += 1
         rep["events"][ev] = R
-        if dd or not all(isinstance(v, dict) and v["identical"] and v["segment_identical"] for v in R["strain"].values()):
-            log(f"{ev}: config diffs {R['config_diffs'][:4]}; strain {R['strain']}")
+        if dd or not all(v["identical"] and v["segment_identical"] for v in R["strain"].values() if isinstance(v, dict)):
+            log(f"{ev}: LVK-field diffs {R['lvk_field_diffs'][:4]}; strain {R['strain']}")
     rep["summary"] = tally
+    rep["derived_by_the_analysis_not_stored"] = DERIVED_BY_ANALYSIS
     rep["reference_segments"] = segs
     dump(rep, S.work / "compare.json")
     log("compare summary: " + json.dumps(tally))

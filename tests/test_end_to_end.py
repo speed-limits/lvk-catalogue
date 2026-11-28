@@ -22,9 +22,12 @@ def test_gw150914_end_to_end(tmp_path):
     build.finalize(S)
     assert validate.run(S, require_plots=True) == 0
     E = S.out / "events" / EV
-    cfg = json.loads((E / "config.json").read_text())
-    assert cfg["detectors"] == ["H1", "L1"] and cfg["duration"] == 4.0 and cfg["lvk"]["analysis"] == "C01:IMRPhenomXPHM"
-    for d in cfg["detectors"]:
+    rec = json.loads((E / "event.json").read_text())
+    md = json.loads((E / "lvk_metadata.json").read_text())
+    assert rec["detectors_lvk"] == rec["detectors_with_strain"] == ["H1", "L1"]
+    assert rec["analysis_segment"]["duration"] == 4.0 and rec["lvk"]["analysis"] == "C01:IMRPhenomXPHM"
+    assert md["settings"]["f_max"] == {"H1": 896.0, "L1": 896.0} and md["settings"]["f_ref"] == 20.0
+    for d in rec["detectors_lvk"]:
         z = np.load(E / "strain" / f"{d}.npz")
         assert str(z["kind"]) == "gwosc_16k" and float(z["sample_rate"]) == 16384.0
     for p in ("lvk_posterior.parquet", "lvk_metadata.json", "psd/H1.txt", "calibration/H1.txt", "plots/posterior.png"):

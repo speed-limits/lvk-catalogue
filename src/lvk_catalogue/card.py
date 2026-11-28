@@ -29,7 +29,7 @@ def card(df, code, have_plots, version, repo_id=None):
     table = "\n".join(f"| {c} | {r} | {u} | {n} |" for (c, r, u), n in counts.items())
     ncls = df["class"].value_counts()
     kinds = df[[c for c in df.columns if c.startswith("strain_")]].stack().value_counts()
-    yaml = ["---", "license: cc-by-4.0", "pretty_name: LVK catalogue, analysis inputs",
+    yaml = ["---", "license: cc-by-4.0", "pretty_name: LVK catalogue, data and LVK results",
             "tags:", "- gravitational-waves", "- ligo", "- virgo", "- kagra", "- gwosc", "- astrophysics",
             "size_categories:", "- n<1K", "configs:"]
     if have_plots:
@@ -41,20 +41,19 @@ def card(df, code, have_plots, version, repo_id=None):
     yaml += ["---", ""]
     built = (f"code commit [`{commit[:12]}`]({CODE_URL}/commit/{commit})" + (f" (tag `{tag}`)" if tag else "")
              + (" **with uncommitted changes**" if dirty else "")) if commit else "an unversioned copy of the code"
-    body = f"""# LVK catalogue: analysis inputs
+    body = f"""# LVK catalogue: data and LVK results
 
-Everything needed to analyse each of the **{len(df)} events of the LVK catalogue with published parameter
-estimation** ({", ".join(f"{n} {c}" for c, n in ncls.items())}; GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0), and to
-compare with the LVK's own results: strain around the event, the PSDs and calibration envelopes the LVK used, the LVK
-posterior samples and metadata, and an analysis configuration taken from the LVK analysis the event is compared with
-(IMRPhenomXPHM for the BBHs; for the neutron-star events the nearest tidal analysis, or XPHM where the LVK ran only BBH
-models: `lvk.analysis` in each config). Plain formats only (`.npz`, `.txt`, `.json`, `.parquet`, `.png`).
+For each of the **{len(df)} events of the LVK catalogue with published parameter estimation**
+({", ".join(f"{n} {c}" for c, n in ncls.items())}; GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0): the strain around
+the event, and what the LVK did: one of its published analyses (its PSDs, calibration envelopes, posterior samples,
+settings, priors and evidences, as released). Only data and LVK facts: no analysis choices of ours (see "What this
+dataset does not contain"). Plain formats only (`.npz`, `.txt`, `.json`, `.parquet`, `.png`).
 `events.parquet` has `class` (BBH / NSBH / BNS, from GWOSC's median source masses with a 3 Msun threshold) and
 `selection` (confident / marginal; GW200105_162426 is GWTC-3's marginal NSBH candidate).
 
-Built by [lvk-catalogue]({CODE_URL}) {version}, {built}, with `uv run lvk-catalogue all`. Every file is
-regenerated bit for bit from GWOSC and Zenodo by checking out that commit and running the same command (see the code
-repository's README). `SHA256SUMS` lists every file.
+Built by [lvk-catalogue]({CODE_URL}) {version}, {built}, with `uv run lvk-catalogue all`. Every data file is
+regenerated bit for bit from GWOSC, Zenodo and the LIGO DCC by checking out that commit and running the same command
+(see the code repository's README). `SHA256SUMS` lists every file.
 
 | class | release | run | events |
 |---|---|---|---|
@@ -67,13 +66,15 @@ Strain kinds (event-detectors): {", ".join(f"{k} {v}" for k, v in kinds.items())
 ```
 README.md            this card
 SHA256SUMS           sha256 of every file
-events.parquet       one row per event (also events.csv): release, run, detectors, trigger time, segment, band,
-                     strain kind per detector, LVK analysis, network SNR, flags, plot paths
+events.parquet       one row per event (also events.csv): class, selection, release, run, GPS time, LVK segment,
+                     detectors (LVK's, with strain), strain kind per detector, the LVK analysis and its band, f_ref,
+                     sampling rate, approximant, ln BF, network SNR, note codes, plot paths
 metadata.jsonl       the viewer's gallery (one row per event with its four plots)
 events/<event>/
-  config.json        the analysis settings (paths relative to this folder): detectors, trigger time, duration,
-                     post-trigger duration, Tukey roll-off, band per detector, f_ref, PSD and calibration prior per
-                     detector, prior bounds, strain files, flags and notes
+  event.json         facts about the data and the file index: identity, the LVK analysis held, the LVK analysis segment
+                     (trigger time, post-trigger duration, duration, start), the detectors the LVK used and those with
+                     strain here, per detector the strain file's kind, rate, span, source (url, file, sha256),
+                     channel vs the LVK's channels, NaN samples; PSD and calibration files and their sources; notes
   strain/<IFO>.npz   strain (float64), gps_start (int, GPS s), sample_rate (Hz), and source information: detector,
                      channel, kind, source_url, source_file, source_sha256, source_bytes, source_gps_start, release
   psd/<IFO>.txt      PSD of the LVK analysis: frequency [Hz], PSD [1/Hz]
@@ -81,37 +82,59 @@ events/<event>/
                                             f, median amp, median phase, lower amp, lower phase, upper amp, upper phase
   calibration/<IFO>_raw.txt                 the raw envelope file, where the release has one (priors/calibration_raw)
   calibration/<IFO>_pesummary_envelope.txt  PESummary's calibration_envelope group (in band), where present
-  lvk_posterior.parquet  all LVK samples, float64: the 15 sampled parameters (incl. phase and geocent_time, absolute
-                     GPS), detector- and source-frame masses, redshift, chi_eff, chi_p, final mass and spin,
-                     per-detector and network SNRs, log_likelihood, log_prior
-  lvk_metadata.json  the LVK analysis: release, file, DOI, sha256, label, approximant, waveform arguments, sampler and
-                     its settings, full config, priors (as text), ln Z, ln BF and errors, software versions
+  lvk_posterior.parquet  all LVK samples, float64: the sampled parameters (incl. phase and geocent_time, absolute GPS),
+                     detector- and source-frame masses, redshift, chi_eff, chi_p, final mass and spin, tidal parameters
+                     (NS analyses), per-detector and network SNRs, log_likelihood, log_prior
+  lvk_metadata.json  the LVK analysis as released: file, DOI, sha256, label, why this analysis is the one held,
+                     `settings` (detectors, segment, band per detector, f_ref, roll-off, sampling rate, approximant,
+                     waveform arguments, calibration model, marginalisations, sampler and its settings; with their
+                     source in the release and anything assumed where the release lacks it), discrepancies between the
+                     release's config copies, priors (as text), ln Z, ln BF and errors, software versions, the full
+                     config, the other analyses in the release file
   plots/posterior.png, asd.png, qtransform.png, calibration.png
 ```
 
+`notes` in event.json (codes in events.parquet): `glitch_subtracted_strain`, `lvk_glitch_subtraction_not_public`
+(the LVK analysed glitch-subtracted data that is not public; the file is GWOSC's), `channel_mismatch`, `gwosc_4k_only`,
+`psd_from_gwtc1`, `nan_in_segment`, `lvk_settings_not_in_release`, `lvk_config_discrepancy`, `lvk_sky_fixed`.
+
+### Which LVK analysis is held
+
+One per event: GWOSC's preferred analysis if it carries PSDs, else the IMRPhenomXPHM analysis (every BBH: XPHM; also
+GW190814, GW190917, GW200210, for which the LVK released only BBH-model analyses); for the NS events with a tidal LVK
+analysis, its low-spin tidal analysis (NRTidal for GW170817 and GW190425, IMRPhenomNSBH for the NSBHs), from the
+release that has it with its PSDs. `lvk_metadata.json` `why_this_analysis` says which rule applied;
+`analyses_in_release` lists the others in the same release file.
+
 ### Strain
 
-One file per detector of the LVK analysis (minus detectors dropped for a data gap; see `flags`):
+One file per detector the LVK analysis used:
 
 - `lvk_glitch_subtracted`: the collaboration's glitch-subtracted strain, where it was released for that detector
   (the subtracted channel of the published frame, unchanged);
 - `gwosc_16k`: otherwise GWOSC's 16 kHz strain;
 - `gwosc_4k`: GWOSC's 4 kHz strain where GWOSC has no 16 kHz file for the detector.
 
-Each file is cut to the analysis segment plus 8 s on each side (whole GPS seconds) and keeps exactly the samples
-of the source file (no resampling). The analysis segment is
-`[t_start, t_start + duration)` with `t_start` the sample of the 4096 Hz grid at or before
-`trigger_time + post_trigger_duration - duration`:
+Each file is the LVK analysis segment plus 8 s on each side (whole GPS seconds) and keeps exactly the samples of the
+source file (no resampling). The LVK segment is `[start, start + duration)`, start = trigger_time +
+post_trigger_duration - duration (event.json `analysis_segment`):
 
 ```python
 import json, numpy as np
-cfg = json.load(open("events/GW150914_095045/config.json"))
+ev = json.load(open("events/GW150914_095045/event.json"))
+seg = ev["analysis_segment"]
 z = np.load("events/GW150914_095045/strain/H1.npz")
 x, t0, fs = z["strain"], int(z["gps_start"]), float(z["sample_rate"])
-start = cfg["trigger_time"] + cfg["post_trigger_duration"] - cfg["duration"]
-t_start = t0 + np.floor((start - t0) * 4096 + 1e-9) / 4096
-i0 = int(round((t_start - t0) * fs)); segment = x[i0:i0 + int(round(cfg["duration"] * fs))]
+i0 = int(np.floor((seg["start"] - t0) * fs))              # the sample at or before the segment start
+segment = x[i0:i0 + int(round(seg["duration"] * fs))]
 ```
+
+## What this dataset deliberately does not contain
+
+Choices that belong to an analysis, not to the data: a waveform model of ours, priors beyond the LVK's (bounds,
+spin or tidal ranges), chirp-mass or search ranges, a calibration prior derived from the envelopes, detector selection
+(a detector with a data gap is kept, with its NaN samples recorded), compile groups, "runnable" flags or any pipeline
+flags. Each analysis derives these from the data and the LVK settings by its own rules.
 
 ## How to load
 
@@ -135,19 +158,17 @@ Zenodo releases listed above. If you use them, please acknowledge GWOSC and the 
 (https://gwosc.org/acknowledgement/), and cite the catalogue papers (GWTC-2.1, GWTC-3, GWTC-4.0/4.1, GWTC-5.0) and
 the data releases above. This dataset is not an LVK product: errors in it are ours.
 
-## Known limitations (see `flags` in each config and the code repository's README)
+## Known limitations (see `notes` in each event.json and the code repository's README)
 
 - Not included: the 109 O4 candidates without published LVK PE (no LVK PSD, calibration or posterior exists for them).
-- GWTC-1 GW170817's samples have no phase, polarisation or coalescence time (the LVK fixed the sky): its posterior
-  plot has no waveform band. Its posterior columns are renamed to the names used elsewhere (`lvk_metadata.json`
-  lists the release's names).
-- The BNS analyses followed use NRTidal v1 (flag `lvk_nrtidal_v1`).
-
-- O4b: for 23 events the LVK analysed BayesWave glitch-subtracted data that is not public; this dataset holds the
-  GWOSC strain (flag `o4b_glitch_subtraction_not_public`).
-- GW190720_000836: the GWOSC V1 strain is NaN over part of the analysis segment; V1 is dropped (flag
-  `v1_dropped_gwosc_gap`).
-- GW170729_185629, GW170809_082821: no V1 PSD in GWTC-2.1; V1's PSD is the GWTC-1 one (flag `psd_from_gwtc1`).
-- The LVK's O4 XPHM analyses use SpinTaylor precession (flag `lvk_precession_spintaylor`).
+- GWTC-1 GW170817: the samples have no phase, polarisation or coalescence time (the LVK fixed the sky), and the release
+  has no config (its settings are the GWTC-1 paper's: note `lvk_settings_not_in_release`); its posterior plot has no
+  waveform band. Its posterior columns are renamed to the names used elsewhere (`lvk_metadata.json` lists the
+  release's names).
+- O4b: for 23 events the LVK analysed BayesWave glitch-subtracted data that is not public; the strain here is GWOSC's
+  (note `lvk_glitch_subtraction_not_public`).
+- GW190720_000836: the GWOSC V1 strain is NaN over the first 2.3 s of the LVK segment (note `nan_in_segment`); the
+  LVK analysed V1 from its own frames.
+- GW170729_185629, GW170809_082821: no V1 PSD in GWTC-2.1; V1's PSD is the GWTC-1 one (note `psd_from_gwtc1`).
 """
     return "\n".join(yaml) + body

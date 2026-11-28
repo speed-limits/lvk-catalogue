@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 
-from lvk_catalogue import config, select, strain, util
+from lvk_catalogue import event, lvk, select, strain, util
 from lvk_catalogue.sources import EXPECTED_CLASSES, EXPECTED_COUNTS, NS_ANALYSIS
 
 
@@ -62,19 +62,35 @@ def test_pick_channel():
     assert strain.pick_channel(names, "L-L1_HOFT_BAYESWAVE_S00-1-4096.gwf") == names[1]
 
 
-def test_config_parsers():
-    assert config.pdict("{ H1:20,L1:20, waveform: 13.33 }") == {"H1": 20.0, "L1": 20.0}
-    assert config.plist("['H1', 'L1']") == ["H1", "L1"]
-    assert config.plist("H1 L1") == ["H1", "L1"]
-    assert config.num("Uniform(minimum=0.05, maximum=1.0)", "minimum") == 0.05
-    assert config.parse_dict("{H1:GDS-CALIB_STRAIN, L1:GDS-CALIB_STRAIN}") == {"H1": "GDS-CALIB_STRAIN", "L1": "GDS-CALIB_STRAIN"}
+def test_lvk_parsers():
+    assert lvk.pdict("{ H1:20,L1:20, waveform: 13.33 }") == {"H1": 20.0, "L1": 20.0}
+    assert lvk.plist("['H1', 'L1']") == ["H1", "L1"]
+    assert lvk.plist("H1 L1") == ["H1", "L1"]
+    assert lvk.num("Uniform(minimum=0.05, maximum=1.0)", "minimum") == 0.05
+    assert lvk.parse_dict("{H1:GDS-CALIB_STRAIN, L1:GDS-CALIB_STRAIN}") == {"H1": "GDS-CALIB_STRAIN", "L1": "GDS-CALIB_STRAIN"}
 
 
 def test_no_machine_specific_strings_in_package():
     """the package must not depend on one HF repo, user or machine"""
     from pathlib import Path
-    root = Path(config.__file__).parent
+    root = Path(lvk.__file__).parent
     for p in list(root.rglob("*.py")) + [root.parents[1] / "pyproject.toml"]:
         t = p.read_text()
         for bad in ("/data/jbga2", "alveyjbg", "/home/"):
             assert bad not in t, (p, bad)
+
+
+def test_config_discrepancies():
+    meta = dict(config={"duration": "128", "sampling_frequency": "4096"},
+                meta_data=dict(meta_data=dict(duration=64.0), other=dict(config_file={"duration": "64", "sampling-frequency": "4096"})))
+    d = lvk.config_discrepancies(meta)
+    assert [x["field"] for x in d] == ["duration"] and d[0]["meta_data/meta_data"] == 64.0
+
+
+def test_dataset_holds_no_analysis_choices():
+    """the event output carries no fields of an analysis of ours (waveform, group, runnable, priors bounds, search ranges)"""
+    import inspect
+    src = inspect.getsource(event) + inspect.getsource(lvk)
+    for word in ("runnable", "search_mc", "group=", "waveform=", "q_min", "chi_max"):
+        assert word not in src, word
+    assert set(event.NOTE_CODES) >= {"nan_in_segment", "lvk_config_discrepancy"}

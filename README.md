@@ -1,10 +1,10 @@
 # lvk-catalogue
 
-Builds, from scratch and reproducibly, a dataset of analysis inputs for **every event of the LVK catalogue with
-published parameter estimation: 283 events** (GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0): strain around each
-event, the PSDs and calibration envelopes the LVK used, the LVK posterior samples and metadata, and an analysis
-configuration taken from the LVK's own analysis of the event. Everything is downloaded from GWOSC, Zenodo and the
-LIGO DCC; nothing else is needed.
+Builds, from scratch and reproducibly, a dataset for **every event of the LVK catalogue with published parameter
+estimation: 283 events** (GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0): the strain around each event and what the
+LVK did (one of its published analyses: PSDs, calibration envelopes, posterior samples, settings, priors and
+evidences, as released). Data and LVK facts only: no analysis choices of ours. Everything is downloaded from GWOSC,
+Zenodo and the LIGO DCC; nothing else is needed.
 
 | class | events | |
 |---|---|---|
@@ -68,6 +68,7 @@ environment variables):
 | `--threads` | `LVK_CATALOGUE_THREADS` | 4 | processes for plots, BLAS threads |
 | `--nice` | `LVK_CATALOGUE_NICE` | 10 | niceness increment |
 | `--keep-raw` | | off | keep the downloaded source files |
+| `--keep-pe` | | off | keep the PE release files only (~100 GB) |
 | `--repo-id` | `LVK_CATALOGUE_REPO_ID` | none | Hugging Face repo for publish / download (and the card's loading example) |
 
 Keep caches off a small home directory if needed: `UV_CACHE_DIR`, `HF_HOME`, `MPLCONFIGDIR`, `XDG_CACHE_HOME`.
@@ -93,84 +94,97 @@ SHA256SUMS           every file
 events.parquet       one row per event (also events.csv)
 metadata.jsonl       Hugging Face viewer gallery (one row per event with its four plots)
 events/<event>/
-  config.json        analysis settings, paths relative to this folder
+  event.json         data facts and file index: the LVK segment, detectors (the LVK's, with strain), per-detector
+                     strain kind / rate / span / source / channel / NaN samples, PSD and calibration sources, notes
   strain/<IFO>.npz   strain (float64), gps_start, sample_rate, detector, channel, kind, source_url, source_file,
                      source_sha256, source_bytes, source_gps_start, release
   psd/<IFO>.txt      PSD (f, S) of the LVK analysis
   calibration/<IFO>.txt, <IFO>_raw.txt, <IFO>_pesummary_envelope.txt
-  lvk_posterior.parquet, lvk_metadata.json
+  lvk_posterior.parquet  the LVK posterior samples
+  lvk_metadata.json  the LVK analysis as released, with its `settings` (segment, band, f_ref, roll-off, sampling rate,
+                     approximant, waveform arguments, calibration model, sampler) and where each came from
   plots/posterior.png, asd.png, qtransform.png, calibration.png
 ```
 
 Details are in the dataset card (written by `src/lvk_catalogue/card.py`).
 
+### What this dataset deliberately does not contain
+
+Only data and what the LVK did. It holds no choices of any analysis of ours: no waveform model, no priors beyond the
+LVK's own (as the release writes them), no chirp-mass or search ranges, no calibration prior derived from the
+envelopes, no detector selection (a detector whose strain has a gap is kept, its NaN samples recorded), no compile
+groups, "runnable" flags or pipeline flags. Each analysis derives those from the data and the LVK settings by its
+own rules (for speed-limit, an adapter that builds its configs from this dataset).
+
 ## Design decisions
 
-The selection and the per-event choices are those of the speed-limit project's catalogue
-(`data/catalogue/README.md` and `results/catalogue/make_configs.py` in the speed-limit repository, assembled
-2026-11-08 to 11-11), ported here and checked to reproduce its 273 BBH and 10 NS configurations (`lvk-catalogue compare`). In short:
+The selection, the LVK analysis held per event, the strain sources and the segment are those of the speed-limit
+project's catalogue (its `data/catalogue/README.md`, `results/catalogue/make_configs.py` and
+`results/catalogue_ns/`), ported here; `lvk-catalogue compare` checks that the data and the LVK facts reproduce
+speed-limit's files bit for bit (strain, PSDs, calibration, PE files) and its configs' LVK fields (segment, band,
+f_ref, roll-off, analysis, nsamples, ln BF, channels). In short:
 
 1. **Selection** (`select.py`): every event of GWOSC's cumulative `GWTC` list (`selection = confident`; each
    catalogue's own confidence definition) and of the GWTC-1/2.1/3 marginal lists (`marginal`; only GW200105_162426
    has PE), with a file in the latest PE release of its catalogue (GW170817: GWTC-1, LIGO-P1800370). Class from
    GWOSC's median source masses with a 3 Msun threshold: BNS m1 < 3, NSBH m2 < 3 <= m1, BBH otherwise. Superseded
    releases are skipped on purpose: GWTC-4.0 PE (GWTC-4.1 re-analysed O4a), GWTC-3 v1, GWTC-2.1 v1, GWTC-5.0 v6
-   (`sources.py`). Discovery-paper releases are used only where an NS event's followed analysis lives there.
-2. **The LVK analysis followed.** BBH (`pe.default_analysis`): GWOSC's preferred analysis if it carries PSDs; for
-   the GWTC-2.1/3 "Mixed" samples (no PSDs of their own) the IMRPhenomXPHM analysis, read from the nocosmo file. In
-   practice: `C01:IMRPhenomXPHM` (GWTC-2.1/3) and `C00:IMRPhenomXPHM-SpinTaylor` (GWTC-4.1/5.0; one `C01:`).
-   Its config, PSDs, calibration and priors define `config.json` (`config.py`, a port of make_configs.py).
-   NS events (`sources.NS_ANALYSIS`): the analysis speed-limit's NS catalogue pass compares with
-   (results/catalogue_ns/README.md, PI decisions D1, D5, D7):
+   (`sources.py`). Discovery-paper releases are used only where an NS event's held analysis lives there.
+2. **Which LVK analysis is held** (a curation rule; one analysis per event; `sources.py`). Default
+   (`pe.default_analysis`): GWOSC's preferred analysis if it carries PSDs; for the GWTC-2.1/3 "Mixed" samples (no PSDs
+   of their own) the IMRPhenomXPHM analysis, read from the nocosmo file. This gives `C01:IMRPhenomXPHM` (GWTC-2.1/3)
+   and `C00:IMRPhenomXPHM-SpinTaylor` (GWTC-4.1/5.0; one `C01:`) for every BBH. NS events with a tidal LVK analysis
+   hold its low-spin tidal analysis, from the release that has it with its PSDs (`sources.NS_ANALYSIS`):
 
-   | event | analysis | release | route |
-   |---|---|---|---|
-   | GW170817 | IMRPhenomPv2NRT_lowSpin | GWTC-1 (P1800370; PSDs P1900011, calibration P1900040) | tidal (`lvk_nrtidal_v1`, `lvk_sky_fixed`) |
-   | GW190425_081805 | PhenomDNRT-LS | discovery (LIGO-P2000026) | tidal (`lvk_nrtidal_v1`) |
-   | GW190814_211039, GW190917_114630, GW200210_092254 | C01:IMRPhenomXPHM | GWTC-2.1 / GWTC-3 | xphm (LVK ran BBH models only; `ns_pass_xphm`) |
-   | GW191219_163120, GW200115_042309 | C01:IMRPhenomNSBH:LowSpin | GWTC-3 | tidal (GW200115: `config_mismatch`, the run's own config copy) |
-   | GW200105_162426 | C01:PhenomNSBH_low_spin | discovery (LIGO-P2100143; its PSDs) | tidal (`marginal`) |
-   | GW230518_125908 | C00:IMRPhenomNSBH:LowSpin | GWTC-4.1 | tidal |
-   | GW230529_181500 | IMRPhenomNSBH | discovery (zenodo 10845779; its PSDs) | tidal (single detector, L1) |
+   | event | analysis | release |
+   |---|---|---|
+   | GW170817 | IMRPhenomPv2NRT_lowSpin | GWTC-1 (P1800370; PSDs P1900011, calibration P1900040) |
+   | GW190425_081805 | PhenomDNRT-LS | discovery (LIGO-P2000026; the GWTC-2.1 file has no PSDs, config or priors) |
+   | GW190814_211039, GW190917_114630, GW200210_092254 | C01:IMRPhenomXPHM (default rule: the LVK released only BBH-model analyses) | GWTC-2.1 / GWTC-3 |
+   | GW191219_163120, GW200115_042309 | C01:IMRPhenomNSBH:LowSpin | GWTC-3 |
+   | GW200105_162426 | C01:PhenomNSBH_low_spin | discovery (LIGO-P2100143; with its PSDs) |
+   | GW230518_125908 | C00:IMRPhenomNSBH:LowSpin | GWTC-4.1 |
+   | GW230529_181500 | IMRPhenomNSBH | discovery (zenodo 10845779; with its PSD) |
 
-   The xphm route builds the config exactly as for a BBH; the tidal route ports make_configs_tidal.py
-   (`config_tidal.py`: NS prior with spin and tidal bounds, waveform, search M_c range). A future event without a
-   precedent would follow GWOSC's preferred analysis (the BBH rule). The chosen analysis is in `config.json`
-   (`lvk.analysis`, `lvk.file`) and `lvk_metadata.json`.
-3. **Strain** (`strain.py`), per detector of that analysis:
+   `lvk_metadata.json` records the rule that applied (`why_this_analysis`) and lists the release file's other
+   analyses (`analyses_in_release`). **One analysis per event, not several:** each further analysis would add its own
+   posterior (tens of MB for the BBHs), PSDs and calibration (they differ between analyses of the same event), roughly
+   tripling the dataset; the release files stay one URL away (`lvk_metadata.json` `url`), and the code could add a
+   `lvk/<analysis>/` layout later without changing the strain.
+3. **The LVK's settings** (`lvk.py`), read from the release: the config (`config_file/config`) for the default
+   rule; for the NS analyses of `NS_ANALYSIS` the run's own config copy (`meta_data/other/config_file`) and
+   `meta_data`. LALInference configs have no trigger time: GWOSC's GPS time, with LALInference's default post-trigger
+   duration (2 s) and roll-off (0.4 s). Where the release lacks a setting, `settings.assumed` and an
+   `lvk_settings_not_in_release` note say what is assumed (GW170817, GW190425, GW231123). Where the release's config
+   copies disagree (GW200115_042309: 128 s / 4096 Hz in `config_file`, 64 s / 8192 Hz in the run's copy and
+   `meta_data`), `config_discrepancies` and an `lvk_config_discrepancy` note record both and which the segment follows.
+4. **Strain** (`strain.py`), per detector the LVK analysis used:
    - the collaboration's **glitch-subtracted** frame where one was released for the detector (GWTC-2.1 zenodo
      6477075, GWTC-3 5546679, and the GWTC-4.0 frames 16857059, which are still the only O4a ones; GWTC-4.1
-     re-analysed the same events with the same channels): the subtracted channel, unchanged;
+     re-analysed the same events with the same channels; GW170817 L1: the GWTC-1 C02 frame, LIGO-T1700406 v3): the
+     subtracted channel, unchanged;
    - otherwise **GWOSC 16 kHz**: GWOSC's 4 kHz files are decimated with a filter that is about 1% low in band, and
-     the LVK analysed the 16 kHz data;
-   - for GW170817 L1, the GWTC-1 analysis' C02 glitch-subtracted frame (LIGO-T1700406 v3); GEO (G1) is skipped;
+     the LVK analysed the 16 kHz data; so every NS event, and every BBH, has 16 kHz strain where GWOSC has it;
    - **GWOSC 4 kHz** only where GWOSC has no 16 kHz file for the detector (6 detectors: GW170608 H1 and GW170729 V1
-     from the GWTC-1 event release, four O3a Virgo detectors from the bulk archive; flags `4k_fallback`,
-     `v1_4k_fallback`).
+     from the GWTC-1 event release, four O3a Virgo detectors from the bulk archive; note `gwosc_4k_only`).
+   GEO (G1, GW170817) is not included: no LVK analysis used it.
 
-   Every NS event thus has 16 kHz strain (the BNS pipeline integrates to 2048 Hz, the 4 kHz files' Nyquist frequency).
-   Segments are the LVK analysis' own (128 s for the BNSs, GW230518 and GW230529).
-   Every kind is cut to the analysis segment plus 8 s each side, in whole GPS seconds, keeping the source samples
-   exactly. The analysis segment is cut as speed-limit's `speedlimit.catalogue.segment` cuts it (start on the
-   4096 Hz grid); `data/reference_segments.json` holds the sha256 of every segment as speed-limit cut it, and
-   `validate` checks every npz against it.
-4. **PSDs and calibration**: the ones stored in the PE release file for that analysis (PESummary `psds/<IFO>`,
+   Every kind is cut to the LVK analysis segment plus 8 s each side (whole GPS seconds), keeping the source samples
+   exactly. `data/reference_segments.json` holds the sha256 of every segment as speed-limit's
+   `speedlimit.catalogue.segment` cut it from its own files; `validate` checks every npz against it.
+5. **PSDs and calibration**: the ones stored in the PE release file for that analysis (PESummary `psds/<IFO>`,
    `priors/calibration/<IFO>`, `priors/calibration_raw/<IFO>`, `calibration_envelope/<IFO>`), as text.
-   The calibration prior in `config.json` is the analysis' analytic `recalib_*` prior where the file has one,
-   else the envelope read as bilby reads it (`calib.py`).
-5. **Data-gap rules** (speed-limit PI decisions, flagged in the config):
-   - GW170729_185629 and GW170809_082821 have no V1 PSD in GWTC-2.1: V1's PSD is the GWTC-1 one (LIGO-P1900011),
-     flag `psd_from_gwtc1`;
-   - GW190720_000836: GWOSC's V1 strain is NaN over the first 2.3 s of the analysis segment: V1 is dropped, flag
-     `v1_dropped_gwosc_gap`.
-6. **Known gaps upstream** (flags): for 23 O4b events the LVK analysed BayesWave glitch-subtracted data that is not
-   public (`o4b_glitch_subtraction_not_public`; the GWOSC strain is used); a calibration-version difference
-   (`channel_mismatch`); the LVK's O4 XPHM uses SpinTaylor precession (`lvk_precession_spintaylor`).
+   GW170729_185629 and GW170809_082821 have no V1 PSD in GWTC-2.1: `psd/V1.txt` is the GWTC-1 PSD release's
+   (LIGO-P1900011; note `psd_from_gwtc1`).
+6. **Facts recorded as notes** (event.json): the 23 O4b events whose LVK analysis used BayesWave glitch-subtracted
+   data that is not public (`lvk_glitch_subtraction_not_public`; the strain is GWOSC's); calibration-version
+   channel differences (`channel_mismatch`); GW190720_000836, whose GWOSC V1 strain is NaN over the first 2.3 s of the
+   LVK segment (`nan_in_segment`; the file is kept as GWOSC published it).
 7. **Posterior columns** (`pe.posterior_columns`): the 15 sampled parameters (chirp_mass, mass_ratio, a_1, a_2,
    tilt_1, tilt_2, phi_12, phi_jl, theta_jn, luminosity_distance, ra, dec, psi, phase, geocent_time), detector-
-   and source-frame masses, redshift, chi_eff, chi_p, final mass and spin, per-detector matched-filter and optimal
-   SNRs, network SNRs, log_likelihood, log_prior; float64, all samples. The recalibration columns and the many
-   re-parametrisations are left out (they are in the release file that `lvk_metadata.json` names).
+   and source-frame masses, redshift, chi_eff, chi_p, final mass and spin, the tidal parameters of NS analyses,
+   per-detector matched-filter and optimal SNRs, network SNRs, log_likelihood, log_prior; float64, all samples. The
+   recalibration columns and the many re-parametrisations are left out (they are in the release file).
 
 ## Code layout
 
@@ -182,9 +196,9 @@ src/lvk_catalogue/
   select.py      the 283 events, their class, selection and PE files
   net.py         resumable, verified, polite downloads
   pe.py          PE file: inspect analyses, choose one, extract PSD / calibration / posterior / metadata
-  strain.py      strain source per detector, fetch + cut, the analysis-segment rule
-  config.py      config.json (port of make_configs.py)        calib.py  envelope -> calibration prior
-  config_tidal.py  config.json of the NS events on the tidal route (port of make_configs_tidal.py)
+  strain.py      strain source per detector, fetch + cut
+  lvk.py         the LVK analysis' settings as the release states them (segment, band, model, sampler), discrepancies
+  event.py       event.json: data facts, notes
   fetch.py       the fetch stage; `manifest` writes data/manifest.json
   build.py       the dataset folder, index files               card.py   the dataset card
   plots.py       the plots (+ plotting.py, style/)            validate.py, compare.py, publish.py
@@ -198,7 +212,7 @@ tests/           unit tests; test_end_to_end.py (GW150914, network: `uv run pyte
 uv run lvk-catalogue snapshot --refresh       re-snapshot the upstream metadata (then review the diff)
 uv run lvk-catalogue manifest                 write data/manifest.json from a complete fetch
 uv run lvk-catalogue compare --reference <speed-limit checkout> [--write-reference]
-                                              fresh-vs-speed-limit comparison; writes data/reference_segments.json
+                                              data and LVK facts vs speed-limit; writes data/reference_segments.json
 ```
 
 ## Licence
