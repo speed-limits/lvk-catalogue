@@ -6,6 +6,7 @@ rebuild from a tagged commit fetches exactly the same files even if the portals 
 
 Writes
   gwosc_eventapi_GWTC.json         GWOSC's cumulative GWTC event list (https://gwosc.org/eventapi/json/GWTC/)
+  gwosc_eventapi_GWTC-*-marginal.json   the GWTC-1 / 2.1 / 3 marginal lists
   gwosc_events/<event>.json        GWOSC per-event record of every selected event (strain URLs, PE links)
   zenodo/record_<id>.json          Zenodo records of the PE and glitch-subtraction releases, trimmed to the stable
                                    fields (id, doi, title, version, publication date, files: key, size, checksum, url)
@@ -13,7 +14,7 @@ Writes
 from concurrent.futures import ThreadPoolExecutor
 
 from .net import get_json
-from .sources import CLEANED_RELEASES, GWOSC, PE_RELEASES, ZENODO
+from .sources import CLEANED_RELEASES, GWOSC, MARGINAL_LISTS, PE_RELEASES, ZENODO
 from .util import SNAPSHOT, dump
 
 
@@ -30,6 +31,10 @@ def snapshot(refresh=False, snap=SNAPSHOT, log=print):
     p = snap / "gwosc_eventapi_GWTC.json"
     if refresh or not p.exists():
         dump(get_json(f"{GWOSC}/eventapi/json/GWTC/"), p)
+    for c in MARGINAL_LISTS:
+        q = snap / f"gwosc_eventapi_{c}.json"
+        if refresh or not q.exists():
+            dump(get_json(f"{GWOSC}/eventapi/json/{c}/"), q)
     recs = [r for ids, _ in PE_RELEASES.values() for r in ids] + list(CLEANED_RELEASES)
     for r in recs:
         q = snap / "zenodo" / f"record_{r}.json"

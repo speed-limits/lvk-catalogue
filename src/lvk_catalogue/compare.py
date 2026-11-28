@@ -26,16 +26,26 @@ import numpy as np
 from .strain import load_cut
 from .util import DATA, Log, dump, load, sha256_bytes, text_rows
 
-ADDED = {("strain", "*", "kind"), ("lvk", "posterior"), ("lvk", "metadata")}
+ADDED = {("strain", "*", "kind"), ("lvk", "posterior"), ("lvk", "metadata"), ("selection",), ("lvk", "release"), ("lvk", "file_sha256")}
 PATH_FIELDS = {("psd", "*"), ("strain", "*", "path"), ("strain", "*", "sha256")}
+REFERENCE_ONLY = {("root",), ("generator",)}      # speed-limit's output folder / generator record (NS configs): not dataset fields
+
+
+def reference_config(ref, ev):
+    """speed-limit's configuration of an event: the BBH pass', else the NS pass' (tidal or XPHM route)"""
+    for sub in ("catalogue/config", "catalogue_ns/tidal/config", "catalogue_ns/xphm/config"):
+        p = ref / "results" / sub / f"{ev}.json"
+        if p.exists():
+            return p
+    return None
 
 SEGMENT_SCRIPT = r"""
 import hashlib, json, sys
 sys.path.insert(0, sys.argv[1] + "/src")
 from speedlimit import catalogue
 out = {}
-for ev in json.loads(sys.argv[2]):
-    cfg = json.load(open(f"{sys.argv[1]}/results/catalogue/config/{ev}.json"))
+for ev, path in json.loads(sys.argv[2]).items():
+    cfg = json.load(open(path))
     for d in cfg["detectors"]:
         x, dt, t_start = catalogue.segment(cfg, d)
         out[f"{ev}/{d}"] = dict(sha256=hashlib.sha256(x.tobytes()).hexdigest(), t_start=t_start, dt=dt, n=len(x))
@@ -74,7 +84,8 @@ def h5_strain(path):
 
 
 def reference_segments(ref, py, events):
-    r = subprocess.run([str(py), "-c", SEGMENT_SCRIPT, str(ref), json.dumps(events)], capture_output=True, text=True,
+    paths = {ev: str(p) for ev in events if (p := reference_config(ref, ev))}
+    r = subprocess.run([str(py), "-c", SEGMENT_SCRIPT, str(ref), json.dumps(paths)], capture_output=True, text=True,
                        cwd=str(ref))
     if r.returncode:
         raise RuntimeError(r.stderr[-2000:])
@@ -107,8 +118,13 @@ def run(S, ref, py=None, write_reference=False, log=None):
     for ev in events:
         E = out / "events" / ev
         mine = json.loads((E / "config.json").read_text())
-        theirs = json.loads((ref / "results" / "catalogue" / "config" / f"{ev}.json").read_text())
-        R = dict(strain={}, psd={}, calibration={}, config_diffs=[])
+        rp_ = reference_config(ref, ev)
+        if rp_ is None:
+            rep["events"][ev] = dict(note="no speed-limit configuration for this event")
+            tally["no_reference_config"] = tally.get("no_reference_config", 0) + 1
+            continue
+        theirs = json.loads(rp_.read_text())
+        R = dict(reference_config=str(rp_.relative_to(ref)), strain={}, psd={}, calibration={}, config_diffs=[])
         for d in mine["detectors"]:
             x, t0, dt, z = load_cut(E / mine["strain"][d]["path"])
             if d not in theirs["strain"]:
@@ -142,7 +158,7 @@ def run(S, ref, py=None, write_reference=False, log=None):
             ok = text_rows(E / mine["psd"][d]) == text_rows(rp)
             tally["psd_identical" if ok else "psd_differ"] += 1
             R["psd"][d] = ok
-            rdir = next(ref / p_ for p_ in theirs["psd"].values() if "/GWTC-1/" not in p_).parent    # the analysis' folder
+            rdir = next((ref / p_ for p_ in theirs["psd"].values() if "/GWTC-1/GWTC1_P1900011/" not in p_), rp).parent   # the analysis' folder
             for ours, theirs_name in ((f"{d}.txt", f"calibration_{d}.txt"), (f"{d}_pesummary_envelope.txt", f"calibration_envelope_{d}.txt")):
                 p = E / "calibration" / ours
                 if not p.exists():
@@ -156,10 +172,13 @@ def run(S, ref, py=None, write_reference=False, log=None):
                 tally["cal_identical" if ok else "cal_differ"] += 1
                 R["calibration"][ours] = ok
         ok = pe_sha.get(theirs["lvk"]["file"]) == mine["lvk"]["file_sha256"]
+        if not ok and theirs["lvk"]["file"] not in pe_sha:
+            R["pe_sha256_note"] = f"{theirs['lvk']['file']} not in pe_files.csv"
         tally["pe_sha_equal" if ok else "pe_sha_differ"] += 1
         R["pe_sha256_equal"] = ok
         dd = [(p, a, b) for p, a, b in diff(mine, theirs)
-              if not match(p, PATH_FIELDS) and not (match(p, ADDED) and b == "<absent>")]
+              if not match(p, PATH_FIELDS) and not (match(p, ADDED) and b == "<absent>")
+              and not (match(p, REFERENCE_ONLY) and a == "<absent>")]
         R["config_diffs"] = [dict(field=".".join(map(str, p)), ours=a, reference=b) for p, a, b in dd]
         tally["config_identical" if not dd else "config_differ"] += 1
         rep["events"][ev] = R

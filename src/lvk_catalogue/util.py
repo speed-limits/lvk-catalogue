@@ -24,6 +24,8 @@ class Settings:
     work: Path = field(default_factory=lambda: Path(os.environ.get("LVK_CATALOGUE_WORK", "work")))
     out: Path = field(default_factory=lambda: Path(os.environ.get("LVK_CATALOGUE_OUT", "dataset")))
     events: list = field(default_factory=list)
+    classes: list = field(default_factory=list)
+    selections: list = field(default_factory=list)
     max_downloads: int = 3
     min_free_gb: float = 20.0
     threads: int = 4

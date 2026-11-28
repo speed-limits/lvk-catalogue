@@ -13,6 +13,7 @@ from pathlib import Path
 
 from . import __version__
 from .config import chnorm, make_config, pe_channels
+from .config_tidal import make_config_tidal
 from .select import select
 from .util import Log, dump, load, sha256
 
@@ -50,8 +51,16 @@ def build_event(e, work, out):
     analyses = load(W / "analyses.json")
     st = strain_records(work, ev, analyses)
     mism = ";".join(f"{d}:{chnorm(r['channel'])}" for d, r in sorted(st.items()) if r["channel_matches_pe"] is False)
-    cfg, psd_files = make_config(ev, e, a, a["priors_analytic"], W / "files", st, mism,
-                                 gwtc1_dir=(W / "gwtc1") if (W / "gwtc1").exists() else None)
+    if a.get("route") == "tidal":                     # NS events followed through a tidal analysis (config_tidal.py)
+        cfg, psd_files = make_config_tidal(e, a, W / "files", st)
+    else:
+        cfg, psd_files = make_config(ev, e, a, a["priors_analytic"], W / "files", st, mism,
+                                     gwtc1_dir=(W / "gwtc1") if (W / "gwtc1").exists() else None)
+        if e["cls"] != "BBH":                         # an NS event the LVK analysed only with BBH models (route "xphm")
+            cfg["ns_class"] = e["cls"]
+            cfg["flags"].append(f"ns_pass_xphm: GWOSC class {e['cls']} (m2_source < 3 Msun); the LVK analysed it with the BBH model "
+                                "followed here (no tides), as the BBH pass")
+    cfg["selection"] = e["selection"]
     E = Path(out) / "events" / ev
     if E.exists():                       # stale files of a detector no longer in the config
         for p in list(E.glob("strain/*.npz")) + list(E.glob("psd/*.txt")) + list(E.glob("calibration/*.txt")):
@@ -73,7 +82,7 @@ def build_event(e, work, out):
 
 def run(S, log=None):
     log = log or Log(S.work / "logs" / "build.log")
-    sel = select(events=S.events)
+    sel = select(events=S.events, classes=S.classes, selections=S.selections)
     nf = nskip = 0
     for e in sel:
         if not (Path(S.work) / "pe" / e["event"] / "done.json").exists():
@@ -112,12 +121,14 @@ def event_rows(out):
         c = json.loads(p.read_text())
         md = json.loads((p.parent / "lvk_metadata.json").read_text())
         ev = c["event"]
-        row = dict(event=ev, release=c["lvk"]["release"], catalog=c["catalog"], run=c["run"], gps=c["gps_gwosc"],
+        row = dict(event=ev, release=c["catalog"].replace("-confident", "").replace("-marginal", ""), catalog=c["catalog"],
+                   **{"class": c.get("ns_class", "BBH")}, selection=c.get("selection"), run=c["run"], gps=c["gps_gwosc"],
                    trigger_time=c["trigger_time"], detectors=",".join(c["detectors"]), n_detectors=len(c["detectors"]),
                    duration=c["duration"], post_trigger_duration=c["post_trigger_duration"],
                    f_min=min(c["f_min"].values()), f_max=max(c["f_max"].values()), f_ref=c["f_ref"],
                    **{f"strain_{d}": c["strain"][d]["kind"] if d in c["strain"] else None for d in ("H1", "L1", "V1")},
-                   lvk_analysis=c["lvk"]["analysis"], lvk_file=md["file"], lvk_doi=md.get("doi"), lvk_nsamples=c["lvk"]["nsamples"],
+                   lvk_release=c["lvk"]["release"], lvk_analysis=c["lvk"]["analysis"], lvk_file=md["file"],
+                   waveform=c.get("waveform"), lvk_doi=md.get("doi"), lvk_nsamples=c["lvk"]["nsamples"],
                    lvk_sampling_frequency=c["lvk"]["sampling_frequency"], lvk_ln_bayes_factor=c["lvk"]["ln_bayes_factor"],
                    network_snr_gwosc=c["network_snr_gwosc"],
                    flags=";".join(f.split(":")[0] for f in c["flags"]), runnable=c["runnable"], folder=f"events/{ev}",

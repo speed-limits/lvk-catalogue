@@ -19,7 +19,11 @@ from .util import Log, Settings, limit_threads
 def common(p):
     p.add_argument("--work", default=os.environ.get("LVK_CATALOGUE_WORK", "work"), help="work folder (default ./work)")
     p.add_argument("--out", default=os.environ.get("LVK_CATALOGUE_OUT", "dataset"), help="dataset folder (default ./dataset)")
-    p.add_argument("--events", nargs="*", default=[], help="only these events (default: all 273)")
+    p.add_argument("--events", nargs="*", default=[], help="only these events (default: all 283)")
+    p.add_argument("--class", dest="classes", nargs="*", default=[], choices=["BBH", "NSBH", "BNS"],
+                   help="only these source classes (default: all)")
+    p.add_argument("--selection", dest="selections", nargs="*", default=[], choices=["confident", "marginal"],
+                   help="only confident / marginal events (default: both)")
     p.add_argument("--threads", type=int, default=int(os.environ.get("LVK_CATALOGUE_THREADS", 4)),
                    help="processes / threads for CPU work (default 4)")
     p.add_argument("--nice", type=int, default=int(os.environ.get("LVK_CATALOGUE_NICE", 10)), help="niceness increment (default 10)")
@@ -67,15 +71,15 @@ def main(argv=None):
         except OSError:
             pass
     limit_threads(a.threads)
-    S = Settings(work=a.work, out=a.out, events=a.events, max_downloads=a.max_downloads, min_free_gb=a.min_free_gb,
+    S = Settings(work=a.work, out=a.out, events=a.events, classes=a.classes, selections=a.selections, max_downloads=a.max_downloads, min_free_gb=a.min_free_gb,
                  threads=a.threads, keep_raw=a.keep_raw, keep_pe=a.keep_pe, repo_id=a.repo_id, draws=a.draws)
     log = Log(S.work / "logs" / f"{a.cmd}.log")
     rc = 0
     if a.cmd == "select":
         from .select import counts, select
-        sel = select(events=S.events)
+        sel = select(events=S.events, classes=S.classes, selections=S.selections)
         for e in sel:
-            print(e["event"], e["release"], e["run"], e["pe"]["key"])
+            print(e["event"], e["cls"], e["selection"], e["release"], e["run"], e["pe"]["key"])
         print(dict(sorted(counts(sel).items())), len(sel))
     elif a.cmd == "snapshot":
         from .snapshot import snapshot

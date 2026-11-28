@@ -51,6 +51,11 @@ def fetch(url, dest, size=None, md5=None, sha256=None, min_free_gb=0.0, tries=8)
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_name(dest.name + ".part")
     t0 = time.time()
+    if dest.exists():                     # a kept file (--keep-raw / --keep-pe) is only ever renamed from .part after verification
+        h = file_hashes(dest)
+        if (not size or dest.stat().st_size == size) and (not md5 or h["md5"] == md5) and (not sha256 or h["sha256"] == sha256):
+            return dict(bytes=dest.stat().st_size, **h, seconds=round(time.time() - t0, 1), retries=0, reused=True)
+        dest.unlink()
     check_disk(dest.parent, (size or 0) - (part.stat().st_size if part.exists() else 0), min_free_gb)
     last = None
     for k in range(tries):

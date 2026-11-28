@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 from .net import fetch, head_size
-from .sources import BULK, CLEANED_RELEASES, SPECIAL_4K, bulk_urls, doc_channel  # noqa: F401
+from .sources import BULK, CLEANED_RELEASES, SPECIAL_4K, T1700406_GW170817, bulk_urls, doc_channel  # noqa: F401
 from .util import SNAPSHOT, dump, load, read_npz, sha256, write_npz
 
 PAD = 8                      # seconds kept on each side of the analysis segment
@@ -67,6 +67,9 @@ def frames(snap=SNAPSHOT):
             if m:
                 out.append(dict(det=m.group(1) + "1", start=int(m.group(3)), dur=int(m.group(4)), key=f["key"], url=f["url"],
                                 size=f["size"], md5=f["checksum"].split(":")[1], release=cat, zenodo_record=rid, doi=rec.get("doi")))
+    m = FRAME_RE.search(T1700406_GW170817)                 # GW170817 L1: the GWTC-1 analysis' C02 glitch-subtracted frame
+    out.append(dict(det=m.group(1) + "1", start=int(m.group(3)), dur=int(m.group(4)), key=T1700406_GW170817.rsplit("/", 1)[1],
+                    url=T1700406_GW170817, size=None, md5=None, release="GWTC-1 (LIGO-T1700406 v3)", zenodo_record=None, doi=None))
     return out
 
 

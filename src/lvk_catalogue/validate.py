@@ -4,7 +4,8 @@
 
 Checks, each reported per event and summarised:
   checksums     every file in SHA256SUMS exists with that sha256, and every file is listed
-  counts        events per (release, run) equal sources.EXPECTED_COUNTS (only for a full build, not with --events)
+  counts        BBH events per (release, run) equal sources.EXPECTED_COUNTS and events per class sources.EXPECTED_CLASSES
+                (BBH 273, BNS 2, NSBH 8; only for a full build, not with --events / --class)
   loads         every config.json / lvk_metadata.json parses, every npz loads without pickle, every parquet reads,
                 every PSD / calibration text file parses as a finite numeric table, every PNG decodes
   config        every path in config.json exists; strain sha256 in the config equals the npz's
@@ -23,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 from .pe import SAMPLED
-from .sources import EXPECTED_COUNTS
+from .sources import EXPECTED_CLASSES, EXPECTED_COUNTS
 from .strain import load_cut, segment
 from .util import DATA, Log, dump, read_npz, sha256, sha256_bytes
 
@@ -71,12 +72,12 @@ def check_event(E, require_plots, ref):
     if md["analysis"] != cfg["lvk"]["analysis"] or md["sha256"] != cfg["lvk"]["file_sha256"]:
         errs.append("lvk_metadata.json does not match config.json lvk")
     t = pq.read_table(E / "lvk_posterior.parquet")
-    for k in SAMPLED:
+    for k in [k for k in SAMPLED if k not in md.get("posterior_columns_not_in_release", [])]:
         if k not in t.column_names:
             errs.append(f"posterior: no {k}")
         else:
             col = t[k].to_numpy()
-            if col.dtype != np.float64 or not np.all(np.isfinite(col)):
+            if col.dtype != np.float64 or not np.all(np.isfinite(col)):   # (every sampled parameter the release has)
                 errs.append(f"posterior: {k} not finite float64")
     if t.num_rows != cfg["lvk"]["nsamples"]:
         errs.append(f"posterior rows {t.num_rows} != nsamples {cfg['lvk']['nsamples']}")
@@ -128,7 +129,7 @@ def check_event(E, require_plots, ref):
 def run(S, log=None, require_plots=False, full=None):
     out = Path(S.out)
     log = log or Log(S.work / "logs" / "validate.log")
-    full = (not S.events) if full is None else full
+    full = (not S.events and not S.classes and not S.selections) if full is None else full
     ref = json.loads(REFERENCE_SEGMENTS.read_text())["segments"] if REFERENCE_SEGMENTS.exists() else {}
     report = dict(dataset=str(out), checks={}, events={})
     bad, n = check_sums(out)
@@ -139,10 +140,12 @@ def run(S, log=None, require_plots=False, full=None):
     folders = sorted(p.name for p in (out / "events").iterdir() if p.is_dir())
     if sorted(ev["event"]) != folders:
         bad.append("events.parquet rows != event folders")
-    cnt = Counter(zip(ev["release"], ev["run"]))
-    cnt_ok = dict(cnt) == EXPECTED_COUNTS
-    report["checks"]["counts"] = dict(found={f"{a} {b}": n for (a, b), n in sorted(cnt.items())}, ok=cnt_ok, checked=full)
-    log(f"counts: {dict(sorted(cnt.items()))} -> {'OK' if cnt_ok else 'MISMATCH'}{'' if full else ' (not checked: partial build)'}")
+    bbh = ev[ev["class"] == "BBH"]
+    cnt = Counter(zip(bbh["release"], bbh["run"]))
+    cnt.update(Counter(ev["class"]))
+    cnt_ok = dict(cnt) == {**EXPECTED_COUNTS, **EXPECTED_CLASSES}
+    report["checks"]["counts"] = dict(found={" ".join(k) if isinstance(k, tuple) else k: n for k, n in sorted(cnt.items(), key=str)}, ok=cnt_ok, checked=full)
+    log(f"counts: {dict(sorted(cnt.items(), key=str))} -> {'OK' if cnt_ok else 'MISMATCH'}{'' if full else ' (not checked: partial build)'}")
     nfail = len(bad) + (0 if (cnt_ok or not full) else 1)
     names = [e for e in folders if not S.events or e in S.events]
     nref = 0

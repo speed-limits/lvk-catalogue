@@ -40,6 +40,11 @@ SAMPLED = ["chirp_mass", "mass_ratio", "a_1", "a_2", "tilt_1", "tilt_2", "phi_12
 DERIVED = ["mass_1", "mass_2", "total_mass", "mass_1_source", "mass_2_source", "chirp_mass_source", "total_mass_source",
            "redshift", "chi_eff", "chi_p", "final_mass", "final_mass_source", "final_spin"]
 TAIL = ["network_matched_filter_snr", "network_optimal_snr", "log_likelihood", "log_prior"]
+NS_EXTRA = ["chi_1", "chi_2", "lambda_1", "lambda_2", "lambda_tilde", "delta_lambda_tilde"]    # tidal analyses only
+# GWTC-1 (GW170817) column names -> the PESummary / bilby names used everywhere else
+GWTC1_NAMES = {"m1_detector_frame_Msun": "mass_1", "m2_detector_frame_Msun": "mass_2", "luminosity_distance_Mpc": "luminosity_distance",
+               "right_ascension": "ra", "declination": "dec", "spin1": "a_1", "spin2": "a_2", "costilt1": "cos_tilt_1",
+               "costilt2": "cos_tilt_2", "costheta_jn": "cos_theta_jn", "lambda1": "lambda_1", "lambda2": "lambda_2"}
 
 
 def s(x):
@@ -88,15 +93,16 @@ def flat_config(g):
     return out
 
 
-def inspect(path, event, release, key, sha256):
+def inspect(path, event, release, key, sha256, file_label=None):
     """one record per analysis in the file (speed-limit inspect_pe.inspect_file, without writing)"""
     recs = []
+    file_label = file_label or f"pe/{release}/{key}"
     with h5py.File(path, "r") as f:
         for a in [k for k in f if k not in ("history", "version")]:
             g = f[a]
             if not isinstance(g, h5py.Group):
                 continue
-            rec = dict(event=event, release=release, file=f"pe/{release}/{key}", file_sha256=sha256, analysis=a,
+            rec = dict(event=event, release=release, file=file_label, file_sha256=sha256, analysis=a,
                        nsamples=int(g["posterior_samples"].shape[0]) if "posterior_samples" in g else None)
             if "approximant" in g:
                 rec["approximant"] = s(g["approximant"])
@@ -153,11 +159,11 @@ def default_analysis(recs, pref_label):
     return d
 
 
-def posterior_columns(names):
+def posterior_columns(names, extra=()):
     """the dataset's posterior columns: every sampled parameter, the main derived ones, per-detector and network SNRs,
-    log likelihood and prior. Returns [(output name, source name)]."""
+    log likelihood and prior (+ `extra`: the tidal parameters of an NS analysis). Returns [(output name, source name)]."""
     names = list(names)
-    out = [(k, k) for k in SAMPLED + DERIVED if k in names]
+    out = [(k, k) for k in SAMPLED + DERIVED + list(extra) if k in names]
     dets = sorted({m.group(1) for n in names if (m := re.match(r"([HLVKG]1)_optimal_snr$", n))})
     for d in dets:
         for src in (f"{d}_matched_filter_abs_snr", f"{d}_matched_filter_snr_abs"):
@@ -169,20 +175,20 @@ def posterior_columns(names):
     return out
 
 
-def write_posterior(ps, path, meta):
+def write_posterior(ps, path, meta, extra=(), cols=None):
     import pyarrow as pa
     import pyarrow.parquet as pq
-    cols = posterior_columns(ps.dtype.names)
+    cols = cols or posterior_columns(ps.dtype.names, extra)
     tab = pa.table({o: pa.array(np.asarray(ps[src], dtype=np.float64)) for o, src in cols})
     tab = tab.replace_schema_metadata({k: str(v) for k, v in meta.items()})
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
     pq.write_table(tab, tmp, compression="zstd", compression_level=9, write_statistics=True)
     tmp.replace(path)
-    return [o for o, _ in cols], [k for k in SAMPLED + DERIVED + TAIL if k not in {o for o, _ in cols}]
+    return [o for o, _ in cols], [k for k in SAMPLED + DERIVED + TAIL + list(extra) if k not in {o for o, _ in cols}]
 
 
-def extract(path, event, rel, fileinfo, analysis, outdir):
+def extract(path, event, rel, fileinfo, analysis, outdir, extra=()):
     """write the chosen analysis' PSDs, calibration files, posterior and metadata into outdir"""
     outdir = Path(outdir)
     key = fileinfo["key"]
@@ -220,8 +226,8 @@ def extract(path, event, rel, fileinfo, analysis, outdir):
     mm = md.get("meta_data", {}) if isinstance(md, dict) else {}
     oth = md.get("other", {}) if isinstance(md, dict) else {}
     cols, missing = write_posterior(ps, outdir / "posterior.parquet",
-                                    dict(event=event, release=rel, file=key, analysis=analysis, sha256=fileinfo["sha256"]))
-    meta = dict(event=event, release=rel, file=key, url=fileinfo["url"], doi=fileinfo.get("doi"),
+                                    dict(event=event, release=rel, file=key, analysis=analysis, sha256=fileinfo["sha256"]), extra)
+    meta = dict(event=event, release=rel, file=key, source=fileinfo.get("source"), url=fileinfo["url"], doi=fileinfo.get("doi"),
                 zenodo_record=fileinfo.get("zenodo_record"), sha256=fileinfo["sha256"], md5=fileinfo["md5"],
                 bytes=fileinfo["bytes"], analysis=analysis, description=description, approximant=approximant,
                 waveform_approximant=cfgn.get("waveform-approximant"), waveform_arguments=cfgn.get("waveform-arguments-dict"),
@@ -252,3 +258,77 @@ def chosen(work, event):
     """the extracted record of an event (after the fetch stage)"""
     d = Path(work) / "pe" / event
     return load(d / "analysis.json"), d
+
+
+# ------------------------------------------------------------------------------------------- the NS events (tidal route)
+def dec(v):
+    """speed-limit make_configs_tidal.dec: a dataset's first element, decoded"""
+    v = v[()] if hasattr(v, "shape") else v
+    if isinstance(v, np.ndarray):
+        v = v.ravel()[0] if v.size else ""
+    return v.decode() if isinstance(v, bytes) else v
+
+
+def tidal_inputs(path, analysis):
+    """what speed-limit's make_configs_tidal.py reads from the h5 file, so the config can be made offline: the run's
+    own config copy (meta_data/other/config_file, else config_file/config), meta_data, analytic priors and the
+    extremes of the released prior samples"""
+    with h5py.File(path, "r") as h:
+        g = h[analysis]
+        cfg, sec = {}, None
+        for sec_ in ("meta_data/other/config_file", "config_file/config"):
+            if sec_ in g:
+                cfg = {k.replace("_", "-"): dec(g[sec_][k]) for k in g[sec_] if not isinstance(g[sec_][k], h5py.Group)}
+                sec = sec_
+                break
+        md = {k: dec(v) for k, v in g["meta_data/meta_data"].items() if not isinstance(v, h5py.Group)} if "meta_data/meta_data" in g else {}
+        pri = {k: dec(g["priors/analytic"][k]) for k in g["priors/analytic"]} if "priors" in g and "analytic" in g["priors"] else {}
+        ps = {}
+        if "priors" in g and "samples" in g["priors"]:
+            smp = g["priors/samples"]
+            for out, k in dict(q="mass_ratio", chi_1="chi_1", chi_2="chi_2", a_1="a_1", a_2="a_2", d_L="luminosity_distance",
+                               lambda_1="lambda_1", lambda_2="lambda_2", m_c="chirp_mass").items():
+                if k in smp:
+                    ps[out] = (float(np.min(smp[k][()])), float(np.max(smp[k][()])))
+        n = len(g["posterior_samples"])
+    return jsonable(dict(run_config=cfg, run_config_section=sec, md=md, priors=pri, prior_sample_bounds=ps, nsamples=n))
+
+
+def extract_gw170817(h5, psd_dat, cal_tar, outdir, info, analysis):
+    """GWTC-1 GW170817 (speed-limit inspect_pe.gwtc1_gw170817): samples from LIGO-P1800370 (no PSDs in the file), PSDs from
+    LIGO-P1900011 (columns f, H1, L1, V1), calibration envelopes from LIGO-P1900040 (one file per detector)"""
+    import tarfile
+    outdir = Path(outdir)
+    psd = np.loadtxt(psd_dat)
+    for i, ifo in enumerate(["H1", "L1", "V1"]):
+        write_bytes(outdir / "files" / f"psd_{ifo}.txt", savetxt_bytes(
+            psd[:, [0, i + 1]], f"GW170817 GWTC-1 PSD {ifo} from GWTC1_GW170817_PSDs.dat (LIGO-P1900011)\nfrequency[Hz] PSD[1/Hz]"))
+    cal = []
+    with tarfile.open(cal_tar) as t:
+        for m in t.getmembers():
+            mm = re.search(r"_([HLV])_CalEnv\.txt$", m.name)
+            if m.isfile() and mm:
+                ifo = mm.group(1) + "1"
+                cal.append(ifo)
+                write_bytes(outdir / "files" / f"calibration_{ifo}.txt", savetxt_bytes(
+                    np.loadtxt(t.extractfile(m)), f"GW170817 GWTC-1 calibration {ifo} from {m.name} (LIGO-P1900040)\n"
+                    "frequency median_amp median_phase lower_amp lower_phase upper_amp upper_phase"))
+    with h5py.File(h5, "r") as f:
+        ps = f[analysis][()]
+    cols = [(GWTC1_NAMES.get(n, n), n) for n in ps.dtype.names]
+    names, _ = write_posterior(ps, outdir / "posterior.parquet", dict(event="GW170817", release="GWTC-1", file=info["key"],
+                                                                     analysis=analysis, sha256=info["sha256"]), cols=cols)
+    meta = dict(event="GW170817", release="GWTC-1", file=info["key"], source=info.get("source"), url=info["url"], doi=None,
+                sha256=info["sha256"], md5=info["md5"], bytes=info["bytes"], analysis=analysis,
+                description="GWTC-1 GW170817 posterior samples, IMRPhenomPv2_NRTidal, low-spin prior (LALInference)",
+                approximant="IMRPhenomPv2_NRTidal", waveform_approximant="IMRPhenomPv2_NRTidal", waveform_arguments=None,
+                reference_frequency=None, sampler=dict(name="LALInference"), ln_evidence=None, ln_evidence_error=None,
+                ln_bayes_factor=None, ln_noise_evidence=None, nsamples=int(len(ps)), posterior_columns=names,
+                posterior_column_names_in_release={GWTC1_NAMES.get(n, n): n for n in ps.dtype.names},
+                posterior_columns_not_in_release=[k for k in SAMPLED if k not in names],
+                psd_source="LIGO-P1900011 GWTC1_GW170817_PSDs.dat", calibration_source="LIGO-P1900040 GWTC1_GW170817_CalEnv.tar.gz",
+                versions={}, priors={}, meta_data={}, config={},
+                note="GWTC-1 released the samples without phase, polarisation, coalescence time or a config; the sky was fixed at NGC 4993")
+    dump(jsonable(meta), outdir / "metadata.json")
+    return dict(event="GW170817", release="GWTC-1", file="pe/GWTC-1/GW170817_GWTC-1.hdf5", file_sha256=info["sha256"],
+                analysis=analysis, nsamples=int(len(ps)), psd_ifos=["H1", "L1", "V1"], calibration_ifos=sorted(cal))

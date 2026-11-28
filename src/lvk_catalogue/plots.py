@@ -23,7 +23,9 @@ from .strain import load_cut, segment as cut_segment
 LABEL = dict(chirp_mass=r"$\mathcal{M}$ [M$_\odot$]", mass_ratio=r"$q$", a_1=r"$a_1$", a_2=r"$a_2$", tilt_1=r"$\theta_1$",
              tilt_2=r"$\theta_2$", phi_12=r"$\phi_{12}$", phi_jl=r"$\phi_{JL}$", theta_jn=r"$\theta_{JN}$",
              luminosity_distance=r"$d_L$ [Mpc]", ra=r"$\alpha$", dec=r"$\delta$", psi=r"$\psi$", phase=r"$\phi$",
-             geocent_time=r"$t_c - t_{\rm trig}$ [ms]")
+             geocent_time=r"$t_c - t_{\rm trig}$ [ms]", mass_1=r"$m_1$ [M$_\odot$]", mass_2=r"$m_2$ [M$_\odot$]",
+             lambda_1=r"$\Lambda_1$", lambda_2=r"$\Lambda_2$")
+NS_KEYS = ["lambda_1", "lambda_2"]
 
 
 def segment(cfg, det, E):
@@ -57,11 +59,21 @@ def whiten(fd, freqs, cfg, det, E, T):
 
 
 def lvk_samples(E, n_draw, rng):
+    """(all samples, draws for the waveform band, the corner's parameters). BBH: the 15 sampled parameters. NS events:
+    those of the 15 the release has (aligned-spin analyses lack phi_12 / phi_jl; GWTC-1 GW170817 has no phase, psi or
+    time), plus the component masses where the chirp mass is missing, plus the tidal deformabilities; constant columns
+    (a fixed sky) are left out."""
     import pandas as pd
-    df = pd.read_parquet(E / "lvk_posterior.parquet", columns=SAMPLED)
-    X = {k: df[k].to_numpy(float) for k in SAMPLED}
-    i = rng.choice(len(X["phase"]), min(n_draw, len(X["phase"])), replace=False)
-    return X, {k: v[i] for k, v in X.items()}
+    df = pd.read_parquet(E / "lvk_posterior.parquet")
+    X = {k: df[k].to_numpy(float) for k in df.columns}
+    if all(k in X for k in SAMPLED) and not any(k in X for k in NS_KEYS):
+        keys = list(SAMPLED)
+    else:
+        keys = [k for k in SAMPLED if k in X] + [k for k in ("mass_1", "mass_2") if "chirp_mass" not in X and k in X] + [k for k in NS_KEYS if k in X]
+        keys = [k for k in keys if np.ptp(X[k]) > 0]
+    n = len(df)
+    i = rng.choice(n, min(n_draw, n), replace=False)
+    return X, {k: v[i] for k, v in X.items()}, keys
 
 
 def waveform_arguments(cfg, md):
@@ -76,13 +88,22 @@ def waveform_arguments(cfg, md):
 
 
 def reconstruction(cfg, md, E, draws):
-    """whitened data and whitened LVK waveforms per detector on the analysis grid"""
+    """whitened data and whitened LVK waveforms per detector on the analysis grid (no waveforms where the release
+    lacks the parameters to draw them: GWTC-1 GW170817)"""
     import bilby
     from scipy.signal.windows import tukey
     bilby.core.utils.logger.setLevel("ERROR")
     T = cfg["duration"]
     fs = analysis_rate(cfg)
     wargs = waveform_arguments(cfg, md)
+    tidal = "lambda_1" in draws or "lambda_2" in draws
+    if tidal:
+        wargs["waveform_approximant"] = md.get("waveform_approximant") or md.get("approximant")
+    can_draw = all(k in draws for k in ("phase", "geocent_time", "psi", "ra", "dec", "luminosity_distance", "theta_jn"))
+    if can_draw:
+        n = len(draws["phase"])
+        for k in ("phi_12", "phi_jl", "tilt_1", "tilt_2"):          # aligned-spin analyses: angles irrelevant to the model
+            draws.setdefault(k, np.zeros(n))
     out = {}
     for det in cfg["detectors"]:
         x, dt, t_start, _, _ = segment(cfg, det, E)
@@ -95,11 +116,12 @@ def reconstruction(cfg, md, E, draws):
         ifo = bilby.gw.detector.get_empty_interferometer(det)
         ifo.set_strain_data_from_zero_noise(sampling_frequency=fs, duration=T, start_time=t_start)
         wfg = bilby.gw.WaveformGenerator(duration=T, sampling_frequency=fs, start_time=t_start,
-                                         frequency_domain_source_model=bilby.gw.source.lal_binary_black_hole,
-                                         parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
+                                         frequency_domain_source_model=bilby.gw.source.lal_binary_neutron_star if tidal else bilby.gw.source.lal_binary_black_hole,
+                                         parameter_conversion=bilby.gw.conversion.convert_to_lal_binary_neutron_star_parameters if tidal
+                                         else bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters,
                                          waveform_arguments=wargs)
         W = []
-        for j in range(len(draws["phase"])):
+        for j in range(len(draws["phase"]) if can_draw else 0):
             p = {k: float(v[j]) for k, v in draws.items()}
             try:
                 h = ifo.get_detector_response(wfg.frequency_domain_strain(p), p)
@@ -110,11 +132,9 @@ def reconstruction(cfg, md, E, draws):
     return out
 
 
-def plot_posterior(cfg, X, rec, outdir, plt, C):
+def plot_posterior(cfg, X, rec, outdir, plt, C, keys=SAMPLED):
     import corner
-    keys = SAMPLED
-    Y = np.column_stack([X[k] - (cfg["trigger_time"] if k == "geocent_time" else 0) for k in keys])
-    Y[:, -1] *= 1e3
+    Y = np.column_stack([(X[k] - cfg["trigger_time"]) * 1e3 if k == "geocent_time" else X[k] for k in keys])
     rng = np.random.default_rng(0)
     Y = Y[rng.choice(len(Y), min(len(Y), 20000), replace=False)]
     K = len(keys)
@@ -133,11 +153,11 @@ def plot_posterior(cfg, X, rec, outdir, plt, C):
     nd = len(dets)
     left, right, top, bottom = 0.50, 0.985, 0.93, 0.60
     h = (top - bottom) / nd
-    mc = np.median(X["chirp_mass"])
+    mc = np.median(X["chirp_mass"]) if "chirp_mass" in X else float(np.median((X["mass_1"] * X["mass_2"]) ** 0.6 / (X["mass_1"] + X["mass_2"]) ** 0.2))
     tau = 2.18 * (1.21 / mc) ** (5 / 3) * (100 / 40.0) ** (8 / 3)
     t_lo = -float(np.clip(tau, 0.15, 0.4))
     t_hi = 0.05
-    tm = np.median(X["geocent_time"]) - cfg["trigger_time"]
+    tm = np.median(X["geocent_time"]) - cfg["trigger_time"] if "geocent_time" in X else 0.0
     axs = []
     for i, det in enumerate(dets):
         ax = fig.add_axes([left, top - (i + 1) * h + 0.012, right - left, h - 0.024], sharex=axs[0] if axs else None)
@@ -162,7 +182,7 @@ def plot_posterior(cfg, X, rec, outdir, plt, C):
     esc = (lambda x: x.replace("_", r"\_")) if plt.rcParams["text.usetex"] else (lambda x: x)
     fig.text(left, 0.995, esc(cfg["event"]), fontsize=40, va="top")
     fig.text(left, 0.968, cfg["catalog"].replace("-confident", "") + f", {cfg['run']}, " + "+".join(dets)
-             + ";  LVK " + esc(lv["analysis"]) + f", {len(X['phase']):,} samples", fontsize=22, va="top")
+             + ";  LVK " + esc(lv["analysis"]) + f", {len(next(iter(X.values()))):,} samples", fontsize=22, va="top")
     fig.savefig(outdir / "posterior.png", dpi=55)
     plt.close(fig)
 
@@ -269,9 +289,9 @@ def one(args):
     md = json.loads((E / "lvk_metadata.json").read_text())
     outdir = E / "plots"
     outdir.mkdir(exist_ok=True)
-    X, dr = lvk_samples(E, draws, np.random.default_rng(1))
+    X, dr, keys = lvk_samples(E, draws, np.random.default_rng(1))
     rec = reconstruction(cfg, md, E, dr)
-    plot_posterior(cfg, X, rec, outdir, plt, C)
+    plot_posterior(cfg, X, rec, outdir, plt, C, keys)
     plot_asd(cfg, E, outdir, plt, C)
     plot_q(cfg, E, outdir, plt, C)
     plot_cal(cfg, E, outdir, plt, C)
@@ -282,7 +302,8 @@ def run(S, log=print, force=False):
     from multiprocessing import get_context
     evs = S.events or sorted(os.listdir(S.out / "events"))
     from .select import select
-    evs = [e["event"] for e in select(events=evs)] if S.events else evs
+    if S.events or S.classes or S.selections:
+        evs = [e["event"] for e in select(events=S.events, classes=S.classes, selections=S.selections) if e["event"] in evs]
     todo = [e for e in evs if force or not all((S.out / "events" / e / "plots" / f"{k}.png").exists()
                                                for k in ("posterior", "asd", "qtransform", "calibration"))]
     log(f"plots: {len(todo)} of {len(evs)} events to draw, {S.threads} processes")

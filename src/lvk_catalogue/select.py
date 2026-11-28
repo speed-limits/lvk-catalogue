@@ -11,7 +11,7 @@ nocosmo file (as speed-limit did). GWTC-4.1 and GWTC-5.0 publish one combined fi
 import datetime as dt
 import re
 
-from .sources import DOIS, PE_RELEASES, run_of
+from .sources import DOIS, MARGINAL_LISTS, NS_ANALYSIS, PE_RELEASES, run_of
 from .util import SNAPSHOT, load
 
 EVENT_RE = re.compile(r"(GW\d{6}(?:_\d{6})?)")
@@ -64,19 +64,46 @@ def choose_file(files):
     return files[0]
 
 
-def select(snap=SNAPSHOT, events=None):
-    """the selected events, sorted by GPS time: dicts with the GWOSC list entry and the chosen PE file"""
-    gw = load(snap / "gwosc_eventapi_GWTC.json")["events"]
+def ns_file(name, f):
+    """the PE file of an NS event whose followed analysis is in another release (sources.NS_ANALYSIS)"""
+    spec = NS_ANALYSIS.get(name, {})
+    if "url" not in spec:
+        return f
+    key = spec["url"].rsplit("/", 1)[1] if not spec["url"].endswith("/content") else spec["url"].split("/files/")[1].split("/")[0]
+    return dict(release=spec["release"], key=key, url=spec["url"], size=None, md5=spec["md5"],
+                zenodo_record=None, doi=spec.get("doi"), source=spec["source"])
+
+
+def select(snap=SNAPSHOT, events=None, classes=None, selections=None):
+    """the selected events, sorted by GPS time: every event with published PE of GWOSC's cumulative GWTC list
+    (selection "confident") and of the GWTC-1/2.1/3 marginal lists ("marginal"); dicts with the GWOSC list entry,
+    the class and the PE file the followed analysis is read from. classes / selections filter."""
+    lists = [("confident", load(snap / "gwosc_eventapi_GWTC.json")["events"])]
+    for c in MARGINAL_LISTS:
+        p = snap / f"gwosc_eventapi_{c}.json"
+        if p.exists():
+            lists.append(("marginal", load(p)["events"]))
     pf = pe_files(snap)
-    out = []
-    for key, e in sorted(gw.items(), key=lambda kv: kv[1]["GPS"]):
-        name = pe_name(e["commonName"], pf, e["GPS"])
-        if name is None or cls(e) != "BBH":
-            continue
-        f = choose_file(pf[name])
-        out.append(dict(event=name, gwosc_key=key, gwosc_name=e["commonName"], catalog=e["catalog.shortName"],
-                        run=run_of(e["catalog.shortName"], e["GPS"]), gps=e["GPS"], release=f["release"],
-                        network_snr=e.get("network_matched_filter_snr"), jsonurl=e["jsonurl"], pe=f))
+    out, seen = [], set()
+    for sel, gw in lists:
+        for key, e in gw.items():
+            name = pe_name(e["commonName"], pf, e["GPS"])
+            if name is None and e["commonName"] in NS_ANALYSIS:          # GW170817: GWTC-1, not in the Zenodo PE releases
+                name = e["commonName"]
+            if name is None or name in seen:
+                continue
+            seen.add(name)
+            f = ns_file(name, choose_file(pf[name]) if name in pf else None)
+            out.append(dict(event=name, gwosc_key=key, gwosc_name=e["commonName"], catalog=e["catalog.shortName"],
+                            run=run_of(e["catalog.shortName"], e["GPS"]), gps=e["GPS"],
+                            release=catalogue_release(e["catalog.shortName"]), cls=cls(e), selection=sel,
+                            network_snr=e.get("network_matched_filter_snr"), p_astro=e.get("p_astro"), far=e.get("far"),
+                            jsonurl=e["jsonurl"], pe=f))
+    out.sort(key=lambda r: r["gps"])
+    if classes:
+        out = [r for r in out if r["cls"] in classes]
+    if selections:
+        out = [r for r in out if r["selection"] in selections]
     if events:
         want = set(events)
         out = [r for r in out if r["event"] in want or r["gwosc_name"] in want]
@@ -86,6 +113,14 @@ def select(snap=SNAPSHOT, events=None):
     return out
 
 
+def catalogue_release(short):
+    """GWOSC catalogue short name -> release name (GWTC-2.1-confident -> GWTC-2.1)"""
+    return short.replace("-confident", "").replace("-marginal", "")
+
+
 def counts(sel):
+    """BBH per (release, run), plus every class"""
     from collections import Counter
-    return Counter((r["release"], r["run"]) for r in sel)
+    c = Counter((r["release"], r["run"]) for r in sel if r["cls"] == "BBH")
+    c.update(Counter(r["cls"] for r in sel))
+    return c

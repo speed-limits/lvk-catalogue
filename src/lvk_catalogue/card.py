@@ -14,17 +14,22 @@ SOURCES = """\
 | GWTC-2.1 glitch-subtracted frames (O3a) | BayesWave glitch-subtracted strain | [10.5281/zenodo.6477075](https://doi.org/10.5281/zenodo.6477075) |
 | GWTC-3 glitch-subtracted frames (O3b) | as above | [10.5281/zenodo.5546679](https://doi.org/10.5281/zenodo.5546679) |
 | GWTC-4.0 glitch-subtracted frames (O4a) | as above | [10.5281/zenodo.16857059](https://doi.org/10.5281/zenodo.16857059) |
-| GWTC-1 PSDs, LIGO-P1900011 | V1 PSD of GW170729 and GW170809 (absent from GWTC-2.1) | https://dcc.ligo.org/LIGO-P1900011/public |
+| GWTC-1 GW170817: LIGO-P1800370 (samples), P1900011 (PSDs), P1900040 (calibration), T1700406 v3 (L1 glitch-subtracted frame) | GW170817 | https://dcc.ligo.org/LIGO-P1800370/public |
+| GWTC-1 PSDs, LIGO-P1900011 | also the V1 PSD of GW170729 and GW170809 (absent from GWTC-2.1) | https://dcc.ligo.org/LIGO-P1900011/public |
+| GW190425 discovery release, LIGO-P2000026 | its PhenomDNRT-LS analysis | https://dcc.ligo.org/LIGO-P2000026/public |
+| GW200105 / GW200115 discovery release, LIGO-P2100143 | GW200105's NSBH analysis and PSDs | https://dcc.ligo.org/LIGO-P2100143/public |
+| GW230529 discovery release | its IMRPhenomNSBH analysis and PSD | [10.5281/zenodo.10845779](https://doi.org/10.5281/zenodo.10845779) |
 """
 
 
 def card(df, code, have_plots, version, repo_id=None):
     commit, dirty, tag = code
     repo_id = repo_id or os.environ.get("LVK_CATALOGUE_REPO_ID") or "<namespace>/<name>"
-    counts = df.groupby(["release", "run"]).size()
-    table = "\n".join(f"| {r} | {u} | {n} |" for (r, u), n in counts.items())
+    counts = df.groupby(["class", "release", "run"]).size()
+    table = "\n".join(f"| {c} | {r} | {u} | {n} |" for (c, r, u), n in counts.items())
+    ncls = df["class"].value_counts()
     kinds = df[[c for c in df.columns if c.startswith("strain_")]].stack().value_counts()
-    yaml = ["---", "license: cc-by-4.0", "pretty_name: LVK confident BBH catalogue, analysis inputs",
+    yaml = ["---", "license: cc-by-4.0", "pretty_name: LVK catalogue, analysis inputs",
             "tags:", "- gravitational-waves", "- ligo", "- virgo", "- kagra", "- gwosc", "- astrophysics",
             "size_categories:", "- n<1K", "configs:"]
     if have_plots:
@@ -36,20 +41,23 @@ def card(df, code, have_plots, version, repo_id=None):
     yaml += ["---", ""]
     built = (f"code commit [`{commit[:12]}`]({CODE_URL}/commit/{commit})" + (f" (tag `{tag}`)" if tag else "")
              + (" **with uncommitted changes**" if dirty else "")) if commit else "an unversioned copy of the code"
-    body = f"""# LVK confident BBH catalogue: analysis inputs
+    body = f"""# LVK catalogue: analysis inputs
 
-Everything needed to analyse each of the **{len(df)} confident binary-black-hole events with published LVK
-parameter estimation** (GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0), and to compare with the LVK's own results:
-strain around the event, the PSDs and calibration envelopes the LVK used, the LVK posterior samples and metadata,
-and an analysis configuration taken from the LVK's IMRPhenomXPHM analysis of the event. Plain formats only
-(`.npz`, `.txt`, `.json`, `.parquet`, `.png`).
+Everything needed to analyse each of the **{len(df)} events of the LVK catalogue with published parameter
+estimation** ({", ".join(f"{n} {c}" for c, n in ncls.items())}; GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0), and to
+compare with the LVK's own results: strain around the event, the PSDs and calibration envelopes the LVK used, the LVK
+posterior samples and metadata, and an analysis configuration taken from the LVK analysis the event is compared with
+(IMRPhenomXPHM for the BBHs; for the neutron-star events the nearest tidal analysis, or XPHM where the LVK ran only BBH
+models: `lvk.analysis` in each config). Plain formats only (`.npz`, `.txt`, `.json`, `.parquet`, `.png`).
+`events.parquet` has `class` (BBH / NSBH / BNS, from GWOSC's median source masses with a 3 Msun threshold) and
+`selection` (confident / marginal; GW200105_162426 is GWTC-3's marginal NSBH candidate).
 
 Built by [lvk-catalogue]({CODE_URL}) {version}, {built}, with `uv run lvk-catalogue all`. Every file is
 regenerated bit for bit from GWOSC and Zenodo by checking out that commit and running the same command (see the code
 repository's README). `SHA256SUMS` lists every file.
 
-| release | run | events |
-|---|---|---|
+| class | release | run | events |
+|---|---|---|---|
 {table}
 
 Strain kinds (event-detectors): {", ".join(f"{k} {v}" for k, v in kinds.items())}.
@@ -128,6 +136,12 @@ Zenodo releases listed above. If you use them, please acknowledge GWOSC and the 
 the data releases above. This dataset is not an LVK product: errors in it are ours.
 
 ## Known limitations (see `flags` in each config and the code repository's README)
+
+- Not included: the 109 O4 candidates without published LVK PE (no LVK PSD, calibration or posterior exists for them).
+- GWTC-1 GW170817's samples have no phase, polarisation or coalescence time (the LVK fixed the sky): its posterior
+  plot has no waveform band. Its posterior columns are renamed to the names used elsewhere (`lvk_metadata.json`
+  lists the release's names).
+- The BNS analyses followed use NRTidal v1 (flag `lvk_nrtidal_v1`).
 
 - O4b: for 23 events the LVK analysed BayesWave glitch-subtracted data that is not public; this dataset holds the
   GWOSC strain (flag `o4b_glitch_subtraction_not_public`).

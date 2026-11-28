@@ -15,9 +15,9 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 from .net import fetch
-from .pe import default_analysis, extract, gwtc1_psds, inspect, preferred_label
+from .pe import NS_EXTRA, default_analysis, extract, extract_gw170817, gwtc1_psds, inspect, preferred_label, tidal_inputs
 from .select import select
-from .sources import GWTC1_PSD_FALLBACK
+from .sources import GWTC1_CAL_GW170817, GWTC1_PSD_FALLBACK, GWTC1_PSD_GW170817, NS_ANALYSIS
 from .strain import fetch_cut, plan_detector
 from .util import MANIFEST, SNAPSHOT, Log, dump, load
 
@@ -28,46 +28,73 @@ def manifest_index():
     return {f["url"]: f for f in load(MANIFEST)["files"]}
 
 
+def _get(url, dest, expected, min_free_gb, md5=None, size=None):
+    return fetch(url, dest, size=size, md5=md5, sha256=expected.get(url, {}).get("sha256"), min_free_gb=min_free_gb)
+
+
 def pe_event(e, work, min_free_gb, keep_raw, expected):
     ev, f = e["event"], e["pe"]
+    spec = NS_ANALYSIS.get(ev, {})
     d = Path(work) / "pe" / ev
     if (d / "done.json").exists():
         return load(d / "done.json")
-    raw = Path(work) / "raw" / "pe" / f["release"] / f["key"]
-    exp = expected.get(f["url"], {})
-    got = fetch(f["url"], raw, size=f["size"], md5=f["md5"], sha256=exp.get("sha256"), min_free_gb=min_free_gb)
-    recs = inspect(raw, ev, f["release"], f["key"], got["sha256"])
-    pref = preferred_label(load(SNAPSHOT / "gwosc_events" / f"{ev}.json"))
-    a = default_analysis(recs, pref)
-    if a is None:
-        raise RuntimeError(f"{ev}: no analysis with PSDs in {f['key']}")
+    sub = f["key"] if f["release"] != "discovery" else f"{ev}/{f['key']}"
+    raw = Path(work) / "raw" / "pe" / f["release"] / sub
+    got = _get(f["url"], raw, expected, min_free_gb, md5=f["md5"], size=f["size"])
     info = dict(f, sha256=got["sha256"], bytes=got["bytes"])
-    pri = extract(raw, ev, f["release"], info, a["analysis"], d)
-    extra = []
+    extra, tmp = [], []
+    if ev == "GW170817":                                    # GWTC-1: samples, PSD and calibration in three DCC files
+        side = {}
+        for url, kind in ((GWTC1_PSD_GW170817, "gwtc1_psd"), (GWTC1_CAL_GW170817, "gwtc1_calibration")):
+            p = Path(work) / "raw" / "gwtc1" / url.rsplit("/", 1)[1]
+            g = _get(url, p, expected, min_free_gb)
+            side[kind] = p
+            tmp.append(p)
+            extra.append(dict(kind=kind, event=ev, url=url, bytes=g["bytes"], sha256=g["sha256"], md5=g["md5"], md5_published=False))
+        a = extract_gw170817(raw, side["gwtc1_psd"], side["gwtc1_calibration"], d, info, spec["analysis"])
+        recs, pri, pref = [a], {}, None
+    else:
+        label = None
+        if f["release"] == "discovery":                     # speed-limit's name of the file: pe/discovery/<event>/<source>_posterior_samples.h5
+            label = f"pe/discovery/{ev}/{f['source'].split(' (')[0].replace(' ', '_')}_posterior_samples.h5"
+        recs = inspect(raw, ev, f["release"], f["key"], got["sha256"], label)
+        pref = preferred_label(load(SNAPSHOT / "gwosc_events" / f"{ev}.json"))
+        if spec.get("route") == "tidal":
+            a = next((r for r in recs if r["analysis"] == spec["analysis"]), None)
+        else:
+            a = default_analysis(recs, pref)
+        if a is None:
+            raise RuntimeError(f"{ev}: no analysis to follow in {f['key']}")
+        pri = extract(raw, ev, f["release"], info, a["analysis"], d, extra=NS_EXTRA if spec.get("route") == "tidal" else ())
+        if spec.get("route") == "tidal":
+            a = dict(a, tidal_inputs=tidal_inputs(raw, a["analysis"]))
     if ev in GWTC1_PSD_FALLBACK:
         url = GWTC1_PSD_FALLBACK[ev]
         dat = Path(work) / "raw" / "gwtc1" / url.rsplit("/", 1)[1]
-        g1 = fetch(url, dat, sha256=expected.get(url, {}).get("sha256"), min_free_gb=min_free_gb)
+        g1 = _get(url, dat, expected, min_free_gb)
         gwtc1_psds(dat, ev, d)
         extra.append(dict(kind="gwtc1_psd", event=ev, url=url, bytes=g1["bytes"], sha256=g1["sha256"], md5=g1["md5"], md5_published=False))
-        if not keep_raw:
-            dat.unlink()
+        tmp.append(dat)
     dump(recs, d / "analyses.json")
-    dump(dict(a, priors_analytic=pri, preferred_label=pref), d / "analysis.json")
-    done = dict(kind="pe", event=ev, url=f["url"], key=f["key"], release=f["release"], zenodo_record=f["zenodo_record"],
-                doi=f["doi"], bytes=got["bytes"], sha256=got["sha256"], md5=got["md5"], md5_published=True,
-                analysis=a["analysis"], download_seconds=got["seconds"], retries=got["retries"], extra=extra)
+    dump(dict(a, priors_analytic=pri, preferred_label=pref, route=spec.get("route", "bbh")), d / "analysis.json")
+    done = dict(kind="pe", event=ev, url=f["url"], key=f["key"], release=f["release"], source=f.get("source"),
+                zenodo_record=f.get("zenodo_record"), doi=f.get("doi"), bytes=got["bytes"], sha256=got["sha256"], md5=got["md5"],
+                md5_published=bool(f.get("md5")), analysis=a["analysis"], download_seconds=got["seconds"], retries=got["retries"],
+                extra=extra)
     dump(done, d / "done.json")
     if not keep_raw:
         raw.unlink()
+        for p in tmp:
+            p.unlink(missing_ok=True)
     return done
 
 
 def plan_event(e, work):
     """the strain sources of an event: one per detector of its LVK analysis"""
     from .config import settings
+    from .config_tidal import settings_tidal
     a = load(Path(work) / "pe" / e["event"] / "analysis.json")
-    S = settings(a, e["gps"])
+    S = settings_tidal(e, a) if a.get("route") == "tidal" else settings(a, e["gps"])
     return {d: plan_detector(e["event"], e["gps"], d, S["seg_start"], S["duration"]) for d in S["dets"]}
 
 
@@ -77,7 +104,7 @@ def strain_job(e, det, src, work, min_free_gb, keep_raw, expected):
 
 def run(S, log=None):
     log = log or Log(S.work / "logs" / "fetch.log")
-    sel = select(events=S.events)
+    sel = select(events=S.events, classes=S.classes, selections=S.selections)
     expected = manifest_index()
     log(f"fetch: {len(sel)} events, work {S.work}, {S.max_downloads} downloads at a time, floor {S.min_free_gb:g} GB, "
         f"manifest lists {len(expected)} files")
@@ -132,7 +159,7 @@ def write_manifest(S):
         if not (d / "done.json").exists():
             raise SystemExit(f"{e['event']}: PE not fetched")
         r = load(d / "done.json")
-        files.append({k: r[k] for k in ("kind", "event", "url", "release", "zenodo_record", "doi", "bytes", "md5", "md5_published", "sha256")})
+        files.append({k: r.get(k) for k in ("kind", "event", "url", "release", "source", "zenodo_record", "doi", "bytes", "md5", "md5_published", "sha256")})
         for x in r["extra"]:
             files.append(dict(x, detector=None))
         for p in sorted((S.work / "strain" / e["event"]).glob("*.json")):
