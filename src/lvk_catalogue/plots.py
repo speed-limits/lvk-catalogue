@@ -138,7 +138,7 @@ def plot_posterior(cfg, X, rec, outdir, plt, C, keys=SAMPLED):
     rng = np.random.default_rng(0)
     Y = Y[rng.choice(len(Y), min(len(Y), 20000), replace=False)]
     K = len(keys)
-    fig = plt.figure(figsize=(2.0 * K, 2.0 * K))
+    fig = plt.figure(figsize=(2.0 * max(K, 13), 2.0 * max(K, 13)))   # (NS events with fewer parameters: room for the data panels)
     corner.corner(Y, fig=fig, labels=[LABEL[k] for k in keys], color=C["reference"], bins=30, smooth=1.0,
                   levels=(0.68, 0.95), plot_datapoints=False, fill_contours=True, max_n_ticks=3,
                   quantiles=None, hist_kwargs=dict(density=True, histtype="stepfilled", alpha=0.6, lw=0),

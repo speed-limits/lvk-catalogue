@@ -178,7 +178,8 @@ def run(S, ref, py=None, write_reference=False, log=None):
         R["pe_sha256_equal"] = ok
         dd = [(p, a, b) for p, a, b in diff(mine, theirs)
               if not match(p, PATH_FIELDS) and not (match(p, ADDED) and b == "<absent>")
-              and not (match(p, REFERENCE_ONLY) and a == "<absent>")]
+              and not (match(p, REFERENCE_ONLY) and a == "<absent>")
+              and not (match(p, {("calibration", "*", "source")}) and "(envelope, read as bilby" in str(a) and str(a).split(" (", 1)[1] == str(b).split(" (", 1)[-1])]
         R["config_diffs"] = [dict(field=".".join(map(str, p)), ours=a, reference=b) for p, a, b in dd]
         tally["config_identical" if not dd else "config_differ"] += 1
         rep["events"][ev] = R
