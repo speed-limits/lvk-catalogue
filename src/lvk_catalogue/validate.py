@@ -7,14 +7,17 @@ Checks, each reported per event and summarised:
   counts        BBH events per (release, run) equal sources.EXPECTED_COUNTS and events per class sources.EXPECTED_CLASSES
                 (BBH 273, BNS 2, NSBH 8; only for a full build, not with --events / --class)
   loads         every event.json / lvk_metadata.json parses, every npz loads without pickle, every parquet reads,
-                every PSD / calibration text file parses as a finite numeric table, every PNG decodes
+                every PSD file parses as a 2-column table, finite and positive in the analysis band (the LVK releases
+                mask frequencies outside it with inf), every calibration file as a finite table, every PNG decodes
   event         every path in event.json exists; the npz sha256, rate and start equal event.json's; every cut contains
                 the LVK analysis segment; NaN samples in the segment only where event.json records them
   segments      the analysis segment cut from each npz (strain.segment) has its sha256 equal to the one in
                 data/reference_segments.json (the segment speed-limit's catalogue.segment cut from its own files;
                 written by `lvk-catalogue compare`) where that file lists it
-  psd           per detector, the median ratio of the strain's Welch ASD to the LVK ASD over the analysis band is
-                within a factor 2 (the PSD belongs to this stretch of data)
+  psd           per detector, the median ratio of the Welch ASD of the analysis segment to the LVK ASD over the
+                analysis band is within a factor 2 (the PSD belongs to this stretch of data); the same ratio over the
+                whole cut is recorded (asd_ratio_cut), and is large where the padding holds a loud transient (note
+                loud_transient_outside_segment)
   posterior     the 15 sampled parameters (those the release has) are present, finite, float64
   expected      for a full build, every data file's sha256 equals data/expected_SHA256SUMS (the published build's;
                 README.md, metadata.jsonl and the PNGs excluded): the bit-for-bit rebuild check
@@ -26,9 +29,10 @@ from pathlib import Path
 
 import numpy as np
 
+from .event import ASD_FACTOR
 from .pe import SAMPLED
 from .sources import EXPECTED_CLASSES, EXPECTED_COUNTS
-from .strain import load_cut, segment
+from .strain import asd_ratio, finite_stretch, load_cut, segment
 from .util import DATA, Log, dump, read_npz, sha256, sha256_bytes
 
 REFERENCE_SEGMENTS = DATA / "reference_segments.json"
@@ -50,7 +54,6 @@ def check_expected(out, events):
     sub = lambda n: not n.startswith("events/") or n.split("/")[1] in events  # noqa: E731
     keys = {n for n in want if not unstable(n) and sub(n)} | {n for n in have if not unstable(n) and sub(n)}
     return sorted(n for n in keys if want.get(n) != have.get(n))
-ASD_FACTOR = 2.0
 
 
 def check_sums(out):
@@ -73,15 +76,6 @@ def check_sums(out):
         if f.is_file() and rel != "SHA256SUMS" and not any(x.startswith(".") for x in f.relative_to(out).parts) and rel not in listed:
             bad.append(f"not in SHA256SUMS: {rel}")
     return bad, len(listed)
-
-
-def asd_ratio(x, dt, f_psd, s_psd, fmin, fmax):
-    from scipy.signal import welch
-    nper = int(min(4.0, len(x) * dt / 4) / dt)
-    f, p = welch(x, fs=1 / dt, nperseg=nper)
-    m = (f >= fmin) & (f <= fmax)
-    s = np.interp(f[m], f_psd, s_psd)
-    return float(np.median(np.sqrt(p[m] / s)))
 
 
 def check_event(E, require_plots, ref):
@@ -132,17 +126,19 @@ def check_event(E, require_plots, ref):
             errs.append(f"{d}: no PSD")
             continue
         psd = np.loadtxt(E / rec["psd"][d]["path"])
-        if psd.ndim != 2 or psd.shape[1] != 2 or not np.all(np.isfinite(psd)):
-            errs.append(f"{d}: PSD file not a finite 2-column table")
-        if s["nan_samples"]:                     # the ASD check on the longest finite stretch of the cut
-            ok = np.isfinite(x)
-            edges = np.flatnonzero(np.diff(np.concatenate([[0], ok.astype(np.int8), [0]])))
-            a_, b_ = max(zip(edges[::2], edges[1::2]), key=lambda r: r[1] - r[0])
-            x = x[a_:b_]
-        r = asd_ratio(x, dt, psd[:, 0], psd[:, 1], st["f_min"][d], st["f_max"][d])
+        fmin, fmax = st["f_min"][d], st["f_max"][d]
+        if psd.ndim != 2 or psd.shape[1] != 2 or not np.all(np.isfinite(psd[:, 0])):
+            errs.append(f"{d}: PSD file not a 2-column table of finite frequencies")
+            continue
+        band = (psd[:, 0] >= fmin) & (psd[:, 0] <= fmax)       # the LVK releases mask frequencies outside it with inf
+        if not np.all(np.isfinite(psd[band, 1]) & (psd[band, 1] > 0)):
+            errs.append(f"{d}: PSD not finite and positive in the analysis band {fmin:g}-{fmax:g} Hz")
+            continue
+        r = asd_ratio(finite_stretch(seg), dt, psd[:, 0], psd[:, 1], fmin, fmax)
         info.setdefault("asd_ratio", {})[d] = round(r, 3)
+        info.setdefault("asd_ratio_cut", {})[d] = round(asd_ratio(finite_stretch(x), dt, psd[:, 0], psd[:, 1], fmin, fmax), 3)
         if not (1 / ASD_FACTOR <= r <= ASD_FACTOR):
-            errs.append(f"{d}: median ASD(data) / ASD(LVK PSD) in band = {r:.2f}, outside a factor {ASD_FACTOR:g}")
+            errs.append(f"{d}: median ASD(data) / ASD(LVK PSD) in band over the analysis segment = {r:.2f}, outside a factor {ASD_FACTOR:g}")
         info.setdefault("kind", {})[d] = str(z["kind"])
     for p in (E / "calibration").glob("*.txt"):
         a = np.loadtxt(p)

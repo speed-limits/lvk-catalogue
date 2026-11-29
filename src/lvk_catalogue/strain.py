@@ -47,6 +47,38 @@ def segment(x, t0, dt, trigger_time, post, duration):
     return np.asarray(x[i0:i0 + n], np.float64), t_start
 
 
+def asd_ratio(x, dt, f_psd, s_psd, fmin, fmax):
+    """the median over [fmin, fmax] of the Welch ASD of x divided by the ASD of a PSD (f_psd, s_psd)"""
+    from scipy.signal import welch
+    nper = int(min(4.0, len(x) * dt / 4) / dt)
+    f, p = welch(x, fs=1 / dt, nperseg=nper)
+    m = (f >= fmin) & (f <= fmax)
+    return float(np.median(np.sqrt(p[m] / np.interp(f[m], f_psd, s_psd))))
+
+
+def finite_stretch(x):
+    """the longest run of finite samples of x"""
+    ok = np.isfinite(x)
+    if ok.all():
+        return x
+    edges = np.flatnonzero(np.diff(np.concatenate([[0], ok.astype(np.int8), [0]])))
+    a, b = max(zip(edges[::2], edges[1::2]), key=lambda r: r[1] - r[0])
+    return x[a:b]
+
+
+def loudest_second(x, t0, dt, f_psd, s_psd, fmin, fmax):
+    """(GPS start, ASD ratio) of the whole second of x with the largest asd_ratio: where a loud transient is"""
+    n = int(round(1 / dt))
+    best = (None, -1.0)
+    for i in range(0, len(x) - n + 1, n):
+        c = x[i:i + n]
+        if np.all(np.isfinite(c)):
+            r = asd_ratio(c, dt, f_psd, s_psd, fmin, fmax)
+            if r > best[1]:
+                best = (t0 + i * dt, r)
+    return best
+
+
 def cut_range(t0, t_end, start, duration, pad=PAD):
     """[a, b) in whole GPS seconds: the analysis segment plus pad, within the file"""
     return max(int(t0), int(math.floor(start)) - pad), min(int(t_end), int(math.ceil(start + duration)) + pad)

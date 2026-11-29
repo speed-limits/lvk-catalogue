@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from .lvk import CLEAN_CHAN, chnorm, pe_channels
-from .strain import load_cut
+from .strain import asd_ratio, finite_stretch, load_cut, loudest_second
 
 NOTE_CODES = {
     "glitch_subtracted_strain": "the strain of these detectors is the LVK's glitch-subtracted strain",
@@ -28,7 +28,12 @@ NOTE_CODES = {
     "lvk_settings_not_in_release": "a setting of the LVK analysis is not in its release: what is assumed",
     "lvk_config_discrepancy": "the release's config copies disagree; which one the segment follows",
     "lvk_sky_fixed": "the LVK analysis fixed the sky position",
+    "psd_inf_outside_band": "the LVK PSD is inf at frequencies outside the analysis band (the release's masking)",
+    "loud_transient_outside_segment": "the strain cut holds a loud transient outside the LVK analysis segment",
 }
+
+
+ASD_FACTOR = 2.0             # validate.ASD_FACTOR: a whole cut louder than this holds a transient
 
 
 def note(code, text):
@@ -89,6 +94,22 @@ def event_record(sel, a, S, strain, analyses, files_dir, gwtc1_dir, discrepancie
             files[f"psd/{d}.txt"] = Path(gwtc1_dir) / f"psd_{d}.txt"
             notes.append(note("psd_from_gwtc1", f"{d}: the {a['release']} release has no {d} PSD for this analysis; psd/{d}.txt is the GWTC-1 "
                                                 f"analysis' (LIGO-P1900011): a different PSD estimate of the same data"))
+    for d in psd:
+        f_psd, s_psd = np.loadtxt(files[psd[d]["path"]], unpack=True)
+        fmin, fmax = S["f_min"][d], S["f_max"][d]
+        out = ~np.isfinite(s_psd) & ((f_psd < fmin) | (f_psd > fmax))
+        if out.any():
+            notes.append(note("psd_inf_outside_band", f"{d}: psd/{d}.txt is inf at {int(out.sum())} frequencies outside the band "
+                                                      f"{fmin:g}-{fmax:g} Hz ({f_psd[out].min():g}-{f_psd[out].max():g} Hz)"))
+        if d in st:
+            x, t0, dt, _ = load_cut(strain[d]["npz"])
+            r = asd_ratio(finite_stretch(x), dt, f_psd, s_psd, fmin, fmax)
+            if r > ASD_FACTOR:
+                t, r1 = loudest_second(x, t0, dt, f_psd, s_psd, fmin, fmax)
+                notes.append(note("loud_transient_outside_segment",
+                                  f"{d}: the median ASD ratio to the LVK PSD over the whole cut is {r:.1f}; the loudest second starts "
+                                  f"{t - trig:+.0f} s from the trigger (ASD ratio {r1:.0f}), outside the analysis segment "
+                                  f"{start - trig:+.1f} to {start + duration - trig:+.1f} s"))
     cal = {}
     for d in S["detectors"]:
         for stem, name, key in (("calibration", f"{d}.txt", "envelope"), ("calibration_raw", f"{d}_raw.txt", "raw"),

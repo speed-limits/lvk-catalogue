@@ -102,7 +102,9 @@ events/<event>/
 
 `notes` in event.json (codes in events.parquet): `glitch_subtracted_strain`, `lvk_glitch_subtraction_not_public`
 (the LVK analysed glitch-subtracted data that is not public; the file is GWOSC's), `channel_mismatch`, `gwosc_4k_only`,
-`psd_from_gwtc1`, `nan_in_segment`, `lvk_settings_not_in_release`, `lvk_config_discrepancy`, `lvk_sky_fixed`.
+`psd_from_gwtc1`, `nan_in_segment`, `lvk_settings_not_in_release`, `lvk_config_discrepancy`, `lvk_sky_fixed`,
+`psd_inf_outside_band` (the LVK PSD is inf outside the analysis band, as released), `loud_transient_outside_segment`
+(a loud glitch in the padding of the cut, outside the LVK analysis segment).
 
 ### Which LVK analysis is held
 
