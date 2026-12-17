@@ -91,10 +91,11 @@ def pe_event(e, work, min_free_gb, keep_raw, expected):
 
 def plan_event(e, work):
     """the strain sources of an event: one per detector of its LVK analysis"""
-    from .lvk import analysis_settings
-    a = load(Path(work) / "pe" / e["event"] / "analysis.json")
-    S = analysis_settings(e, a)
-    return {d: plan_detector(e["event"], e["gps"], d, S["start"], S["duration"]) for d in S["detectors"]}
+    from .lvk import analysis_settings, pe_channels
+    d_pe = Path(work) / "pe" / e["event"]
+    S = analysis_settings(e, load(d_pe / "analysis.json"))
+    ch = pe_channels(load(d_pe / "analyses.json"))
+    return {d: plan_detector(e["event"], e["gps"], d, S["start"], S["duration"], lvk_channels=ch.get(d, ())) for d in S["detectors"]}
 
 
 def strain_job(e, det, src, work, min_free_gb, keep_raw, expected):

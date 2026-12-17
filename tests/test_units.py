@@ -57,6 +57,14 @@ def test_nan_runs_cover_whole_run():
     assert strain.nan_runs(x, 0, 1.0, 40, 50) == []
 
 
+def test_glitch_subtracted_frame_of_another_event():
+    """GW250725_040944 lies in the L1 frame released for GW250725_042050; the LVK read the unsubtracted channel for it"""
+    gps = {e["event"]: e["gps"] for e in select.select(events=["GW250725_040944", "GW250725_042050"])}
+    plan = lambda ev, ch: strain.plan_detector(ev, gps[ev], "L1", gps[ev] - 14, 16.0, lvk_channels=ch)["kind"]  # noqa: E731
+    assert plan("GW250725_040944", ["GDS-CALIB_STRAIN_CLEAN_AR"]) == "gwosc_16k"
+    assert plan("GW250725_042050", ["GDS-CALIB_STRAIN_CLEAN_BAYESWAVE_S00"]) == "lvk_glitch_subtracted"
+
+
 def test_pick_channel():
     names = ["L1:DCS-CALIB_STRAIN_CLEAN_C01", "L1:DCS-CALIB_STRAIN_CLEAN_C01_BAYESWAVE_S00",
              "L1:DCS-CALIB_STRAIN_CLEAN_C01_BAYESWAVE_S00_glitch"]

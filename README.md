@@ -162,11 +162,12 @@ f_ref, roll-off, analysis, nsamples, ln BF, channels). In short:
    copies disagree (GW200115_042309: 128 s / 4096 Hz in `config_file`, 64 s / 8192 Hz in the run's copy and
    `meta_data`), `config_discrepancies` and an `lvk_config_discrepancy` note record both and which the segment follows.
 4. **Strain** (`strain.py`), per detector the LVK analysis used:
-   - the collaboration's **glitch-subtracted** frame where one was released for the detector (GWTC-2.1 zenodo
+   - the collaboration's **glitch-subtracted** frame where one was released for the detector and the LVK's configs read
+     a glitch-subtracted channel (a frame can also span a neighbouring event: GW250725_040944 is in the L1 frame of
+     GW250725_042050) (GWTC-2.1 zenodo
      6477075, GWTC-3 5546679, and the GWTC-4.0 frames 16857059, which are still the only O4a ones; GWTC-4.1
      re-analysed the same events with the same channels; GWTC-6.0 25204047; GW170817 L1: the GWTC-1 C02 frame,
-     LIGO-T1700406 v3): the
-     subtracted channel, unchanged;
+     LIGO-T1700406 v3): the subtracted channel, unchanged;
    - otherwise **GWOSC 16 kHz**: GWOSC's 4 kHz files are decimated with a filter that is about 1% low in band, and
      the LVK analysed the 16 kHz data; so every NS event, and every BBH, has 16 kHz strain where GWOSC has it;
    - **GWOSC 4 kHz** only where GWOSC has no 16 kHz file for the detector (6 detectors: GW170608 H1 and GW170729 V1
@@ -174,8 +175,8 @@ f_ref, roll-off, analysis, nsamples, ln BF, channels). In short:
    GEO (G1, GW170817) is not included: no LVK analysis used it.
 
    Every kind is cut to the LVK analysis segment plus 8 s each side (whole GPS seconds), keeping the source samples
-   exactly. `data/reference_segments.json` holds the sha256 of every segment as speed-limit's
-   `speedlimit.catalogue.segment` cut it from its own files; `validate` checks every npz against it.
+   exactly. `data/reference_segments.json` holds the sha256 of every segment up to GWTC-5.0 as speed-limit's
+   `speedlimit.catalogue.segment` cut it from its own files; `validate` checks those npz files against it.
 5. **PSDs and calibration**: the ones stored in the PE release file for that analysis (PESummary `psds/<IFO>`,
    `priors/calibration/<IFO>`, `priors/calibration_raw/<IFO>`, `calibration_envelope/<IFO>`), as text.
    GW170729_185629 and GW170809_082821 have no V1 PSD in GWTC-2.1: `psd/V1.txt` is the GWTC-1 PSD release's
