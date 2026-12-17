@@ -11,9 +11,11 @@ SOURCES = """\
 | GWTC-3 PE release v2 (O3b) | as above | [10.5281/zenodo.8177023](https://doi.org/10.5281/zenodo.8177023) |
 | GWTC-4.1 PE release (O4a) | as above | [10.5281/zenodo.20275769](https://doi.org/10.5281/zenodo.20275769) |
 | GWTC-5.0 PE release v9 (O4b), parts 1 and 2 | as above | [10.5281/zenodo.20348005](https://doi.org/10.5281/zenodo.20348005), [10.5281/zenodo.20348006](https://doi.org/10.5281/zenodo.20348006) |
+| GWTC-6.0 PE release (O4c) | as above | [10.5281/zenodo.24406113](https://doi.org/10.5281/zenodo.24406113) |
 | GWTC-2.1 glitch-subtracted frames (O3a) | BayesWave glitch-subtracted strain | [10.5281/zenodo.6477075](https://doi.org/10.5281/zenodo.6477075) |
 | GWTC-3 glitch-subtracted frames (O3b) | as above | [10.5281/zenodo.5546679](https://doi.org/10.5281/zenodo.5546679) |
 | GWTC-4.0 glitch-subtracted frames (O4a) | as above | [10.5281/zenodo.16857059](https://doi.org/10.5281/zenodo.16857059) |
+| GWTC-6.0 glitch-subtracted frames (O4c) | as above | [10.5281/zenodo.25204047](https://doi.org/10.5281/zenodo.25204047) |
 | GWTC-1 GW170817: LIGO-P1800370 (samples), P1900011 (PSDs), P1900040 (calibration), T1700406 v3 (L1 glitch-subtracted frame) | GW170817 | https://dcc.ligo.org/LIGO-P1800370/public |
 | GWTC-1 PSDs, LIGO-P1900011 | also the V1 PSD of GW170729 and GW170809 (absent from GWTC-2.1) | https://dcc.ligo.org/LIGO-P1900011/public |
 | GW190425 discovery release, LIGO-P2000026 | its PhenomDNRT-LS analysis | https://dcc.ligo.org/LIGO-P2000026/public |
@@ -47,8 +49,8 @@ def card(df, code, have_plots, version, repo_id=None):
     body = f"""# LVK catalogue: data and LVK results
 
 For each of the **{len(df)} events of the LVK catalogue with published parameter estimation**
-({", ".join(f"{n} {c}" for c, n in ncls.items())}; GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0): the strain around
-the event, and what the LVK did: one of its published analyses (its PSDs, calibration envelopes, posterior samples,
+({", ".join(f"{n} {c}" for c, n in ncls.items())}; GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0, GWTC-6.0): the strain
+around the event, and what the LVK did: one of its published analyses (its PSDs, calibration envelopes, posterior samples,
 settings, priors and evidences, as released). Only data and LVK facts: no analysis choices of ours (see "What this
 dataset does not contain"). Plain formats only (`.npz`, `.txt`, `.json`, `.parquet`, `.png`).
 `events.parquet` has `class` (BBH / NSBH / BNS, from GWOSC's median source masses with a 3 Msun threshold) and
@@ -104,7 +106,8 @@ events/<event>/
 (the LVK analysed glitch-subtracted data that is not public; the file is GWOSC's), `channel_mismatch`, `gwosc_4k_only`,
 `psd_from_gwtc1`, `nan_in_segment`, `lvk_settings_not_in_release`, `lvk_config_discrepancy`, `lvk_sky_fixed`,
 `psd_inf_outside_band` (the LVK PSD is inf outside the analysis band, as released), `loud_transient_outside_segment`
-(a loud glitch in the padding of the cut, outside the LVK analysis segment).
+(a loud glitch in the padding of the cut, outside the LVK analysis segment), `lvk_below_pe_threshold` (the LVK
+analysed the candidate although its FAR misses the threshold for parameter estimation).
 
 ### Which LVK analysis is held
 
@@ -118,8 +121,8 @@ release that has it with its PSDs. `lvk_metadata.json` `why_this_analysis` says 
 
 One file per detector the LVK analysis used:
 
-- `lvk_glitch_subtracted`: the collaboration's glitch-subtracted strain, where it was released for that detector
-  (the subtracted channel of the published frame, unchanged);
+- `lvk_glitch_subtracted`: the collaboration's glitch-subtracted strain, where it was released for that detector and
+  the LVK analysed it (the subtracted channel of the published frame, unchanged);
 - `gwosc_16k`: otherwise GWOSC's 16 kHz strain;
 - `gwosc_4k`: GWOSC's 4 kHz strain where GWOSC has no 16 kHz file for the detector.
 
@@ -172,12 +175,12 @@ The data are released under [CC BY 4.0](https://creativecommons.org/licenses/by/
 They are derived from data and products of the LIGO Scientific Collaboration, the Virgo Collaboration and the KAGRA
 Collaboration, obtained from the Gravitational Wave Open Science Center (https://gwosc.org) and the collaborations'
 Zenodo releases listed above. If you use them, please acknowledge GWOSC and the LVK as GWOSC asks
-(https://gwosc.org/acknowledgement/), and cite the catalogue papers (GWTC-2.1, GWTC-3, GWTC-4.0/4.1, GWTC-5.0) and
-the data releases above. This dataset is not an LVK product: errors in it are ours.
+(https://gwosc.org/acknowledgement/), and cite the catalogue papers (GWTC-2.1, GWTC-3, GWTC-4.0/4.1, GWTC-5.0,
+GWTC-6.0) and the data releases above. This dataset is not an LVK product: errors in it are ours.
 
 ## Known limitations (see `notes` in each event.json and the code repository's README)
 
-- Not included: the 109 O4 candidates without published LVK PE (no LVK PSD, calibration or posterior exists for them).
+- Not included: the 142 O4 candidates without published LVK PE (no LVK PSD, calibration or posterior exists for them).
 - GWTC-1 GW170817: the samples have no phase, polarisation or coalescence time (the LVK fixed the sky), and the release
   has no config (its settings are the GWTC-1 paper's: note `lvk_settings_not_in_release`); its posterior plot has no
   waveform band. Its posterior columns are renamed to the names used elsewhere (`lvk_metadata.json` lists the
@@ -186,6 +189,9 @@ the data releases above. This dataset is not an LVK product: errors in it are ou
   (note `lvk_glitch_subtraction_not_public`).
 - GW190720_000836: the GWOSC V1 strain is NaN over the first 2.3 s of the LVK segment (note `nan_in_segment`); the
   LVK analysed V1 from its own frames.
+- GW250206_212530: an NSBH candidate with a FAR of 2.7 per year, which the LVK analysed but left out of the GWTC-6.0
+  paper's figures (note `lvk_below_pe_threshold`).
+- GW250207_115645: GWOSC released 9 s of H1, which contain the LVK segment; the padding of the cut is NaN.
 - GW170729_185629, GW170809_082821: no V1 PSD in GWTC-2.1; V1's PSD is the GWTC-1 one (note `psd_from_gwtc1`).
 """
     return "\n".join(yaml) + body

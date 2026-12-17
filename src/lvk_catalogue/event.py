@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from .lvk import CLEAN_CHAN, chnorm, pe_channels
+from .sources import BELOW_PE_THRESHOLD
 from .strain import asd_ratio, finite_stretch, load_cut, loudest_second
 
 NOTE_CODES = {
@@ -29,6 +30,7 @@ NOTE_CODES = {
     "lvk_config_discrepancy": "the release's config copies disagree; which one the segment follows",
     "lvk_sky_fixed": "the LVK analysis fixed the sky position",
     "psd_inf_outside_band": "the LVK PSD is inf at frequencies outside the analysis band (the release's masking)",
+    "lvk_below_pe_threshold": "the LVK analysed the candidate although it misses its significance threshold for parameter estimation",
     "loud_transient_outside_segment": "the strain cut holds a loud transient outside the LVK analysis segment",
 }
 
@@ -125,6 +127,8 @@ def event_record(sel, a, S, strain, analyses, files_dir, gwtc1_dir, discrepancie
                           + f". The analysis segment follows {S['source']}"))
     if ev == "GW170817":
         notes.append(note("lvk_sky_fixed", "the GWTC-1 analysis fixed the sky at NGC 4993 (ra 3.44616, dec -0.408084 rad)"))
+    if ev in BELOW_PE_THRESHOLD:
+        notes.append(note("lvk_below_pe_threshold", BELOW_PE_THRESHOLD[ev]))
     rec = dict(event=ev, gwosc_name=sel["gwosc_name"], **{"class": sel["cls"]}, selection=sel["selection"], catalog=sel["catalog"],
                release=sel["release"], run=sel["run"], gps_gwosc=float(sel["gps"]),
                network_snr_gwosc=None if sel.get("network_snr") is None else float(sel["network_snr"]),

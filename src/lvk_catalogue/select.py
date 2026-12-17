@@ -2,11 +2,11 @@
 
 Rules (speed-limit tools/catalogue/build_index.py and results/catalogue/make_configs.py):
 - confident: every event of GWOSC's cumulative `GWTC` list (each catalogue's own definition: GWTC-2.1 and GWTC-3
-  p_astro > 0.5; GWTC-4.x/5.0 p_astro >= 0.5 or FAR < 1/yr; the GWTC-1 BBHs as re-analysed in GWTC-2.1);
+  p_astro > 0.5; GWTC-4.x/5.0/6.0 p_astro >= 0.5 or FAR < 1/yr; the GWTC-1 BBHs as re-analysed in GWTC-2.1);
 - published PE: the event has a file in one of the PE releases of sources.PE_RELEASES;
 - BBH: from GWOSC's median source masses with a 3 Msun threshold (BNS m1 < 3, NSBH m2 < 3 <= m1, BBH otherwise).
 The PE file: GWTC-2.1 and GWTC-3 publish a cosmo and a nocosmo file per event; the analysis is taken from the
-nocosmo file (as speed-limit did). GWTC-4.1 and GWTC-5.0 publish one combined file.
+nocosmo file (as speed-limit did). GWTC-4.1, GWTC-5.0 and GWTC-6.0 publish one combined file.
 """
 import datetime as dt
 import re
@@ -74,10 +74,10 @@ def ns_file(name, f):
                 zenodo_record=None, doi=spec.get("doi"), source=spec["source"])
 
 
-def select(snap=SNAPSHOT, events=None, classes=None, selections=None):
+def select(snap=SNAPSHOT, events=None, classes=None, selections=None, releases=None):
     """the selected events, sorted by GPS time: every event with published PE of GWOSC's cumulative GWTC list
     (selection "confident") and of the GWTC-1/2.1/3 marginal lists ("marginal"); dicts with the GWOSC list entry,
-    the class and the PE file the followed analysis is read from. classes / selections filter."""
+    the class and the PE file the followed analysis is read from. classes / selections / releases filter."""
     lists = [("confident", load(snap / "gwosc_eventapi_GWTC.json")["events"])]
     for c in MARGINAL_LISTS:
         p = snap / f"gwosc_eventapi_{c}.json"
@@ -104,6 +104,8 @@ def select(snap=SNAPSHOT, events=None, classes=None, selections=None):
         out = [r for r in out if r["cls"] in classes]
     if selections:
         out = [r for r in out if r["selection"] in selections]
+    if releases:
+        out = [r for r in out if r["release"] in releases]
     if events:
         want = set(events)
         out = [r for r in out if r["event"] in want or r["gwosc_name"] in want]

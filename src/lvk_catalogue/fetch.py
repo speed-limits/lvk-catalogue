@@ -91,10 +91,11 @@ def pe_event(e, work, min_free_gb, keep_raw, expected):
 
 def plan_event(e, work):
     """the strain sources of an event: one per detector of its LVK analysis"""
-    from .lvk import analysis_settings
-    a = load(Path(work) / "pe" / e["event"] / "analysis.json")
-    S = analysis_settings(e, a)
-    return {d: plan_detector(e["event"], e["gps"], d, S["start"], S["duration"]) for d in S["detectors"]}
+    from .lvk import analysis_settings, pe_channels
+    d_pe = Path(work) / "pe" / e["event"]
+    S = analysis_settings(e, load(d_pe / "analysis.json"))
+    ch = pe_channels(load(d_pe / "analyses.json"))
+    return {d: plan_detector(e["event"], e["gps"], d, S["start"], S["duration"], lvk_channels=ch.get(d, ())) for d in S["detectors"]}
 
 
 def strain_job(e, det, src, work, min_free_gb, keep_raw, expected):
@@ -103,7 +104,7 @@ def strain_job(e, det, src, work, min_free_gb, keep_raw, expected):
 
 def run(S, log=None):
     log = log or Log(S.work / "logs" / "fetch.log")
-    sel = select(events=S.events, classes=S.classes, selections=S.selections)
+    sel = select(events=S.events, classes=S.classes, selections=S.selections, releases=S.releases)
     expected = manifest_index()
     log(f"fetch: {len(sel)} events, work {S.work}, {S.max_downloads} downloads at a time, floor {S.min_free_gb:g} GB, "
         f"manifest lists {len(expected)} files")
@@ -152,11 +153,17 @@ def run(S, log=None):
 def write_manifest(S):
     """data/manifest.json from the work folder's download records: every URL with its size and checksums, and
     data/expected_SHA256SUMS from the dataset folder (maintainers: run after a complete, validated build and commit
-    both)"""
-    files = []
+    both). An event that is not in the work folder keeps its entries of the committed manifest, so a release can be
+    added to a published copy without fetching the rest again"""
+    files, old = [], {}
+    for f in load(MANIFEST)["files"] if MANIFEST.exists() else []:
+        old.setdefault(f["event"], []).append(f)
     for e in select():
         d = S.work / "pe" / e["event"]
         if not (d / "done.json").exists():
+            if e["event"] in old:
+                files += old[e["event"]]
+                continue
             raise SystemExit(f"{e['event']}: PE not fetched")
         r = load(d / "done.json")
         files.append({k: r.get(k) for k in ("kind", "event", "url", "release", "source", "zenodo_record", "doi", "bytes", "md5", "md5_published", "sha256")})

@@ -2,9 +2,11 @@
 
 Which file (speed-limit tools/catalogue/plan_strain.py, build_index.py, results/catalogue/make_configs.py
 --strain-rate 16k; the decisions of speed-limit data/catalogue/README.md):
-  lvk_glitch_subtracted  the collaboration's glitch-subtracted frame (Zenodo 6477075 / 5546679 / 16857059), where one
-                         was released for this detector and its span contains the event's GPS time. The subtracted
-                         channel is taken unchanged (the frame also holds the unsubtracted strain and the glitch model).
+  lvk_glitch_subtracted  the collaboration's glitch-subtracted frame (Zenodo 6477075 / 5546679 / 16857059 / 25204047),
+                         where one was released for this detector, its span contains the event's GPS time and the LVK
+                         read a glitch-subtracted channel (else the frame is another event's: GW250725_040944 is in the
+                         L1 frame of GW250725_042050). The subtracted channel is taken unchanged (the frame also holds
+                         the unsubtracted strain and the glitch model).
   gwosc_16k              otherwise GWOSC's 4096 s, 16 kHz HDF5 file of the event (GWOSC's 4 kHz files are decimated
                          with a filter that is ~1% low in band; the LVK analysed the 16 kHz data)
   gwosc_4k               where GWOSC has no 16 kHz file for the detector: its 4 kHz file (the event's, the GWTC-1
@@ -23,6 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .lvk import CLEAN_CHAN
 from .net import fetch, head_size
 from .sources import BULK, CLEANED_RELEASES, SPECIAL_4K, T1700406_GW170817, bulk_urls, doc_channel  # noqa: F401
 from .util import SNAPSHOT, dump, load, read_npz, sha256, write_npz
@@ -105,9 +108,12 @@ def frames(snap=SNAPSHOT):
     return out
 
 
-def plan_detector(event, gps, det, seg_start, duration, snap=SNAPSHOT):
-    """the source of one detector's strain: dict(kind, url, key, size, md5, t0, t_end, cut=[a, b], release, ...)"""
+def plan_detector(event, gps, det, seg_start, duration, snap=SNAPSHOT, lvk_channels=()):
+    """the source of one detector's strain: dict(kind, url, key, size, md5, t0, t_end, cut=[a, b], release, ...).
+    lvk_channels: the channels the LVK's configs read, where the release states them"""
     cf = [f for f in frames(snap) if f["det"] == det and f["start"] <= gps <= f["start"] + f["dur"]]
+    if lvk_channels and not any(CLEAN_CHAN.search(c) for c in lvk_channels):      # the frame is another event's
+        cf = []
     if cf:
         f = cf[0]
         src = dict(kind="lvk_glitch_subtracted", url=f["url"], key=f["key"], size=f["size"], md5=f["md5"], t0=f["start"],

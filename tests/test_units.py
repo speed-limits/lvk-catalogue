@@ -9,10 +9,11 @@ from lvk_catalogue.sources import EXPECTED_CLASSES, EXPECTED_COUNTS, NS_ANALYSIS
 def test_selection_counts():
     sel = select.select()
     assert dict(select.counts(sel)) == {**EXPECTED_COUNTS, **EXPECTED_CLASSES}
-    assert len(sel) == 283 == len({e["event"] for e in sel})
+    assert len(sel) == 351 == len({e["event"] for e in sel})
     assert {e["event"] for e in sel if e["cls"] != "BBH"} == set(NS_ANALYSIS)
     assert [e["event"] for e in sel if e["selection"] == "marginal"] == ["GW200105_162426"]
-    assert len(select.select(classes=["BBH"], selections=["confident"])) == 273
+    assert len(select.select(classes=["BBH"], selections=["confident"])) == 340
+    assert len(select.select(releases=["GWTC-6.0"])) == 68
 
 
 def test_pe_name_disambiguates_by_gps():
@@ -56,6 +57,14 @@ def test_nan_runs_cover_whole_run():
     assert strain.nan_runs(x, 0, 1.0, 40, 50) == []
 
 
+def test_glitch_subtracted_frame_of_another_event():
+    """GW250725_040944 lies in the L1 frame released for GW250725_042050; the LVK read the unsubtracted channel for it"""
+    gps = {e["event"]: e["gps"] for e in select.select(events=["GW250725_040944", "GW250725_042050"])}
+    plan = lambda ev, ch: strain.plan_detector(ev, gps[ev], "L1", gps[ev] - 14, 16.0, lvk_channels=ch)["kind"]  # noqa: E731
+    assert plan("GW250725_040944", ["GDS-CALIB_STRAIN_CLEAN_AR"]) == "gwosc_16k"
+    assert plan("GW250725_042050", ["GDS-CALIB_STRAIN_CLEAN_BAYESWAVE_S00"]) == "lvk_glitch_subtracted"
+
+
 def test_pick_channel():
     names = ["L1:DCS-CALIB_STRAIN_CLEAN_C01", "L1:DCS-CALIB_STRAIN_CLEAN_C01_BAYESWAVE_S00",
              "L1:DCS-CALIB_STRAIN_CLEAN_C01_BAYESWAVE_S00_glitch"]
@@ -94,3 +103,13 @@ def test_dataset_holds_no_analysis_choices():
     for word in ("runnable", "search_mc", "group=", "waveform=", "q_min", "chi_max"):
         assert word not in src, word
     assert set(event.NOTE_CODES) >= {"nan_in_segment", "lvk_config_discrepancy"}
+
+
+def test_unbroken_strain():
+    from lvk_catalogue.plots import unbroken
+    x = np.arange(16.0)
+    y, t0 = unbroken(x, 100.0, 0.5, 104.0)
+    assert t0 == 100.0 and np.array_equal(y, x)
+    x[:3] = x[12:] = np.nan                      # gaps in the padding on both sides
+    y, t0 = unbroken(x, 100.0, 0.5, 104.0)
+    assert t0 == 101.5 and np.array_equal(y, np.arange(3.0, 12.0))
