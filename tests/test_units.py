@@ -103,3 +103,13 @@ def test_dataset_holds_no_analysis_choices():
     for word in ("runnable", "search_mc", "group=", "waveform=", "q_min", "chi_max"):
         assert word not in src, word
     assert set(event.NOTE_CODES) >= {"nan_in_segment", "lvk_config_discrepancy"}
+
+
+def test_unbroken_strain():
+    from lvk_catalogue.plots import unbroken
+    x = np.arange(16.0)
+    y, t0 = unbroken(x, 100.0, 0.5, 104.0)
+    assert t0 == 100.0 and np.array_equal(y, x)
+    x[:3] = x[12:] = np.nan                      # gaps in the padding on both sides
+    y, t0 = unbroken(x, 100.0, 0.5, 104.0)
+    assert t0 == 101.5 and np.array_equal(y, np.arange(3.0, 12.0))

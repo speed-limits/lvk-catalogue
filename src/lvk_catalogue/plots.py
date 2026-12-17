@@ -196,6 +196,16 @@ def plot_posterior(cfg, X, rec, outdir, plt, C, keys=SAMPLED):
     plt.close(fig)
 
 
+def unbroken(full, t0, dt, t):
+    """the stretch of strain around time t without NaN samples, and its start: the padding of a cut can lack data
+    (GW250207_115645 H1)"""
+    bad = np.flatnonzero(~np.isfinite(full))
+    i = int(round((t - t0) / dt))
+    a = int(bad[bad < i].max()) + 1 if (bad < i).any() else 0
+    b = int(bad[bad >= i].min()) if (bad >= i).any() else len(full)
+    return full[a:b], t0 + a * dt
+
+
 def plot_asd(cfg, E, outdir, plt, C):
     from scipy.signal import welch
     dets = cfg["detectors"]
@@ -203,6 +213,7 @@ def plot_asd(cfg, E, outdir, plt, C):
     axs = axs[0]
     for ax, det in zip(axs, dets):
         _, dt, _, full, t0 = segment(cfg, det, E)
+        full, _ = unbroken(full, t0, dt, cfg["trigger_time"])
         nper = int(min(4.0, len(full) * dt / 4) / dt)
         f, p = welch(full, fs=1 / dt, nperseg=nper)
         pf, ps = psd_of(E, cfg, det)
@@ -230,6 +241,7 @@ def plot_q(cfg, E, outdir, plt, C):
     tr = cfg["trigger_time"]
     for ax, det in zip(axs, dets):
         _, dt, _, full, t0 = segment(cfg, det, E)
+        full, t0 = unbroken(full, t0, dt, tr)
         ts = TimeSeries(full, t0=t0, dt=dt)
         lo, hi = max(t0, tr - 8), min(t0 + len(full) * dt, tr + 4)
         ts = ts.crop(lo, hi)
