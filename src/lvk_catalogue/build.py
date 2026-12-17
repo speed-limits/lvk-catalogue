@@ -77,7 +77,7 @@ def build_event(e, work, out):
 
 def run(S, log=None):
     log = log or Log(S.work / "logs" / "build.log")
-    sel = select(events=S.events, classes=S.classes, selections=S.selections)
+    sel = select(events=S.events, classes=S.classes, selections=S.selections, releases=S.releases)
     nf = nskip = 0
     for e in sel:
         W = Path(S.work) / "pe" / e["event"]

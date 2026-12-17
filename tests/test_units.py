@@ -9,10 +9,11 @@ from lvk_catalogue.sources import EXPECTED_CLASSES, EXPECTED_COUNTS, NS_ANALYSIS
 def test_selection_counts():
     sel = select.select()
     assert dict(select.counts(sel)) == {**EXPECTED_COUNTS, **EXPECTED_CLASSES}
-    assert len(sel) == 283 == len({e["event"] for e in sel})
+    assert len(sel) == 351 == len({e["event"] for e in sel})
     assert {e["event"] for e in sel if e["cls"] != "BBH"} == set(NS_ANALYSIS)
     assert [e["event"] for e in sel if e["selection"] == "marginal"] == ["GW200105_162426"]
-    assert len(select.select(classes=["BBH"], selections=["confident"])) == 273
+    assert len(select.select(classes=["BBH"], selections=["confident"])) == 340
+    assert len(select.select(releases=["GWTC-6.0"])) == 68
 
 
 def test_pe_name_disambiguates_by_gps():

@@ -1,6 +1,6 @@
 [project]
 name = "lvk-catalogue"
-version = "1.0.0"
+version = "1.1.0"
 description = "Reproducible build of analysis-ready inputs (strain, PSDs, calibration, LVK posteriors, configs) for the LVK confident BBH catalogue, from GWOSC and Zenodo"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"

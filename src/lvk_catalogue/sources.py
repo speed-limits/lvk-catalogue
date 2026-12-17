@@ -16,12 +16,14 @@ PE_RELEASES = {
     "GWTC-3": ([8177023], "GWTC-3 PE data release v2 (O3b)"),
     "GWTC-4.1": ([20275769], "GWTC-4.1 PE data release (O4a, re-analysed for GWTC-5.0)"),
     "GWTC-5.0": ([20348005, 20348006], "GWTC-5.0 PE data release v9, parts 1 and 2 (O4b)"),
+    "GWTC-6.0": ([24406113], "GWTC-6.0 PE data release (O4c)"),
 }
 
 # The expected selection: confident BBH events with published PE, per release and observing run.
 EXPECTED_COUNTS = {   # (BBH)
     ("GWTC-2.1", "O1"): 3, ("GWTC-2.1", "O2"): 7, ("GWTC-2.1", "O3a"): 41,
     ("GWTC-3", "O3b"): 32, ("GWTC-4.1", "O4a"): 86, ("GWTC-5.0", "O4b"): 104,
+    ("GWTC-6.0", "O4c"): 67,
 }
 
 # GWTC-1 PSD release (LIGO-P1900011) of GWTC-1 BBHs whose GWTC-2.1 release lacks a detector's PSD (GW170729 and
@@ -35,6 +37,7 @@ CLEANED_RELEASES = {
     6477075: "GWTC-2.1",   # BayesWave glitch models, L1, 7 O3a events
     5546679: "GWTC-3",     # BayesWave / linear subtraction, O3b
     16857059: "GWTC-4.0",  # BayesWave glitch models, O4a (GWTC-4.1 re-analysed the same events with the same channels)
+    25204047: "GWTC-6.0",  # BayesWave glitch models, O4c
 }
 
 # Detectors a published analysis used but that GWOSC's event listing for the cumulative GWTC omits
@@ -58,12 +61,13 @@ GW241102_144729 GW241109_033317 GW241125_010116""".split()
 V1_REPRO = {"GW190915_235702", "GW190916_200658", "GW190917_114630", "GW190924_021846", "GW190925_232845",
             "GW190926_050336", "GW190929_012149", "GW190930_133541"}
 
-RUN_BY_CAT = {"GWTC-1-confident": "O2", "GWTC-3-confident": "O3b", "GWTC-4.1": "O4a", "GWTC-5.0": "O4b",
+RUN_BY_CAT = {"GWTC-1-confident": "O2", "GWTC-3-confident": "O3b", "GWTC-4.1": "O4a", "GWTC-5.0": "O4b", "GWTC-6.0": "O4c",
               "GWTC-3-marginal": "O3b", "GWTC-2.1-marginal": "O3a"}
 
 DOIS = {6513631: "10.5281/zenodo.6513631", 8177023: "10.5281/zenodo.8177023", 20275769: "10.5281/zenodo.20275769",
         20348005: "10.5281/zenodo.20348005", 20348006: "10.5281/zenodo.20348006", 6477075: "10.5281/zenodo.6477075",
-        5546679: "10.5281/zenodo.5546679", 16857059: "10.5281/zenodo.16857059"}
+        5546679: "10.5281/zenodo.5546679", 16857059: "10.5281/zenodo.16857059",
+        24406113: "10.5281/zenodo.24406113", 25204047: "10.5281/zenodo.25204047"}
 
 
 def run_of(cat, gps):
@@ -96,11 +100,11 @@ def bulk_urls(det, a, b):
 
 
 # ------------------------------------------------------------------------------------------------- the neutron-star events
-# The catalogue is every event with published LVK PE: 273 BBH, 2 BNS, 8 NSBH (7 confident + the GWTC-3 marginal
+# The catalogue is every event with published LVK PE: 340 BBH, 2 BNS, 9 NSBH (8 confident + the GWTC-3 marginal
 # GW200105_162426). Class from GWOSC's median source masses (select.cls). Confident = GWOSC's cumulative GWTC list;
 # marginal = the GWTC-1 / 2.1 / 3 marginal lists (only GW200105_162426 there has published PE).
 MARGINAL_LISTS = ["GWTC-1-marginal", "GWTC-2.1-marginal", "GWTC-3-marginal"]
-EXPECTED_CLASSES = {"BBH": 273, "BNS": 2, "NSBH": 8}
+EXPECTED_CLASSES = {"BBH": 340, "BNS": 2, "NSBH": 9}
 
 # 16 kHz strain for every NS event (speed-limit data/catalogue/README.md: the BNS pipeline integrates to 2048 Hz, the
 # 4 kHz files' Nyquist frequency, where GWOSC's decimation filter is off by a few percent). This package takes 16 kHz for
@@ -109,7 +113,7 @@ EXPECTED_CLASSES = {"BBH": 273, "BNS": 2, "NSBH": 8}
 # Which LVK analysis each event folder holds (a curation rule of this dataset; one analysis per event):
 #  - default (BBHs, and NS events the LVK analysed only with BBH models): GWOSC's preferred analysis if it carries
 #    PSDs; for GWTC-2.1/3's "Mixed" samples (no PSDs of their own), the IMRPhenomXPHM analysis (pe.default_analysis).
-#    This gives IMRPhenomXPHM for every BBH: C01:IMRPhenomXPHM (GWTC-2.1/3), C00:IMRPhenomXPHM-SpinTaylor (GWTC-4.1/5.0).
+#    This gives IMRPhenomXPHM for every BBH: C01:IMRPhenomXPHM (GWTC-2.1/3), C00:IMRPhenomXPHM-SpinTaylor (GWTC-4.1/5.0/6.0).
 #  - NS events with a tidal LVK analysis: the low-spin tidal analysis (NRTidal for the BNSs, IMRPhenomNSBH for the NSBHs),
 #    from the release that holds it with its PSDs (GWTC-1 for GW170817; the discovery release where the catalogue file
 #    has no PSDs or no such analysis). Low spin, because those are the analyses with astrophysically expected NS spins;
@@ -139,6 +143,13 @@ NS_ANALYSIS = {
                             url="https://zenodo.org/api/records/10845779/files/posterior_samples.h5/content",
                             md5="977a32b646fbdf72c9e525874cd7ddf2", doi="10.5281/zenodo.10845779", analysis="IMRPhenomNSBH",
                             why="the discovery release's IMRPhenomNSBH analysis (low NS spin; the GWTC-4.1 file has no PSDs for it)"),
+    "GW250206_212530": dict(analysis="C00:IMRPhenomNSBH:Bilby:multiband", why="GWTC-6.0's IMRPhenomNSBH analysis (low NS spin: a_2 < 0.05)"),
+}
+
+# Candidates the LVK analysed although they miss its threshold for parameter estimation (note lvk_below_pe_threshold)
+BELOW_PE_THRESHOLD = {
+    "GW250206_212530": "FAR 2.7 per year, above the 1 per year the LVK requires for parameter estimation in GWTC-6.0: analysed as "
+                       "an NSBH candidate that was significant in the online searches, and left out of the catalogue paper's figures",
 }
 
 

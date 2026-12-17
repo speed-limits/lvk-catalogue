@@ -1,22 +1,23 @@
 # lvk-catalogue
 
 Builds, from scratch and reproducibly, a dataset for **every event of the LVK catalogue with published parameter
-estimation: 283 events** (GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0): the strain around each event and what the
+estimation: 351 events** (GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.1, GWTC-5.0, GWTC-6.0): the strain around each event and what the
 LVK did (one of its published analyses: PSDs, calibration envelopes, posterior samples, settings, priors and
 evidences, as released). Data and LVK facts only: no analysis choices of ours. Everything is downloaded from GWOSC,
 Zenodo and the LIGO DCC; nothing else is needed.
 
 | class | events | |
 |---|---|---|
-| BBH | 273 | GWTC-2.1 O1 / O2 / O3a 3 / 7 / 41, GWTC-3 O3b 32, GWTC-4.1 O4a 86, GWTC-5.0 O4b 104 |
+| BBH | 340 | GWTC-2.1 O1 / O2 / O3a 3 / 7 / 41, GWTC-3 O3b 32, GWTC-4.1 O4a 86, GWTC-5.0 O4b 104, GWTC-6.0 O4c 67 |
 | BNS | 2 | GW170817 (GWTC-1), GW190425 |
-| NSBH | 8 | GW190814, GW190917_114630, GW191219_163120, GW200115_042309, GW200210_092254, GW230518_125908, GW230529_181500, and the GWTC-3 marginal candidate GW200105_162426 |
+| NSBH | 9 | GW190814, GW190917_114630, GW191219_163120, GW200115_042309, GW200210_092254, GW230518_125908, GW230529_181500, GW250206_212530, and the GWTC-3 marginal candidate GW200105_162426 |
 
 Class (`class` in events.parquet) and confident / marginal (`selection`) are columns, and filters
 (`--class BBH NSBH BNS`, `--selection confident marginal`), not the scope.
 
-**Known exclusion: the 109 O4 candidates without published PE** (52 O4a, 57 O4b; p_astro >= 0.5 but FAR > 1/yr, for
-which the LVK released no PE, plus GW240406_062847 and GW230630_070659, which have none in any release). They have
+**Known exclusion: the 142 O4 candidates without published PE** (52 O4a, 57 O4b, 33 O4c; p_astro >= 0.5 but FAR > 1/yr,
+for which the LVK released no PE, plus GW240406_062847 and GW230630_070659, which have none in any release, and
+GW250210_123213, which the LVK vetoed). They have
 no LVK PSD, calibration or posterior, so the event-folder format (whose PSD and config come from the LVK analysis)
 does not fit them. They are left out on purpose, not by oversight; adding them would need our own PSD estimates.
 
@@ -24,7 +25,7 @@ does not fit them. They are left out on purpose, not by oversight; adding them w
 
 ```bash
 git clone https://github.com/speed-limits/lvk-catalogue && cd lvk-catalogue
-git checkout v1.0                          # the tag a published copy names in its card
+git checkout v1.1                          # the tag a published copy names in its card
 uv sync                                    # Python 3.12, pinned by uv.lock
 uv run lvk-catalogue all --out dataset     # fetch, build, plots, validate
 ```
@@ -32,15 +33,15 @@ uv run lvk-catalogue all --out dataset     # fetch, build, plots, validate
 `dataset/` is the product: use it locally as it is. Publishing it is optional:
 
 ```bash
-uv run lvk-catalogue publish --repo-id <namespace>/<name> --tag v1.0    # any Hugging Face namespace; private by default
+uv run lvk-catalogue publish --repo-id <namespace>/<name> --tag v1.1    # any Hugging Face namespace; private by default
 uv run lvk-catalogue download --repo-id <namespace>/<name> --out copy  # get a published copy back
 uv run lvk-catalogue validate --out copy                              # and check it
 ```
 
 One published copy is [`speed-limits/lvk-catalogue`](https://huggingface.co/datasets/speed-limits/lvk-catalogue) on Hugging Face (private for now).
 
-What `all` costs: about 0.4 TB of downloads (the 16 kHz GWOSC files are 4096 s long, ~0.5 GB per detector and
-event; the PE files ~100 GB), streamed: each file is downloaded, verified, cut or extracted, and deleted, so the
+What `all` costs: about 0.55 TB of downloads (the 16 kHz GWOSC files are 4096 s long, ~0.5 GB per detector and
+event; the PE files ~150 GB), streamed: each file is downloaded, verified, cut or extracted, and deleted, so the
 disk holds only a few files at a time plus the result (a few GB). Time is set by the download rate (GWOSC).
 
 ### Stages and options
@@ -60,15 +61,16 @@ environment variables):
 |---|---|---|---|
 | `--out` | `LVK_CATALOGUE_OUT` | `./dataset` | the dataset folder |
 | `--work` | `LVK_CATALOGUE_WORK` | `./work` | downloads in progress, extracted inputs, logs (`work/logs/`) |
-| `--events E ...` | | all 283 | a subset (names as `GW150914_095045`) |
+| `--events E ...` | | all 351 | a subset (names as `GW150914_095045`) |
 | `--class` | | all | `BBH`, `NSBH`, `BNS` |
 | `--selection` | | both | `confident`, `marginal` |
+| `--release` | | all | the events of these catalogues, e.g. `GWTC-6.0` |
 | `--max-downloads` | `LVK_CATALOGUE_MAX_DOWNLOADS` | 3 | concurrent downloads (please keep it small) |
 | `--min-free-gb` | `LVK_CATALOGUE_MIN_FREE_GB` | 20 | no download starts that would leave less free disk |
 | `--threads` | `LVK_CATALOGUE_THREADS` | 4 | processes for plots, BLAS threads |
 | `--nice` | `LVK_CATALOGUE_NICE` | 10 | niceness increment |
 | `--keep-raw` | | off | keep the downloaded source files |
-| `--keep-pe` | | off | keep the PE release files only (~100 GB) |
+| `--keep-pe` | | off | keep the PE release files only (~150 GB) |
 | `--repo-id` | `LVK_CATALOGUE_REPO_ID` | none | Hugging Face repo for publish / download (and the card's loading example) |
 
 Keep caches off a small home directory if needed: `UV_CACHE_DIR`, `HF_HOME`, `MPLCONFIGDIR`, `XDG_CACHE_HOME`.
@@ -133,7 +135,7 @@ f_ref, roll-off, analysis, nsamples, ln BF, channels). In short:
 2. **Which LVK analysis is held** (a curation rule; one analysis per event; `sources.py`). Default
    (`pe.default_analysis`): GWOSC's preferred analysis if it carries PSDs; for the GWTC-2.1/3 "Mixed" samples (no PSDs
    of their own) the IMRPhenomXPHM analysis, read from the nocosmo file. This gives `C01:IMRPhenomXPHM` (GWTC-2.1/3)
-   and `C00:IMRPhenomXPHM-SpinTaylor` (GWTC-4.1/5.0; one `C01:`) for every BBH. NS events with a tidal LVK analysis
+   and `C00:IMRPhenomXPHM-SpinTaylor` (GWTC-4.1/5.0/6.0; one `C01:`) for every BBH. NS events with a tidal LVK analysis
    hold its low-spin tidal analysis, from the release that has it with its PSDs (`sources.NS_ANALYSIS`):
 
    | event | analysis | release |
@@ -145,6 +147,7 @@ f_ref, roll-off, analysis, nsamples, ln BF, channels). In short:
    | GW200105_162426 | C01:PhenomNSBH_low_spin | discovery (LIGO-P2100143; with its PSDs) |
    | GW230518_125908 | C00:IMRPhenomNSBH:LowSpin | GWTC-4.1 |
    | GW230529_181500 | IMRPhenomNSBH | discovery (zenodo 10845779; with its PSD) |
+   | GW250206_212530 | C00:IMRPhenomNSBH:Bilby:multiband | GWTC-6.0 |
 
    `lvk_metadata.json` records the rule that applied (`why_this_analysis`) and lists the release file's other
    analyses (`analyses_in_release`). **One analysis per event, not several:** each further analysis would add its own
@@ -161,7 +164,8 @@ f_ref, roll-off, analysis, nsamples, ln BF, channels). In short:
 4. **Strain** (`strain.py`), per detector the LVK analysis used:
    - the collaboration's **glitch-subtracted** frame where one was released for the detector (GWTC-2.1 zenodo
      6477075, GWTC-3 5546679, and the GWTC-4.0 frames 16857059, which are still the only O4a ones; GWTC-4.1
-     re-analysed the same events with the same channels; GW170817 L1: the GWTC-1 C02 frame, LIGO-T1700406 v3): the
+     re-analysed the same events with the same channels; GWTC-6.0 25204047; GW170817 L1: the GWTC-1 C02 frame,
+     LIGO-T1700406 v3): the
      subtracted channel, unchanged;
    - otherwise **GWOSC 16 kHz**: GWOSC's 4 kHz files are decimated with a filter that is about 1% low in band, and
      the LVK analysed the 16 kHz data; so every NS event, and every BBH, has 16 kHz strain where GWOSC has it;
@@ -179,7 +183,10 @@ f_ref, roll-off, analysis, nsamples, ln BF, channels). In short:
 6. **Facts recorded as notes** (event.json): the 23 O4b events whose LVK analysis used BayesWave glitch-subtracted
    data that is not public (`lvk_glitch_subtraction_not_public`; the strain is GWOSC's); calibration-version
    channel differences (`channel_mismatch`); GW190720_000836, whose GWOSC V1 strain is NaN over the first 2.3 s of the
-   LVK segment (`nan_in_segment`; the file is kept as GWOSC published it).
+   LVK segment (`nan_in_segment`; the file is kept as GWOSC published it); GW250206_212530, which the LVK analysed
+   although its FAR (2.7 per year) misses the GWTC-6.0 threshold for PE (`lvk_below_pe_threshold`). GW250207_115645: H1
+   was not yet in observing mode, and GWOSC released 9 s of it, which contain the LVK segment (8 s) but not the padding
+   (`nan_runs` of its strain entry).
 7. **Posterior columns** (`pe.posterior_columns`): the 15 sampled parameters (chirp_mass, mass_ratio, a_1, a_2,
    tilt_1, tilt_2, phi_12, phi_jl, theta_jn, luminosity_distance, ra, dec, psi, phase, geocent_time), detector-
    and source-frame masses, redshift, chi_eff, chi_p, final mass and spin, the tidal parameters of NS analyses,
@@ -193,7 +200,7 @@ src/lvk_catalogue/
   cli.py         the command line
   sources.py     releases, URLs, fixed per-event decisions
   snapshot.py    upstream metadata -> data/snapshot/ (committed)
-  select.py      the 283 events, their class, selection and PE files
+  select.py      the 351 events, their class, selection and PE files
   net.py         resumable, verified, polite downloads
   pe.py          PE file: inspect analyses, choose one, extract PSD / calibration / posterior / metadata
   strain.py      strain source per detector, fetch + cut
@@ -210,9 +217,21 @@ tests/           unit tests; test_end_to_end.py (GW150914, network: `uv run pyte
 
 ```
 uv run lvk-catalogue snapshot --refresh       re-snapshot the upstream metadata (then review the diff)
-uv run lvk-catalogue manifest                 write data/manifest.json from a complete fetch
+uv run lvk-catalogue manifest                 write data/manifest.json and data/expected_SHA256SUMS from a complete dataset
 uv run lvk-catalogue compare --reference <speed-limit checkout> [--write-reference]
                                               data and LVK facts vs speed-limit; writes data/reference_segments.json
+```
+
+### Adding a release
+
+Add its Zenodo records, run and counts to `sources.py`, take the snapshot, and add its events to a published copy of the
+previous version; the events that are not in the work folder keep their manifest entries:
+
+```
+uv run lvk-catalogue snapshot --refresh
+uv run lvk-catalogue download --repo-id <namespace>/<name> --revision v1.0 --out dataset
+uv run lvk-catalogue fetch --release GWTC-6.0      then build and plots, with the same option
+uv run lvk-catalogue manifest                      then validate --require-plots, on the whole dataset
 ```
 
 ## Licence

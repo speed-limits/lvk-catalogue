@@ -5,7 +5,7 @@
 Checks, each reported per event and summarised:
   checksums     every file in SHA256SUMS exists with that sha256, and every file is listed
   counts        BBH events per (release, run) equal sources.EXPECTED_COUNTS and events per class sources.EXPECTED_CLASSES
-                (BBH 273, BNS 2, NSBH 8; only for a full build, not with --events / --class)
+                (BBH 340, BNS 2, NSBH 9; only for a full build, not with --events / --class / --release)
   loads         every event.json / lvk_metadata.json parses, every npz loads without pickle, every parquet reads,
                 every PSD file parses as a 2-column table, finite and positive in the analysis band (the LVK releases
                 mask frequencies outside it with inf), every calibration file as a finite table, every PNG decodes
@@ -159,7 +159,7 @@ def check_event(E, require_plots, ref):
 def run(S, log=None, require_plots=False, full=None):
     out = Path(S.out)
     log = log or Log(S.work / "logs" / "validate.log")
-    full = (not S.events and not S.classes and not S.selections) if full is None else full
+    full = (not S.events and not S.classes and not S.selections and not S.releases) if full is None else full
     ref = json.loads(REFERENCE_SEGMENTS.read_text())["segments"] if REFERENCE_SEGMENTS.exists() else {}
     report = dict(dataset=str(out), checks={}, events={})
     bad, n = check_sums(out)

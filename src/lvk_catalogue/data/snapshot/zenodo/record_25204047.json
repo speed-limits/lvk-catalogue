@@ -1,0 +1,33 @@
+{
+ "id": 25204047,
+ "doi": "10.5281/zenodo.25204047",
+ "title": "GWTC-6.0: Glitch modelling",
+ "version": null,
+ "publication_date": "2026-12-14",
+ "files": [
+  {
+   "key": "H-H1_HOFT_C00_BAYESWAVE_S00-1441611776-4096.gwf",
+   "size": 1017803538,
+   "checksum": "md5:f444355634fd593a27d7ae195dece7ac",
+   "url": "https://zenodo.org/api/records/25204047/files/H-H1_HOFT_C00_BAYESWAVE_S00-1441611776-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_C00_BAYESWAVE_S00-1437450240-4096.gwf",
+   "size": 1016391906,
+   "checksum": "md5:1c1d35eb8618dafe1c9df6048915dadc",
+   "url": "https://zenodo.org/api/records/25204047/files/L-L1_HOFT_C00_BAYESWAVE_S00-1437450240-4096.gwf/content"
+  },
+  {
+   "key": "L-L1_HOFT_C00_BAYESWAVE_S00-1446629376-4096.gwf",
+   "size": 1029878300,
+   "checksum": "md5:3f74a4c6f83c2c7dc0a72c8dfe88e590",
+   "url": "https://zenodo.org/api/records/25204047/files/L-L1_HOFT_C00_BAYESWAVE_S00-1446629376-4096.gwf/content"
+  },
+  {
+   "key": "V-HoftOnline_BAYESWAVE_S00-1443828000-2000.gwf",
+   "size": 273212677,
+   "checksum": "md5:26529d0bf3713fb77291a1251406e3af",
+   "url": "https://zenodo.org/api/records/25204047/files/V-HoftOnline_BAYESWAVE_S00-1443828000-2000.gwf/content"
+  }
+ ]
+}

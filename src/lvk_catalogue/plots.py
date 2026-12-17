@@ -324,8 +324,8 @@ def run(S, log=print, force=False):
     from multiprocessing import get_context
     evs = S.events or sorted(os.listdir(S.out / "events"))
     from .select import select
-    if S.events or S.classes or S.selections:
-        evs = [e["event"] for e in select(events=S.events, classes=S.classes, selections=S.selections) if e["event"] in evs]
+    if S.events or S.classes or S.selections or S.releases:
+        evs = [e["event"] for e in select(events=S.events, classes=S.classes, selections=S.selections, releases=S.releases) if e["event"] in evs]
     todo = [e for e in evs if force or not all((S.out / "events" / e / "plots" / f"{k}.png").exists()
                                                for k in ("posterior", "asd", "qtransform", "calibration"))]
     log(f"plots: {len(todo)} of {len(evs)} events to draw, {S.threads} processes")
