@@ -1,7 +1,7 @@
 {
  "description": "every upstream file the dataset is built from: url, bytes, md5 (published by Zenodo where md5_published), sha256 (recorded at download; GWOSC and the DCC publish no checksums). Written by `lvk-catalogue manifest`; fetch verifies every download against it.",
- "n_files": 973,
- "total_bytes": 429442997146,
+ "n_files": 1221,
+ "total_bytes": 555427961208,
  "files": [
   {
    "kind": "pe",
@@ -16069,6 +16069,4130 @@
     1421348587
    ],
    "cut_sha256": "d8171402aa2ecc17262d7864977ab7fc79f6691474351597def5e6c66759f288"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250202_184902",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250202_184902-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 152448037,
+   "md5": "c90c7a6bb80c12c5ce770378bef27740",
+   "md5_published": true,
+   "sha256": "d94137dd7fcc74d7334aa5769488f1d7712168107dd02984714a5a712303f792"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250202_184902",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/H-H1_GWOSC_O4c_16KHZ_R1-1422557184-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 125924394,
+   "md5": "36fd190018f32b5d57252881bf6a1c4d",
+   "md5_published": false,
+   "sha256": "2eafe87973990008b925ac1052c99d02dd230effa983c00ab143cdf305151f2e",
+   "cut_gps": [
+    1422557346,
+    1422557371
+   ],
+   "cut_sha256": "7038e563377d022670fb93c56f9076a627e32cd978da5acbc27db901605763bb"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250202_184902",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/L-L1_GWOSC_O4c_16KHZ_R1-1422557184-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509815292,
+   "md5": "1c703ace33f9ec4e43f16b9c94f5d06c",
+   "md5_published": false,
+   "sha256": "36d718467e3cb655125487a064ca31010fbd11261cda28b8994a534d7f3ecab1",
+   "cut_gps": [
+    1422557346,
+    1422557371
+   ],
+   "cut_sha256": "c4e473d92a4648a6b3bc6bb39cd6976795d430319ac969dd1dc9c2700d6aba2c"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250204_055259",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250204_055259-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 1009372995,
+   "md5": "027d811667645ad520a339caf94c2f7f",
+   "md5_published": true,
+   "sha256": "4fd93a82c8be985ee73b7725cdc97991592e80e6b750d11248e1d274b25bf4ea"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250204_055259",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/H-H1_GWOSC_O4c_16KHZ_R1-1422680064-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509585645,
+   "md5": "eaf7e6d813f26f5fe281e4934def35e2",
+   "md5_published": false,
+   "sha256": "e7fd8bd5d05b0c4bd0f5422f95be456cd785a2965414038a088924b923f466fc",
+   "cut_gps": [
+    1422683583,
+    1422683608
+   ],
+   "cut_sha256": "b04927a310e1024ff3536fb9557c4066ac87ac3b65c141c9761fadd1f4a97bbf"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250204_055259",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/L-L1_GWOSC_O4c_16KHZ_R1-1422680064-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509750912,
+   "md5": "27214ca9d9fcd606ebc2707e49c92f4f",
+   "md5_published": false,
+   "sha256": "6e737d6efd690162540009fed68109d0ad29719064632389bf6de7f48c6bc056",
+   "cut_gps": [
+    1422683583,
+    1422683608
+   ],
+   "cut_sha256": "3740286e7594c31cdb1a63f80fd792b26ae849bb1ba739da38a588d971e1f397"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250204_055259",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/V-V1_GWOSC_O4c_16KHZ_R1-1422680064-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 290622524,
+   "md5": "a6b41707b91063093e4b44a7ddad0889",
+   "md5_published": false,
+   "sha256": "10809eaf0d1bab3c043bd9496e2e43723f1b1f1a466627a549a27046b78a8ccc",
+   "cut_gps": [
+    1422683583,
+    1422683608
+   ],
+   "cut_sha256": "77f59f069a3970fe7b956f39cd056335b66123fc74492a5631dc1ff5e106490e"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250205_103541",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250205_103541-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 691927761,
+   "md5": "09190f514b11b5e5dbbaaa8e02e06309",
+   "md5_published": true,
+   "sha256": "2caa70293cf10a3933c604314316f6e3014bc3baf2bf44d928515aef9fb970e4"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250205_103541",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/H-H1_GWOSC_O4c_16KHZ_R1-1422786560-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 511621336,
+   "md5": "8937d8973ad0893cdd2d6d3f2cd9dbeb",
+   "md5_published": false,
+   "sha256": "ef2f0b7575be99f40de8bafd19d5404d88318583dd286afb32cb3034192e8929",
+   "cut_gps": [
+    1422786921,
+    1422786970
+   ],
+   "cut_sha256": "9cc74b3fbe94ec1345e6bc61cc68578dc2882f6b0cba4d74c5f9a1acbfc9453e"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250205_103541",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/L-L1_GWOSC_O4c_16KHZ_R1-1422786560-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509711971,
+   "md5": "c874276d0a4e6f69ec0e717ee7369b8d",
+   "md5_published": false,
+   "sha256": "ff20d0ef5dc4b7e8765010fb879a6eb25995b3d8d96f8d8c6f705a0d6f0efcdc",
+   "cut_gps": [
+    1422786921,
+    1422786970
+   ],
+   "cut_sha256": "c18db8a1de9a7146d395e630b083edb3f7592d8891f17852f0a02f332a929067"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250205_103541",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/V-V1_GWOSC_O4c_16KHZ_R1-1422786560-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288870560,
+   "md5": "34e8e4d5d6338e9d2ea3f97c3b973952",
+   "md5_published": false,
+   "sha256": "ce7f072547457f5a18015ac15ac5a8641a4c5fc082bfbb949f39acb05c7fb3dc",
+   "cut_gps": [
+    1422786921,
+    1422786970
+   ],
+   "cut_sha256": "132b488c08f136fd9672ed417e1b0a59f33be7ccb1b3562fbd5aacfd31481caa"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250205_215215",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250205_215215-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 195682540,
+   "md5": "1fac64890c433fdc96fba0015ce9b9bd",
+   "md5_published": true,
+   "sha256": "787ad79b35c73f7fb91454bdc01b4d274f6e7e8f04106fb03f1b3b101d40ffa1"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250205_215215",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/H-H1_GWOSC_O4c_16KHZ_R1-1422827520-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 511445019,
+   "md5": "3751880090947ed3e3c6a6474b5c129b",
+   "md5_published": false,
+   "sha256": "7109f0fb3180fda76c598538e393ce4233783bcd7fd7b769fea050d6f21e2a85",
+   "cut_gps": [
+    1422827539,
+    1422827564
+   ],
+   "cut_sha256": "6b3b7b2e29bed53995578af732c945e09f00e20db6463b59272bf4af830d0766"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250205_215215",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/L-L1_GWOSC_O4c_16KHZ_R1-1422827520-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509791336,
+   "md5": "2291f0fad3542c8e117071dac661d930",
+   "md5_published": false,
+   "sha256": "21a4d3cce074c809bdea8d3d3c670cb59b752e0c3d542f3a82133a8aaedb234b",
+   "cut_gps": [
+    1422827539,
+    1422827564
+   ],
+   "cut_sha256": "4c3723de534fb6fb32edae635b857e48f6816fc44d45d84d7196f3e547ca95bb"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250206_212530",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250206_212530-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 246162793,
+   "md5": "d68e28a8068fe6187b8e70b874ab6393",
+   "md5_published": true,
+   "sha256": "158a9f704994de11612512a75d28e964ffd8ac97dd1a8facddef01c0b8a471cc"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250206_212530",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/H-H1_GWOSC_O4c_16KHZ_R1-1422909440-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 140097570,
+   "md5": "a68f0bfc57b44533d5144babb6a3ec19",
+   "md5_published": false,
+   "sha256": "3ad68f3f89dbe8c0c93648067f5253168e71a15c17287b519908d1390edcb2a8",
+   "cut_gps": [
+    1422912214,
+    1422912359
+   ],
+   "cut_sha256": "a2e439f3a74da3a6eb2f685c69229ccf50fc0dca5ea05f128c08f2e1aedf21de"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250206_212530",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1421869056/L-L1_GWOSC_O4c_16KHZ_R1-1422909440-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509622930,
+   "md5": "184e7861eccc681b801f6f07ab7088dc",
+   "md5_published": false,
+   "sha256": "6681caa26702769591dfda7c701efd744bbbf1c51f95a2e3efd59ea7aaf9e88a",
+   "cut_gps": [
+    1422912214,
+    1422912359
+   ],
+   "cut_sha256": "ad7b0418ea54d2ff6f22d0ce51c2b114add926c4229e623f0075e4845d1ab83c"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250207_115645",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250207_115645-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 306692287,
+   "md5": "59ef1a40fc48fc0f476e00ff197406ce",
+   "md5_published": true,
+   "sha256": "94b6514b314345b509065dbc4acd01c25635647629fc08067da50013295d0c9b"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250207_115645",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/H-H1_GWOSC_O4c_16KHZ_R1-1422962688-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 188013325,
+   "md5": "54bab97d61e258757ec9679d593eb175",
+   "md5_published": false,
+   "sha256": "6116f00eb14e97471fae9e0f2d44cd0d92522b6dc551391d386d086eb9f355f2",
+   "cut_gps": [
+    1422964609,
+    1422964634
+   ],
+   "cut_sha256": "3e8491fffc56b2c5b20393f2c567e6108efaa1b48c35609490e7ea556ec862fe"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250207_115645",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/L-L1_GWOSC_O4c_16KHZ_R1-1422962688-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509474980,
+   "md5": "36878bffd1adeb025fc427c371407fd5",
+   "md5_published": false,
+   "sha256": "70fe2b0fdb4f99cf501929fcd7e05ab4095eddae21ff34cdc21983e1b1c9c8c2",
+   "cut_gps": [
+    1422964609,
+    1422964634
+   ],
+   "cut_sha256": "62eebc80982909f0015325413faf1785031774c711a47b65b1505adb21753bce"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250207_115645",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/V-V1_GWOSC_O4c_16KHZ_R1-1422962688-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 291280327,
+   "md5": "b3167c6ccedae72e5be6ba1d2e355589",
+   "md5_published": false,
+   "sha256": "d362aa6fddad69488579f1f1bd003c8781a77312859e39e998e4a08b14f55010",
+   "cut_gps": [
+    1422964609,
+    1422964634
+   ],
+   "cut_sha256": "a88123897bae1a008f2961e107cc7b2b584d3c23e72cb88e493c91a9a6c8705e"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250208_035106",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250208_035106-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 374740627,
+   "md5": "fccabc70f26500210af497fe57773078",
+   "md5_published": true,
+   "sha256": "16ab62cb60578205508974d8536142dc679c7d1869a66b9ff213944de9256ec5"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250208_035106",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/H-H1_GWOSC_O4c_16KHZ_R1-1423020032-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 192539755,
+   "md5": "3191a19c80bbd8ce3b2cf01538b5413b",
+   "md5_published": false,
+   "sha256": "2ababe2c53c8a061e593f59affe9d425b102256f8fb5a89f01e768883b3f4a81",
+   "cut_gps": [
+    1423021870,
+    1423021895
+   ],
+   "cut_sha256": "89f8bb3496e15214ad42ee8b3707b6c4bd6791d05b0f5912b1cfc8c9512d7dd5"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250208_035106",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/L-L1_GWOSC_O4c_16KHZ_R1-1423020032-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509687223,
+   "md5": "39879236002ab048e87c041e83f7dddc",
+   "md5_published": false,
+   "sha256": "c532a12f6e27038b1fc3becb71f0be8c199d1a109dfd74217dae35cc399edb78",
+   "cut_gps": [
+    1423021870,
+    1423021895
+   ],
+   "cut_sha256": "686a17e31c08e106a381d3271d6737e780c0b464752322b54c9a6722babddae0"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250208_035106",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/V-V1_GWOSC_O4c_16KHZ_R1-1423020032-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 287978829,
+   "md5": "fd8a8fdedd25137c97cd1fa392cb3280",
+   "md5_published": false,
+   "sha256": "1c10b9c3a579980ac4ccc7d658e8170bdc6bee611deb432f66f2ac4ff908896c",
+   "cut_gps": [
+    1423021870,
+    1423021895
+   ],
+   "cut_sha256": "2e274196c73b9b36ba8825d0782006382ffeb69e7c4e027f1700fefef2beaec8"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250208_112702",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250208_112702-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 167586311,
+   "md5": "de3da4ef7bd9c01439b7ed68fa6502f5",
+   "md5_published": true,
+   "sha256": "02de94d101160619c4e0a67b1e59b0e83cf37b5c4bb3776ed0eb0505891a7726"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250208_112702",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/H-H1_GWOSC_O4c_16KHZ_R1-1423048704-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509565987,
+   "md5": "442ecfb4af6f5b19a58373319a4ca13b",
+   "md5_published": false,
+   "sha256": "34d36da7b97fb4f847667db22e80d3175820636f34167c598e23e6773a95ba40",
+   "cut_gps": [
+    1423049226,
+    1423049251
+   ],
+   "cut_sha256": "f6dab3fe19f046b87cbf4a2770b4ca33ce21f57dd00c8ef6496359d75c24988f"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250208_112702",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/L-L1_GWOSC_O4c_16KHZ_R1-1423048704-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509652051,
+   "md5": "6ba4c28c789072b788a0d4356289bd73",
+   "md5_published": false,
+   "sha256": "6553c96b792a71df94e7f1e9ea4a57b25338cf188e3df44832b887fd09a2a90f",
+   "cut_gps": [
+    1423049226,
+    1423049251
+   ],
+   "cut_sha256": "326fbbebffd57d436fb2713d52728464c6d391488459b5313460027605c082e3"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250208_112702",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/V-V1_GWOSC_O4c_16KHZ_R1-1423048704-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 291022493,
+   "md5": "140eb69ce44cbd456aee6c2e4ac7af0b",
+   "md5_published": false,
+   "sha256": "7fe3e48c93c2d0d90b0672f3f0be5942fd3cc4c27627121e31a36b918dd2a575",
+   "cut_gps": [
+    1423049226,
+    1423049251
+   ],
+   "cut_sha256": "fc0dea5bf122ff8d7074f823214001e100de74979b00d708f75ea18cce9618bd"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250211_022546",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250211_022546-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 499659161,
+   "md5": "d0b6740b297c3bb0179c298c5868d3e8",
+   "md5_published": true,
+   "sha256": "11e68349286c9bad58a23a05676ad567236053630ff926946dc666eaf3c97768"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250211_022546",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/H-H1_GWOSC_O4c_16KHZ_R1-1423273984-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509446490,
+   "md5": "f2e6b624c4b4b9260d86582986a0b028",
+   "md5_published": false,
+   "sha256": "26a86b66b987c49ee8eebcfa4237eaf7feffa10fb4b04e21ea69b8a0b6f1e6ca",
+   "cut_gps": [
+    1423275942,
+    1423275975
+   ],
+   "cut_sha256": "1f9790bc23504bdfce4132076bf8334bc67727856e5e5370b388e9c14be2b7bd"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250211_022546",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/L-L1_GWOSC_O4c_16KHZ_R1-1423273984-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509770977,
+   "md5": "7ff363ba07efb0e56ace035d2029e080",
+   "md5_published": false,
+   "sha256": "325445c509b08479466aa2406b60fd9afd50804f00716978e591d7305ecc3544",
+   "cut_gps": [
+    1423275942,
+    1423275975
+   ],
+   "cut_sha256": "84f504b3fff4916734434aa3cc4493cdecbf0f582588c39699afaf90394d3f52"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250211_022546",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/V-V1_GWOSC_O4c_16KHZ_R1-1423273984-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 292471479,
+   "md5": "33cb7b9d21dd6d51077bbb274cb5340a",
+   "md5_published": false,
+   "sha256": "9f69235906a281cd0ff26e4ea823f95f55c69902058db8d73c26eda5bf90c5a4",
+   "cut_gps": [
+    1423275942,
+    1423275975
+   ],
+   "cut_sha256": "6905a59b5b73f76d430c4d2dbfc1f98a92f4e7125943e63fe8028ce6f435fe08"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250211_043543",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250211_043543-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 426155483,
+   "md5": "4d2a1e65fe13bb21975a6e096003523c",
+   "md5_published": true,
+   "sha256": "a3a91c67d13c8931125e55287b582cf096b356762a4202b74d1b3c1d5f7470aa"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250211_043543",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/H-H1_GWOSC_O4c_16KHZ_R1-1423282176-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509499412,
+   "md5": "a024d85e5d3481deaf55d4ceb7ed2d4e",
+   "md5_published": false,
+   "sha256": "7873f4dddf21e6e7ace2c0f68b79eca82d9b13b680da70a093c5911f6825a1fd",
+   "cut_gps": [
+    1423283747,
+    1423283772
+   ],
+   "cut_sha256": "206331561f80f6465ea31e2cf06c802565b764cd0381ec73634608a5bdbc4775"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250211_043543",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/L-L1_GWOSC_O4c_16KHZ_R1-1423282176-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509639533,
+   "md5": "662d5618731c205400b510df4faf9f94",
+   "md5_published": false,
+   "sha256": "25cf053da9bc02887b1deb122443e499fdacd34d33dd565045081e7989547c49",
+   "cut_gps": [
+    1423283747,
+    1423283772
+   ],
+   "cut_sha256": "8bbd0a223b532eb50be8bfb057b5f6c1c5eab223d3d4f91b5884a2e74d1fa5e9"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250211_043543",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/V-V1_GWOSC_O4c_16KHZ_R1-1423282176-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 292577015,
+   "md5": "0ba67df422ea86fd7a31c7754e99a802",
+   "md5_published": false,
+   "sha256": "34d0d9bdd3d8b59dda23a166210e63cc8599bb56b85912164cc7ca0c8fdd4446",
+   "cut_gps": [
+    1423283747,
+    1423283772
+   ],
+   "cut_sha256": "77b9284b00efe8b4a3bf93d5229395a73bd71cfc75bfd177e4342e2ccb66f970"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250213_151127",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250213_151127-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 630644607,
+   "md5": "e90b99b8bfc15eff55b6fdd7dcaad160",
+   "md5_published": true,
+   "sha256": "d543691941de169fd3afd5defbb7f5731fa2b2f427953805ac31cca2a5477dc8"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250213_151127",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/H-H1_GWOSC_O4c_16KHZ_R1-1423491072-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509547240,
+   "md5": "41006b4d0435e1a0099140acdef360ee",
+   "md5_published": false,
+   "sha256": "718986b3fed397103c9efc553719939292323ec246f4d149935f624e2f276671",
+   "cut_gps": [
+    1423494667,
+    1423494716
+   ],
+   "cut_sha256": "3cabd985316f61d0c30c6124946e21a45b64ba39612b2282d4579ca6cbae1dd5"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250213_151127",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/L-L1_GWOSC_O4c_16KHZ_R1-1423491072-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 499267704,
+   "md5": "28f35b73313910628c40a910cde0b907",
+   "md5_published": false,
+   "sha256": "66272e0574b5094a348523a540f2825c747817c233e6bbea13cd9844928d601a",
+   "cut_gps": [
+    1423494667,
+    1423494716
+   ],
+   "cut_sha256": "e8a76a869ec8e9301c63e969130f4a53fe14937cd1f950733909ff87f1927bad"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250213_151127",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1422917632/V-V1_GWOSC_O4c_16KHZ_R1-1423491072-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 290918564,
+   "md5": "9bee5825d6e1e23f9058be401e1426bd",
+   "md5_published": false,
+   "sha256": "0ea5a7b70249cae0b85ab106989ad6053101edce1f5a7955dd18f5f1776e7479",
+   "cut_gps": [
+    1423494667,
+    1423494716
+   ],
+   "cut_sha256": "e736253c78f82e186a9e82eece215c5de03d77dd4e88223ff8ef03f199b72630"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250226_224838",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250226_224838-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 227945197,
+   "md5": "354823e69285adec7486e5c2185283d5",
+   "md5_published": true,
+   "sha256": "71f13fab198aa5ce8e6e27db5ab004e14721e763767f90e6edb57d5414fb2090"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250226_224838",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1423966208/H-H1_GWOSC_O4c_16KHZ_R1-1424642048-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509914946,
+   "md5": "09e7bb363d2381de37190e61472c6fb7",
+   "md5_published": false,
+   "sha256": "c438910a52b0657929a5b84b38bd8a8e21df90ee233e19c90df3386a9280b4ef",
+   "cut_gps": [
+    1424645322,
+    1424645347
+   ],
+   "cut_sha256": "429ae28a0e2490e6509047015ecefb7a5e8829f8203a7eba36c65a488eddd988"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250226_224838",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1423966208/L-L1_GWOSC_O4c_16KHZ_R1-1424642048-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509617476,
+   "md5": "d8784f9a65c289adf5820ffcc6dbeb77",
+   "md5_published": false,
+   "sha256": "eb3bb68b973233f9ec39989b30ea3bd6aa99f3e8fb17baf83f5b491426999f8a",
+   "cut_gps": [
+    1424645322,
+    1424645347
+   ],
+   "cut_sha256": "93a448957a8980f036c2526bc9c5b43c1daa902d89c1fbae880332c5d357467e"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250227_001245",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250227_001245-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 600590256,
+   "md5": "9a1062962895ebfff21c19f8fe819697",
+   "md5_published": true,
+   "sha256": "9a6a0824b76158daa92352a589acebdbf60b61b68b8a55179e23887d5eddd7b0"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250227_001245",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1423966208/H-H1_GWOSC_O4c_16KHZ_R1-1424650240-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509709730,
+   "md5": "bcb77887dc9f015df98fd097039f9c06",
+   "md5_published": false,
+   "sha256": "3a341093abee26394df085556160d8019c4149ac33ca41b77b39ced9bcbab41e",
+   "cut_gps": [
+    1424650369,
+    1424650394
+   ],
+   "cut_sha256": "ea3fa163b8beb0e009e05d727ff32c89e9054ec2d46e5f9e680e906a201a6950"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250227_001245",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1423966208/L-L1_GWOSC_O4c_16KHZ_R1-1424650240-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509745134,
+   "md5": "98e2dd6b64d960fca9afedda1438a9cf",
+   "md5_published": false,
+   "sha256": "bc22338dba4bb7f2d5d4fadd68545e8b4989f8daeaf25ab28dfd5c5446deea6c",
+   "cut_gps": [
+    1424650369,
+    1424650394
+   ],
+   "cut_sha256": "31596656e5411c8d2aba0a128fe740a82ff222f420f2dbab5e4d523f9f56a817"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250227_001245",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1423966208/V-V1_GWOSC_O4c_16KHZ_R1-1424650240-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288834441,
+   "md5": "6fad1fc1a6017fe6c909889678578872",
+   "md5_published": false,
+   "sha256": "dadaed71cc5d3167e3a79e9ee9b2a1d9c2954c10ab8bda55af0ee2d2cb68bc1b",
+   "cut_gps": [
+    1424650369,
+    1424650394
+   ],
+   "cut_sha256": "42ff891973d413e9edb0b5c5c94d2e9ee02019e72144cf0299cc5b4b86c20212"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250304_014131",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250304_014131-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 263961882,
+   "md5": "2a53298bc2c88cce8baa43e03c4c8623",
+   "md5_published": true,
+   "sha256": "e0969e7c402b9fab15b2a4b8357765f78d11d96e1150eba407a0ba4ba14f3fd2"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250304_014131",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1425014784/H-H1_GWOSC_O4c_16KHZ_R1-1425084416-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509511949,
+   "md5": "1c7fcc7f9be9e8a3062596a4be9dd607",
+   "md5_published": false,
+   "sha256": "4cb4ac5383c22fbb19d60498ffeaeb747ef682698fa5027a3d5354ba3f470b6b",
+   "cut_gps": [
+    1425087687,
+    1425087720
+   ],
+   "cut_sha256": "dab887a905097f08bfcf11cf60740ae931009d75fe574a427f27e9f746e5b8cf"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250304_014131",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1425014784/L-L1_GWOSC_O4c_16KHZ_R1-1425084416-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509788152,
+   "md5": "7cfbe00046d9f05c0bdb534adb097d25",
+   "md5_published": false,
+   "sha256": "20ffd8e283d7a3ec40d1a48223aabd155f3820b90d2d64fee30f5be322b530ee",
+   "cut_gps": [
+    1425087687,
+    1425087720
+   ],
+   "cut_sha256": "edbd9fb325353b3327b710bdfbe1c5523cfc86fc1e75cc0d8be21e0cacfb3f57"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250304_014131",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1425014784/V-V1_GWOSC_O4c_16KHZ_R1-1425084416-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288320040,
+   "md5": "b265af3e1195c06088733e0d5050223d",
+   "md5_published": false,
+   "sha256": "14179c0ef4a06173e7db36fdaa2948122d12a2388fdf8c347cf6de9979bf9b18",
+   "cut_gps": [
+    1425087687,
+    1425087720
+   ],
+   "cut_sha256": "c47de51881653dc8180225aa6efcd466739e93c57a14ed295aa12a74f59e20c2"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250304_062245",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250304_062245-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 273487677,
+   "md5": "e5361602a8154a694c09d981db1367ff",
+   "md5_published": true,
+   "sha256": "d3c049843033c398f6c1fb2719ec0c64220c11f00f3bac213d4660ae4ef7b60d"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250304_062245",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1425014784/H-H1_GWOSC_O4c_16KHZ_R1-1425100800-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509454062,
+   "md5": "bc29eff1887a2ca44556e7e9ebf38174",
+   "md5_published": false,
+   "sha256": "61b7ac70ad2062760737c7cf21166609bf7bdc74c8d32e6bad745ae4854b2b10",
+   "cut_gps": [
+    1425104561,
+    1425104594
+   ],
+   "cut_sha256": "a93908fd73dd37128982506db78253b132b2dcd42615c43509e93e625e2a87ad"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250304_062245",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1425014784/L-L1_GWOSC_O4c_16KHZ_R1-1425100800-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509763881,
+   "md5": "f5894fb34d52aacd0ce9e020ad5f0ba7",
+   "md5_published": false,
+   "sha256": "e34ad9c22edd2665f36dcb5d1d2104a7bac763b1190ac884e70fcac50302f688",
+   "cut_gps": [
+    1425104561,
+    1425104594
+   ],
+   "cut_sha256": "37e6e42c7b81d977ca8d5b7824fefcc1fe5b843bd4d8d5c2dc2414b81a7d764a"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250304_062245",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1425014784/V-V1_GWOSC_O4c_16KHZ_R1-1425100800-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 287343338,
+   "md5": "e9dd730f8d46d591c62de17e46b0c802",
+   "md5_published": false,
+   "sha256": "1ccf1f53fdb7f13c074a9e648727e2cd12770b23e5b325c86543e912ff03fc72",
+   "cut_gps": [
+    1425104561,
+    1425104594
+   ],
+   "cut_sha256": "2d2eb5e2442d508c7a8c72d849076f7b6c50ab4b806e2264f812f9bb1663c0b1"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250319_062536",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250319_062536-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 147126409,
+   "md5": "c8abcb7e7291f3775a206bbbe5e82c75",
+   "md5_published": true,
+   "sha256": "f73d8c95365d0b96f2b3fea7e13b0fd493b4e8d3bf8c44a89a97af28cd09c17d"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250319_062536",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1426063360/L-L1_GWOSC_O4c_16KHZ_R1-1426399232-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509854550,
+   "md5": "639889c8f4d6d76da46e65650c484262",
+   "md5_published": false,
+   "sha256": "0307848e45f74d0afee8681334a593ee1f1b3093991264f409a95464b361a124",
+   "cut_gps": [
+    1426400740,
+    1426400765
+   ],
+   "cut_sha256": "c25cccd4689ef02b31f1636767eb458ed2b695fff01a39e0a6c09211c5389345"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250319_062536",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1426063360/V-V1_GWOSC_O4c_16KHZ_R1-1426399232-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 128219889,
+   "md5": "1d488aaa0e0b52ed04e8fae058a9e7d7",
+   "md5_published": false,
+   "sha256": "224201db77fe7d99906803f290a0f8a02994488cc4c50f925dfdc5481bff112b",
+   "cut_gps": [
+    1426400740,
+    1426400765
+   ],
+   "cut_sha256": "662592db7819d98f2d2c9dc7d8be49833e3e57e3f7c77e8d0f76b8869538ade4"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250326_015406",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250326_015406-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 284064536,
+   "md5": "be7ae2f3805642a19f87d8dda9394799",
+   "md5_published": true,
+   "sha256": "fda739e73bba99fdabad7d2ad814bdeedeaf392ae6e97fabea7da8d01e464842"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250326_015406",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1426063360/H-H1_GWOSC_O4c_16KHZ_R1-1426989056-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 232224967,
+   "md5": "16ecd5cc34c429c9d10c23a12fb23f43",
+   "md5_published": false,
+   "sha256": "25d2154974147c07dac176fd51f2b1ce398efb20aa944a80ae20e1be186f75ff",
+   "cut_gps": [
+    1426989250,
+    1426989275
+   ],
+   "cut_sha256": "5ff902415137d5972721e990601a9241caaa019d5853b33c370eebb3b1563b67"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250326_015406",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1426063360/L-L1_GWOSC_O4c_16KHZ_R1-1426989056-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509756891,
+   "md5": "b09e404b54ebc257cd33aae94edeb7c0",
+   "md5_published": false,
+   "sha256": "9a42a023445ba3e642dcc70486ea7044d7aa0811260dd032e5cd99d6e83329f7",
+   "cut_gps": [
+    1426989250,
+    1426989275
+   ],
+   "cut_sha256": "358dfccbdb13a4b1b01872132cedae1d76f5da18f128a7b1c279904361010882"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250326_015406",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1426063360/V-V1_GWOSC_O4c_16KHZ_R1-1426989056-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 290508687,
+   "md5": "13ed17c0231a77b4ba3e55859823b52c",
+   "md5_published": false,
+   "sha256": "10c3e68294d07715c023bd77048b9657cde81a3a630bf55869c236b5e86fad1c",
+   "cut_gps": [
+    1426989250,
+    1426989275
+   ],
+   "cut_sha256": "dc14d9b61563e4c6c44d1de1e7ddcc3b4e4b3c6ea2319e2360ba73cae780e3c9"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250327_015331",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250327_015331-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 252759834,
+   "md5": "80473df11e8914b01dcb25db39bdaf58",
+   "md5_published": true,
+   "sha256": "7cbbc9678c527105b086b570301783673c76444d89adbcb5889e8d1c595d8987"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250327_015331",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1426063360/H-H1_GWOSC_O4c_16KHZ_R1-1427075072-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 392210907,
+   "md5": "c39fb90853a87e5dad8a6bae668c6b77",
+   "md5_published": false,
+   "sha256": "c69068803de7de625042e872b12431a13b1e26f749841dbabb932892252aeda9",
+   "cut_gps": [
+    1427075607,
+    1427075640
+   ],
+   "cut_sha256": "d46515c635c701f022baebb5063d3cb82101667f94f73ed2d8843e1fa888618e"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250327_015331",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1426063360/L-L1_GWOSC_O4c_16KHZ_R1-1427075072-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509815796,
+   "md5": "cbfa13cb9fbbfc2912af04f30ca76e11",
+   "md5_published": false,
+   "sha256": "88f2a7adab5ccc1fac0f93234d670e6c0c906cb47ba060f42e73223aa77be9be",
+   "cut_gps": [
+    1427075607,
+    1427075640
+   ],
+   "cut_sha256": "94cbde344d5f74a60fd5c1c97023db8db20b64331b3083e510bf2ca2473954b6"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250327_015331",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1426063360/V-V1_GWOSC_O4c_16KHZ_R1-1427075072-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 287097206,
+   "md5": "c771a1a16c0d547e0c62c589abc27f99",
+   "md5_published": false,
+   "sha256": "b414186ab42bcbeba0430905dddb6a300eb2b37dc4197a9aaa4d453a045779f1",
+   "cut_gps": [
+    1427075607,
+    1427075640
+   ],
+   "cut_sha256": "ea5415a14754220e7a7686ca2c94ef094a9adb480fa904eed21112d153da049c"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250328_054027",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250328_054027-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 5835808315,
+   "md5": "b8e17360c0dc7f2265d2cca2d2889188",
+   "md5_published": true,
+   "sha256": "3cf29b462817b4b64380554ccf3cb7a44c13471f5b4509af15b9f1e3b9a44dbf"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250328_054027",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1427111936/H-H1_GWOSC_O4c_16KHZ_R1-1427173376-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 478143345,
+   "md5": "ee9ef213b295f8c387ff3906adf34966",
+   "md5_published": false,
+   "sha256": "e8ae998219e7d7497f85557b878a36f1cd6c5ee1ef8db8f421c97e63a0815c95",
+   "cut_gps": [
+    1427175607,
+    1427175656
+   ],
+   "cut_sha256": "4bd5bc4838869dd8df8715852aca34a47954003f5a4f7aef75a08523dff04f95"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250328_054027",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1427111936/L-L1_GWOSC_O4c_16KHZ_R1-1427173376-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509672969,
+   "md5": "fb9108e171a2c86f229d25277d19bcd0",
+   "md5_published": false,
+   "sha256": "ac9add4bc86f58bad19c941311cf9835b404d358f806c2071e37f2d69e62337f",
+   "cut_gps": [
+    1427175607,
+    1427175656
+   ],
+   "cut_sha256": "570a93ddfca7048fa8fcc855e439faa3d9cebd138731a15e0010f33b3dcee509"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250328_054027",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1427111936/V-V1_GWOSC_O4c_16KHZ_R1-1427173376-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 283317126,
+   "md5": "01402fcd6393276f6bb9ffd8cd163242",
+   "md5_published": false,
+   "sha256": "6ec1b4d6d3ab94b5ada3e44cdfa2507ea863fd77693654e54607a7e7b8cffbd4",
+   "cut_gps": [
+    1427175607,
+    1427175656
+   ],
+   "cut_sha256": "63d518c178fd1359e88f7c13860812fe579295541abf1fcc7dce80ed9ccb669a"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250331_013448",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250331_013448-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 1770469332,
+   "md5": "26ec0502b9fff85284f5749b48553a15",
+   "md5_published": true,
+   "sha256": "e3cbabe7db89d99ca17c29bcdef11740f3bca6b6d05a271ee3d1b690c48fcdd6"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250331_013448",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1427111936/H-H1_GWOSC_O4c_16KHZ_R1-1427419136-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509541803,
+   "md5": "32048a8ecd023590dbc9b50475b01caf",
+   "md5_published": false,
+   "sha256": "881d9703b02bd108bbb499b8022e60eec07c0b9dceb34f98e46de68cba652d2b",
+   "cut_gps": [
+    1427420092,
+    1427420117
+   ],
+   "cut_sha256": "89e9d966a9a723e72a59065a599649f651c32b8bef123ba533f7a0306d5bb5ee"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250331_013448",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1427111936/L-L1_GWOSC_O4c_16KHZ_R1-1427419136-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 391534939,
+   "md5": "e46fe85c7f9bde59416ae71d313d5542",
+   "md5_published": false,
+   "sha256": "a6804ffaf4a7e4351de15bab0951141195b129477c38db882dd7f31b0564640f",
+   "cut_gps": [
+    1427420092,
+    1427420117
+   ],
+   "cut_sha256": "4eb201af3e28cbbbb711d1a5620ab49aaead32accbe09f7dca46990b65921015"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250331_013448",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1427111936/V-V1_GWOSC_O4c_16KHZ_R1-1427419136-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 289462169,
+   "md5": "0265aba0f4104a6edd4829c1686a9532",
+   "md5_published": false,
+   "sha256": "65a887f21feee668b3b334f81d878963083113dc274350da8ad5a22caeac3159",
+   "cut_gps": [
+    1427420092,
+    1427420117
+   ],
+   "cut_sha256": "9f9597aac4a89dba3d61e8d5f4664730dc489b1ceedb0cb5050972641bd57e44"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250628_182319",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250628_182319-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 552540281,
+   "md5": "186b0a5b966530d859a4964fbf793175",
+   "md5_published": true,
+   "sha256": "192f8a0c9e1c4a04bffd72e192adba22acc269496d51a15fe5f7629b45d41311"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250628_182319",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/H-H1_GWOSC_O4c_16KHZ_R1-1435168768-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 455119757,
+   "md5": "b1402d41b7ee53a1da73148b9b74bc67",
+   "md5_published": false,
+   "sha256": "3f98f23b577ad4cc20991d743cdeff6492ab633b655db69649e7dcd7a7788dd1",
+   "cut_gps": [
+    1435170179,
+    1435170228
+   ],
+   "cut_sha256": "a642e1cda4e56aa3ff16e44203b2635e7e05afe2b1facfb215df55ac98cbed9e"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250628_182319",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/L-L1_GWOSC_O4c_16KHZ_R1-1435168768-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 397775776,
+   "md5": "4a4af5e168cc4c877f21fe0f9a0a0a52",
+   "md5_published": false,
+   "sha256": "c2387511b22542995f7d8d52ca61070183af9a9a22b47c57ea64eae50d575693",
+   "cut_gps": [
+    1435170179,
+    1435170228
+   ],
+   "cut_sha256": "00fbbb37b76581c57129ade7ff8b15ef0a8c423aaf72628f17db0537360276bb"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250628_182319",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/V-V1_GWOSC_O4c_16KHZ_R1-1435168768-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 253376124,
+   "md5": "8e9e2c3ecf7c8d5a48c83ff9a019e321",
+   "md5_published": false,
+   "sha256": "0450885fddd38da69205f7ad29c46573e4ea652061843d87b426f221e5f50778",
+   "cut_gps": [
+    1435170179,
+    1435170228
+   ],
+   "cut_sha256": "a5b49f20b81a7c665b0f4e063560156a3f36c72321fa9b56e7b7debe76532627"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250629_055036",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250629_055036-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 176401001,
+   "md5": "9a2516c5703bcafda98548a06e1af332",
+   "md5_published": true,
+   "sha256": "b3aa2ded51b3accdc69b6e97002d7f695de2f7feed27dd6e91e003153a7e9e57"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250629_055036",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/H-H1_GWOSC_O4c_16KHZ_R1-1435209728-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509606680,
+   "md5": "83cef1ecbd1f7e5c151f827091ddf359",
+   "md5_published": false,
+   "sha256": "3ba867082dd775af9d9dc152b4ea388a09bb840d52ab9a69b15f2f0f2ad9d6c5",
+   "cut_gps": [
+    1435211440,
+    1435211465
+   ],
+   "cut_sha256": "be94f34e0dddb5f5cf662d921c9461919650d1024bce072b5dc7e4e5393211d6"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250629_055036",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/L-L1_GWOSC_O4c_16KHZ_R1-1435209728-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509920612,
+   "md5": "efb2d2057efed20de586a2e66cf6ed19",
+   "md5_published": false,
+   "sha256": "ff08386af147ce686f1b61a6a445a4b4948eb170050d409b5f7b49a7698d4745",
+   "cut_gps": [
+    1435211440,
+    1435211465
+   ],
+   "cut_sha256": "9c0f991d20074186725a6620f36f6613763471adc2d3544b1ca29393fda22d74"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250629_055036",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/V-V1_GWOSC_O4c_16KHZ_R1-1435209728-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 287997572,
+   "md5": "4aec53243b0421a8d83a698f81292983",
+   "md5_published": false,
+   "sha256": "b3355d0331d1d6b3eb737fb3e093ea6d1acfa7a011966e4369231912e5ffc570",
+   "cut_gps": [
+    1435211440,
+    1435211465
+   ],
+   "cut_sha256": "5cf399b50a0a5c570970506dadad81dda16d2a158c940f727e7f4668f434c9ad"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250629_121304",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250629_121304-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 225352939,
+   "md5": "01c483311946b157b8d6f517696e022c",
+   "md5_published": true,
+   "sha256": "15c1e25f8d15aa44f6107b33f66ae3d0eb89bfaa9204acd65081601ce86d8a17"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250629_121304",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/H-H1_GWOSC_O4c_16KHZ_R1-1435234304-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509724030,
+   "md5": "bdb7f6c6499bad0bfacc0e6916270319",
+   "md5_published": false,
+   "sha256": "f3309f0d42856d711f9bd3c900519772ce3ab5ecc19991330cab99b035d1cdb2",
+   "cut_gps": [
+    1435234388,
+    1435234413
+   ],
+   "cut_sha256": "6ec31ccb99bdcf3ea48fad282f62a79675653d322351a556cf0741a3cf75d46e"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250629_121304",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/L-L1_GWOSC_O4c_16KHZ_R1-1435234304-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509935329,
+   "md5": "a1e52603d1caadaedeae9846b53f555a",
+   "md5_published": false,
+   "sha256": "22530db09796a8bbd153b1e5b53b98fbbd8a84e231bc4b5fb3933d0c4c84ea27",
+   "cut_gps": [
+    1435234388,
+    1435234413
+   ],
+   "cut_sha256": "22a6aac6a724cf3828ba203b26092994c17ae20b986aba501e30c84e90ef6fbb"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250701_203440",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250701_203440-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 134494701,
+   "md5": "f5a50aa9fab8ef3ec4993d401f197834",
+   "md5_published": true,
+   "sha256": "e03fd13a3a0952b94a7cf9603335731779023aef722dfcd13023f4169ed342de"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250701_203440",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/L-L1_GWOSC_O4c_16KHZ_R1-1435435008-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509650788,
+   "md5": "b40737d8d0822ed6d555103a706f0d2e",
+   "md5_published": false,
+   "sha256": "031de54dcf7fec5a2b099cc96fa01a86d80cf8b63a9f89012ad9e0dd4dfe8e94",
+   "cut_gps": [
+    1435437284,
+    1435437309
+   ],
+   "cut_sha256": "32b666982cc2c2496960119ab88737c07931953c3ee4a7a3e7a12e169e16ae09"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250701_231746",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250701_231746-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 135767925,
+   "md5": "4da8107f699b0e0dff7f22757c2d42e7",
+   "md5_published": true,
+   "sha256": "93a2eb7b98d0c5a99a05912abe69449c8db0083f03886a12c7ed62318629f574"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250701_231746",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/L-L1_GWOSC_O4c_16KHZ_R1-1435443200-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 52685848,
+   "md5": "33fc88870ef84e57dd585fb2650015a8",
+   "md5_published": false,
+   "sha256": "fc07ace420d5b1e67a17af1d325b74ce9c668cbef1050037273580dea84c004d",
+   "cut_gps": [
+    1435447070,
+    1435447095
+   ],
+   "cut_sha256": "fbc1f96eefdff041cfeecb30a7d379b5a928aa98adf20778b90149a14aa19e89"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250702_133200",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250702_133200-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 198378138,
+   "md5": "fb1355b0b1126a9016aeb5562af9b593",
+   "md5_published": true,
+   "sha256": "6923f68e8001d4b9317480e4cb102626f75eb58b554fdd9992c6b709d84aa4a2"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250702_133200",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/H-H1_GWOSC_O4c_16KHZ_R1-1435496448-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 512170209,
+   "md5": "6d9ada9519a1d811e70982ed7c6416af",
+   "md5_published": false,
+   "sha256": "466ffd8dfc0c0ddfb81500f740cb03a3dcea3f88d966b79ea6f5a2c5b21195b7",
+   "cut_gps": [
+    1435498324,
+    1435498349
+   ],
+   "cut_sha256": "823c8bcfcd4b3ec4cb29d1b8fd6d21c9cc0ad3f39050bdfe1414e44332877c52"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250702_133200",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1434451968/L-L1_GWOSC_O4c_16KHZ_R1-1435496448-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509652193,
+   "md5": "4e5a12cde52fb9a751d8616760651dc6",
+   "md5_published": false,
+   "sha256": "746655f0ee66367ec848fd0624e042aa89ac807c8d8e5ca6dc302b41641bb28c",
+   "cut_gps": [
+    1435498324,
+    1435498349
+   ],
+   "cut_sha256": "4e9330c6ba6959c4936504d2b755ea8a07692ea1599a0d3d83901b1f54deecab"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250704_043048",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250704_043048-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 1002293179,
+   "md5": "fb92dbd0a9492fad95771e7e24da55b0",
+   "md5_published": true,
+   "sha256": "c694f48b83ff9edd4e1d62493775a91c36b7275190362e1c2ae6d4b2f07660f3"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250704_043048",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/H-H1_GWOSC_O4c_16KHZ_R1-1435635712-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510216555,
+   "md5": "eef2f8765d41979fd7e8fda3516079c5",
+   "md5_published": false,
+   "sha256": "59605701ed07fd7c8e563f01c155d9e2859da553b29ea4d2ece9784e0e50541a",
+   "cut_gps": [
+    1435638628,
+    1435638677
+   ],
+   "cut_sha256": "823e41c739f68c4467cd1e3a774b3865563f157db04643a2d01ef3ba9ce3fced"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250704_043048",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/L-L1_GWOSC_O4c_16KHZ_R1-1435635712-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509751723,
+   "md5": "77bdb22ac13e7379cebc5f6dd4a0d01a",
+   "md5_published": false,
+   "sha256": "453427493fbc1ac449b8271925ece48456f116e2d49bccb75adeb48781bbfc33",
+   "cut_gps": [
+    1435638628,
+    1435638677
+   ],
+   "cut_sha256": "82a132179594c712afc35d983251fe70c024da0b532d294d350fcc4cbef69d37"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250704_043048",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/V-V1_GWOSC_O4c_16KHZ_R1-1435635712-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 289288378,
+   "md5": "175fc8e39bda7395b056e2acee8e3793",
+   "md5_published": false,
+   "sha256": "9ea0b933a97179658e0754b824c4bf21f9e3f01757543525070cb37313e72c71",
+   "cut_gps": [
+    1435638628,
+    1435638677
+   ],
+   "cut_sha256": "96ecda188ede752318eeaa69fbb84eab8aa9125b7fe289290747b55cc8902b62"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250705_162956",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250705_162956-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 487272281,
+   "md5": "701b71250caec9005f0a2742b66bb639",
+   "md5_published": true,
+   "sha256": "ed5a048529b2e9fa879a44e1241b554b54d0abd8de5b34e8b3d5bbfb2f6946d4"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250705_162956",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/H-H1_GWOSC_O4c_16KHZ_R1-1435766784-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 364562589,
+   "md5": "d2fc3223e362afaeddef4373ac84bcb2",
+   "md5_published": false,
+   "sha256": "11ee2f0d2b8fb93b6fb3b7d74b1da373a3ac015395ee7419d1e884645a64aea5",
+   "cut_gps": [
+    1435768192,
+    1435768225
+   ],
+   "cut_sha256": "39ea668e0d69fd8831fe3286a02183b19a5631123d2972f154d8cdbcd152cdc9"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250705_162956",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/L-L1_GWOSC_O4c_16KHZ_R1-1435766784-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509723168,
+   "md5": "211a8f5285847907b96bb70855d4f762",
+   "md5_published": false,
+   "sha256": "be5df2f50d86200ddfc7520e53f0644e76ecc01d8b2a77b2b4f0ed75618f8436",
+   "cut_gps": [
+    1435768192,
+    1435768225
+   ],
+   "cut_sha256": "f39a284942e3fc8907dbd67d8e17072caed9414c06274b89a96d67805bcbd25a"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250705_162956",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/V-V1_GWOSC_O4c_16KHZ_R1-1435766784-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 287322763,
+   "md5": "259ac03cac59976a50bffeb4ad257879",
+   "md5_published": false,
+   "sha256": "103de9ee8968145b55de603bf49609263f8c39891fba0ef265cec656c7f02fb9",
+   "cut_gps": [
+    1435768192,
+    1435768225
+   ],
+   "cut_sha256": "6ae34e5f74ec4a2af6386f2652d92da3ebb4ff6f48ea003e38627ee04f4c85c4"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250711_032725",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250711_032725-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 198394236,
+   "md5": "411e29f95139947650b336dcb06b1ef5",
+   "md5_published": true,
+   "sha256": "cff5e3048f96fd12dbd17bee46678d2fae0792c2c441d78b3fc1b70862d7f4fb"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250711_032725",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/H-H1_GWOSC_O4c_16KHZ_R1-1436237824-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510009703,
+   "md5": "b04fa8eb22407d250af6997085b6f49f",
+   "md5_published": false,
+   "sha256": "6f5c1b621bf2b2f9840e56d9fb51e69136bf2efc89ca84837e7d9a039678b830",
+   "cut_gps": [
+    1436239649,
+    1436239674
+   ],
+   "cut_sha256": "cf75029a09be0da010f7aca69f2f25443a01abde8393a5458c6ef2f8fdfb7cf5"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250711_032725",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/L-L1_GWOSC_O4c_16KHZ_R1-1436237824-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509766331,
+   "md5": "3bc26969858d62a9dde4704b16992685",
+   "md5_published": false,
+   "sha256": "988f2a0ca049a5daa51a08f38d2ee0a1b0eccda4e61c898fd1668b875afe969a",
+   "cut_gps": [
+    1436239649,
+    1436239674
+   ],
+   "cut_sha256": "1667fd571a725ff79767ea0af4f7cb385c716f5639cc0e56dfd5887c22a42b51"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250711_032725",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/V-V1_GWOSC_O4c_16KHZ_R1-1436237824-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 287296615,
+   "md5": "954c8893e7b083418b47a9655adabb1c",
+   "md5_published": false,
+   "sha256": "9572257a960cb89882415ef10f7b6179c8e235f98e87384b0e93b42d67a25a8e",
+   "cut_gps": [
+    1436239649,
+    1436239674
+   ],
+   "cut_sha256": "7f34d9806c1e2c709fcc3c88368b6e23bb4f53e34eced19946c18af1ddb194e0"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250712_142532",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250712_142532-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 831765387,
+   "md5": "ae9bbe0efd892687a92a99e66ec200aa",
+   "md5_published": true,
+   "sha256": "ee7fac978d7e8c0e418392058343b111db0af1944a21f70425be3946a03943d0"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250712_142532",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/H-H1_GWOSC_O4c_16KHZ_R1-1436364800-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509741042,
+   "md5": "1f0d717d24f74e23dfec21878165431b",
+   "md5_published": false,
+   "sha256": "d8a1e9c4cc98e556ef7a7a9c872f5438cfdafa7b9a817c1e9da42438bf3c69db",
+   "cut_gps": [
+    1436365536,
+    1436365561
+   ],
+   "cut_sha256": "1f4d3d3a9d7502a57126a8db4ed330133f07903d643ec61e4e29aee25f32d6ea"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250712_142532",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/L-L1_GWOSC_O4c_16KHZ_R1-1436364800-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509593991,
+   "md5": "66fa8a2d879e18d710b6d1cf2a71a530",
+   "md5_published": false,
+   "sha256": "ea1e65e7c1f4772f5c61d3e262751c97add66dd8528acb2d5530ff46fcc9c19e",
+   "cut_gps": [
+    1436365536,
+    1436365561
+   ],
+   "cut_sha256": "389586a3967b1c1e644665318fdcc3ccde09457c62cb67fd50b3a72244608b3d"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250712_142532",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1435500544/V-V1_GWOSC_O4c_16KHZ_R1-1436364800-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288007951,
+   "md5": "4300ce89d0baaeea2cab6f8682eb1dea",
+   "md5_published": false,
+   "sha256": "4f859f1aa840235b2a4389048f139274efc0227e19756f3cda7573fef09cbc17",
+   "cut_gps": [
+    1436365536,
+    1436365561
+   ],
+   "cut_sha256": "5053b48d43e889155cec9924588f7c51b9a6eb03695b5f85908c16851ee3fa94"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250717_090104",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250717_090104-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 224693216,
+   "md5": "32b425b1ccd305aa8721f366a4f6abe0",
+   "md5_published": true,
+   "sha256": "499b422438f6c4a9860df2ed2be188ac368b6b49a3813a0ea17877bc81859c91"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250717_090104",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/H-H1_GWOSC_O4c_16KHZ_R1-1436774400-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 384177997,
+   "md5": "d589f0d9a44e835946f35e8c12901c35",
+   "md5_published": false,
+   "sha256": "ada05ce7bdb518b160fb666e3fd96db4d25c32203842d055a1cd32b7f1c37c06",
+   "cut_gps": [
+    1436778068,
+    1436778093
+   ],
+   "cut_sha256": "51fa52b9110bbb2f14dff316a3d2fb8de6a66007ff5276310d42b5b9bf38ab7d"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250717_090104",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/L-L1_GWOSC_O4c_16KHZ_R1-1436774400-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509675169,
+   "md5": "d7a0520b99560cb3888f8231a5ca9e2f",
+   "md5_published": false,
+   "sha256": "900d32014d7975b247e9bbed21aae3daa1158d591709b034a50cd60079c9ce5c",
+   "cut_gps": [
+    1436778068,
+    1436778093
+   ],
+   "cut_sha256": "9860b8519a0f502720db551129c36aaf4f6dea10cda15167d0196f2ec0e470d4"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250725_040944",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250725_040944-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 1772126540,
+   "md5": "d81dfcddfa2f549236f14f45e1569f82",
+   "md5_published": true,
+   "sha256": "125a6706e6003321b470a9843bf093001e6dc015b058321a57ce3b173a8f10aa"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250725_040944",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/H-H1_GWOSC_O4c_16KHZ_R1-1437450240-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509856347,
+   "md5": "455bc022c39c794256c64ddcce6148ee",
+   "md5_published": false,
+   "sha256": "dccb4a22a836958a02a69a80f0a806260a9ac80ad027913afd79bbcdec75b84e",
+   "cut_gps": [
+    1437451780,
+    1437451813
+   ],
+   "cut_sha256": "454ac773b29952d8dbf53f09ab00d080ae5d5148a8a13da7b3c3e736e0f22e71"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250725_040944",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/L-L1_GWOSC_O4c_16KHZ_R1-1437450240-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509827371,
+   "md5": "fe57f48fdcf943608a7093cfc45fe3e5",
+   "md5_published": false,
+   "sha256": "f9994eb0a87c458db8d9cb6a2cf2c6fd2e8ec3c91f8bfc410b70b176d7c1e3b3",
+   "cut_gps": [
+    1437451780,
+    1437451813
+   ],
+   "cut_sha256": "53f276896ea84f728ec99d918fc7ac2f970edc2b73795d9acd042b886cec8a00"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250725_040944",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/V-V1_GWOSC_O4c_16KHZ_R1-1437450240-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 285787631,
+   "md5": "644b50a9e1e234b773623380f2fe45bc",
+   "md5_published": false,
+   "sha256": "89260475eceb5e89feb38d2db8d7cb29b66ab300866bd6cc79bf19d7de376042",
+   "cut_gps": [
+    1437451780,
+    1437451813
+   ],
+   "cut_sha256": "2c21bb741fc023919e0ac975e456d438854deeae5797b6250d6fa440e75c3d85"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250725_042050",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250725_042050-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 318543319,
+   "md5": "04c9301cc4f1dfaffc3e2ed5fc1647ad",
+   "md5_published": true,
+   "sha256": "101fd79110d826e8a4561f4c5b9f2f7ba6ebbfae2a434061b1ba0b7a6bf49059"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250725_042050",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/H-H1_GWOSC_O4c_16KHZ_R1-1437450240-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509856347,
+   "md5": "455bc022c39c794256c64ddcce6148ee",
+   "md5_published": false,
+   "sha256": "dccb4a22a836958a02a69a80f0a806260a9ac80ad027913afd79bbcdec75b84e",
+   "cut_gps": [
+    1437452446,
+    1437452479
+   ],
+   "cut_sha256": "5d7e486fa3a94b590146ad10263fe5ff7dde50fa8775eb52864fba67de413ea7"
+  },
+  {
+   "kind": "lvk_glitch_subtracted",
+   "event": "GW250725_042050",
+   "detector": "L1",
+   "url": "https://zenodo.org/api/records/25204047/files/L-L1_HOFT_C00_BAYESWAVE_S00-1437450240-4096.gwf/content",
+   "release": "GWTC-6.0",
+   "zenodo_record": 25204047,
+   "doi": "10.5281/zenodo.25204047",
+   "bytes": 1016391906,
+   "md5": "1c1d35eb8618dafe1c9df6048915dadc",
+   "md5_published": true,
+   "sha256": "86c1b4133a8ab39f0101e3c6e8a9b370767fe1ac4472f5b21e4483b8771a1753",
+   "cut_gps": [
+    1437452446,
+    1437452479
+   ],
+   "cut_sha256": "b1730052335fa60e3ea3366d2f65b82b952f8f8a5f94aa168b75badf9e02b718"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250725_042050",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/V-V1_GWOSC_O4c_16KHZ_R1-1437450240-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 285787631,
+   "md5": "644b50a9e1e234b773623380f2fe45bc",
+   "md5_published": false,
+   "sha256": "89260475eceb5e89feb38d2db8d7cb29b66ab300866bd6cc79bf19d7de376042",
+   "cut_gps": [
+    1437452446,
+    1437452479
+   ],
+   "cut_sha256": "b960c7493b21bb9d0698ab22d37b1bca0ab863ddeb622bfbb6fe6976485e2756"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250726_082815",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250726_082815-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 851950051,
+   "md5": "c20ce98db45c93265a0ca681e7d89d28",
+   "md5_published": true,
+   "sha256": "f8082f98c0593809357a364f217b0f0c5e94ce378ff06a81608b1eda087460c1"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250726_082815",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/H-H1_GWOSC_O4c_16KHZ_R1-1437552640-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509753002,
+   "md5": "232ab2398bc74aed63b8e49f368e1adc",
+   "md5_published": false,
+   "sha256": "8689ca63432ea53e3dbfb12f3f3a75fa37a973031817deb71c25141e2e8c4e81",
+   "cut_gps": [
+    1437553699,
+    1437553724
+   ],
+   "cut_sha256": "d8e6f3087895f950585b3ddf69a9fb14f9f7fa818706f0475d3b47b568ad8a6c"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250726_082815",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/L-L1_GWOSC_O4c_16KHZ_R1-1437552640-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509461777,
+   "md5": "9d27be2c01b72916f67f09fc3a60be44",
+   "md5_published": false,
+   "sha256": "feab91bf8085f070ef37cc44c016e55403b1e7021347e9506f77b7758848c6c5",
+   "cut_gps": [
+    1437553699,
+    1437553724
+   ],
+   "cut_sha256": "09b3187eac4a4350a6f50669979bcd0af67e01c4f010f1222983802577dfb969"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250726_082815",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1436549120/V-V1_GWOSC_O4c_16KHZ_R1-1437552640-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 286937686,
+   "md5": "fa456e8c3a2c7c46dabfce82d779c0a5",
+   "md5_published": false,
+   "sha256": "98d4a336d8e3294468f8e1f94f3ca7802f79e3ec89d2829b5c88af8256b66c02",
+   "cut_gps": [
+    1437553699,
+    1437553724
+   ],
+   "cut_sha256": "2aee399446985be237854f5382f103ade58ead82f41037ce321a91d3a9a30d6e"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250727_180329",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250727_180329-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 857449283,
+   "md5": "f550382b6917995794b3e70c75d8c5c8",
+   "md5_published": true,
+   "sha256": "46d70e10ef4df6a302f9eaae751be9c0a324e3ce57bd74ba493572dd34cc64a2"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250727_180329",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1437597696/H-H1_GWOSC_O4c_16KHZ_R1-1437671424-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509708922,
+   "md5": "f4de966dc6d5318739b0f42512cf3a70",
+   "md5_published": false,
+   "sha256": "de93758828006b6f7720b4f82b7df04938360ecbfa6448c462d345ab94ebd72f",
+   "cut_gps": [
+    1437674613,
+    1437674638
+   ],
+   "cut_sha256": "b2b33499b4b9d583159ed80983ddb4486d9da1110a44323c49ad120fbedb75b2"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250727_180329",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1437597696/L-L1_GWOSC_O4c_16KHZ_R1-1437671424-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509798255,
+   "md5": "c9ac0a362bd401b2372b9c113718b1d6",
+   "md5_published": false,
+   "sha256": "36e04574f4f29a10262293adc83f6acdb85d3711b53b667c2a37423e881073d4",
+   "cut_gps": [
+    1437674613,
+    1437674638
+   ],
+   "cut_sha256": "808f0c83c8456eea40fa31a2c1c41f1d8f09c4a8ef56b00444e11357b83eaea8"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250727_180329",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1437597696/V-V1_GWOSC_O4c_16KHZ_R1-1437671424-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288606565,
+   "md5": "fe90005b2cb91ffdb8be9b13fb61dce6",
+   "md5_published": false,
+   "sha256": "008374a19e2aaac3e30c8337748b4ef2fbc107e3b3a5656fedb399601c3b5dab",
+   "cut_gps": [
+    1437674613,
+    1437674638
+   ],
+   "cut_sha256": "c1ec6de7af1c9f23ca56835ab903f60609f754378198bfe4424127c9e0524b83"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250727_200148",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250727_200148-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 2631112419,
+   "md5": "b00e96d5d3a538b82bc6c3b18c9c7566",
+   "md5_published": true,
+   "sha256": "3bc68e5d53eac57450bdf604cf201a78c02c12c536b29f8dbd2c7d724e5d794e"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250727_200148",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1437597696/H-H1_GWOSC_O4c_16KHZ_R1-1437679616-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509833342,
+   "md5": "3f5a299a445cd38e6b865149afa600fd",
+   "md5_published": false,
+   "sha256": "2c899f96f9253616fa5e43887d7f16615dc951a4328ff43bc557191791254872",
+   "cut_gps": [
+    1437681712,
+    1437681737
+   ],
+   "cut_sha256": "d028af3ba9c74edba54130a63c11413f0081fbfd8f4dc282d2bb26650770100c"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250727_200148",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1437597696/L-L1_GWOSC_O4c_16KHZ_R1-1437679616-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509789238,
+   "md5": "be8bcf7fbb5c182e1770585cdc76689e",
+   "md5_published": false,
+   "sha256": "f1d2482ee2c2a4282b4ce5e8ceefb530930144c8a80a96c5af8bdd826589c142",
+   "cut_gps": [
+    1437681712,
+    1437681737
+   ],
+   "cut_sha256": "727358e3c0696b7be08bdcb95e6106003bbcc230429c341932cec7b77911da0b"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250727_200148",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1437597696/V-V1_GWOSC_O4c_16KHZ_R1-1437679616-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288709314,
+   "md5": "3423c649d7e01448dbafe13f1b285e62",
+   "md5_published": false,
+   "sha256": "985a9df7f274f4f40c3fd07d3edbc3c8acc1167afce54673f517b028671ada2a",
+   "cut_gps": [
+    1437681712,
+    1437681737
+   ],
+   "cut_sha256": "391cbc2cbf1c1794cfe8950808069313d307af2fe5d1fab4bbe32ddd0942c87c"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250810_142357",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250810_142357-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 543765413,
+   "md5": "bb7b3fa44a5a3f8a05d934ccd7cdd0f5",
+   "md5_published": true,
+   "sha256": "82918512aeb05961dc1baeaeda3be4c2ed1bbb1295f6a279d96e418087d7a5f1"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250810_142357",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1438646272/H-H1_GWOSC_O4c_16KHZ_R1-1438867456-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509771001,
+   "md5": "e908457aead0cd7b40d67f8b373bfd3a",
+   "md5_published": false,
+   "sha256": "99647000d833eada456637aeed4eed8e4da7f75ec73e3c3eed45a0955178eb21",
+   "cut_gps": [
+    1438871017,
+    1438871066
+   ],
+   "cut_sha256": "ff9f8d3de5bf6d3a6b9dee1f3f149acb876b3511e2aec11f7c02391693862cfd"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250810_142357",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1438646272/V-V1_GWOSC_O4c_16KHZ_R1-1438867456-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 287915616,
+   "md5": "debe8b08211070bdd14070d3eaf6bf28",
+   "md5_published": false,
+   "sha256": "92871349f07f763e06110f3fa6f833d3dd300b182f6925cd3471c6b4b4a40af7",
+   "cut_gps": [
+    1438871017,
+    1438871066
+   ],
+   "cut_sha256": "7400ee7849d6feea45170d5c2b5ac09d7600cb827074f3e5219fe8c45a398c55"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250813_021200",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250813_021200-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 2219918877,
+   "md5": "2cb1170969c39f3d80ad946ea1b87e40",
+   "md5_published": true,
+   "sha256": "a34abe45aa2bbddf1d813ee614d1573529bee4a33edd0f99de8b174788a9f3aa"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250813_021200",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1438646272/H-H1_GWOSC_O4c_16KHZ_R1-1439084544-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509743628,
+   "md5": "fcf69e15268ae975257b26b356e59940",
+   "md5_published": false,
+   "sha256": "50e36c7e9215d58d1549693ec019511e6f028300afa2db9920db720c3b67530a",
+   "cut_gps": [
+    1439086324,
+    1439086349
+   ],
+   "cut_sha256": "f044d96700c65b262e21c65af33da13585b66ff6f44afcf9c0caf2ddfec1e9a1"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250813_021200",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1438646272/L-L1_GWOSC_O4c_16KHZ_R1-1439084544-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509866783,
+   "md5": "7bc4057dbc2bab327f3ecf066ace6b3f",
+   "md5_published": false,
+   "sha256": "720cec0c1fdf3add793e229d5b6809172932ae39af88dc4e7ad0077770478f81",
+   "cut_gps": [
+    1439086324,
+    1439086349
+   ],
+   "cut_sha256": "993a0ff0be7ce8654e0c0977e74d6d010b954b9e4ed5be28cd30b2781cc3d34f"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250813_021200",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1438646272/V-V1_GWOSC_O4c_16KHZ_R1-1439084544-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288234294,
+   "md5": "984d5e493488191dfc9b8a95d928ee90",
+   "md5_published": false,
+   "sha256": "36565d8f384827f495a3168f979253aaae10f881b9de11adb47e7e4a1ea56a07",
+   "cut_gps": [
+    1439086324,
+    1439086349
+   ],
+   "cut_sha256": "bb638476ec2263b2746ca7a5d590a480305cecadeff5e473e24b0b0487fd4d3d"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250818_020858",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250818_020858-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 495518204,
+   "md5": "dba8d07c9e9c3eb28e7e7918aa8c2009",
+   "md5_published": true,
+   "sha256": "5ec535e68bf352bd75851ffc8ad4c31e0fe2dcf1202782011b9ea07b6c578fb1"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250818_020858",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1438646272/H-H1_GWOSC_O4c_16KHZ_R1-1439514624-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509952132,
+   "md5": "c3c0d6e901f59066b9493f9e254b4e33",
+   "md5_published": false,
+   "sha256": "179cf32ab7e6010d70cfc32df44c4f56ba3ba46ede5c74c8a523a754565173a6",
+   "cut_gps": [
+    1439518134,
+    1439518167
+   ],
+   "cut_sha256": "317103be4c50afc0658cb9508976719c626f4ba40e15525900f45b739b6846ac"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250818_020858",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1438646272/L-L1_GWOSC_O4c_16KHZ_R1-1439514624-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509746896,
+   "md5": "c4493d2e6c8c13f4fdb6a98a07529879",
+   "md5_published": false,
+   "sha256": "01e5bb7fc6d04f54be262b42362525b7e8ba3b81f096fe0c026ae2e782affc12",
+   "cut_gps": [
+    1439518134,
+    1439518167
+   ],
+   "cut_sha256": "ed28604f4190caf11f703f2e80be88efb2be69c27bdbabff5ecbe111b772f34a"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250818_020858",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1438646272/V-V1_GWOSC_O4c_16KHZ_R1-1439514624-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 290599810,
+   "md5": "5d5ec6a0f1bfd39285f08827633225d6",
+   "md5_published": false,
+   "sha256": "775b8301dff6b615043fda6eb741f9e304b77a69935b0e5bed4b7b9f6767a1f0",
+   "cut_gps": [
+    1439518134,
+    1439518167
+   ],
+   "cut_sha256": "3d2cfb22e340b0ec61010e77fe4877727389733b4574cdef33908dccbd80d369"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250827_012757",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250827_012757-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 377613880,
+   "md5": "57e3a3e9188c7d70d080fc0f8210dd1e",
+   "md5_published": true,
+   "sha256": "d65c990ed4e8d4da359fb276ecc5cbed4dfe0928ba823c950ca4b244b4e9d174"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250827_012757",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/H-H1_GWOSC_O4c_16KHZ_R1-1440292864-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509923826,
+   "md5": "ad9b0992bdd17a99a4967f681777a67e",
+   "md5_published": false,
+   "sha256": "034eed39aba48e2c689e6ad5335e21e9f067268bbbd3246885e85735b6c6bcb5",
+   "cut_gps": [
+    1440293281,
+    1440293306
+   ],
+   "cut_sha256": "602074f4be11fd029dc8f7fb11b5cdba7dbb10b127390c941f9e90aae8985d82"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250827_012757",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/L-L1_GWOSC_O4c_16KHZ_R1-1440292864-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509752410,
+   "md5": "aeba6f04cacf7b49b04bf219424a932f",
+   "md5_published": false,
+   "sha256": "27cd36e995f402a12723b5f0beef92f896bfe37d4b0fe6807a4edd72fe9fcda0",
+   "cut_gps": [
+    1440293281,
+    1440293306
+   ],
+   "cut_sha256": "ab94afe7a03ccb349cfb1c0e8da89794c03e3fa689907abdd4bc93e6eb0ef6d7"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250827_012757",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/V-V1_GWOSC_O4c_16KHZ_R1-1440292864-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 291844589,
+   "md5": "36a60fd9825574f6b2ba8a9e07488329",
+   "md5_published": false,
+   "sha256": "28e39b7e8b96e8032147ef218a96e17aa5c82f239cab232f96ad0006cccfda66",
+   "cut_gps": [
+    1440293281,
+    1440293306
+   ],
+   "cut_sha256": "090ec636659afc9ac8afaa1b8281f2cf194a2d18e04d64093deccde53d03f9dd"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250827_224940",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250827_224940-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 259355673,
+   "md5": "651f9acf87f3220b8e8c88dceea0fe4c",
+   "md5_published": true,
+   "sha256": "f98ace1fc35607f066b0d5069d872464f93e0aaacf7b98b69d470f4cce579b1e"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250827_224940",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/H-H1_GWOSC_O4c_16KHZ_R1-1440366592-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509801534,
+   "md5": "17b3a72b5d2362d2e3511b68447a1422",
+   "md5_published": false,
+   "sha256": "9dadcc465d12643e683014a84b18bcce8561b6f28934b28b5f0cf7c5ecb13483",
+   "cut_gps": [
+    1440370176,
+    1440370209
+   ],
+   "cut_sha256": "54e2c675b1eba2c4e606ef4a098261de44b1689b8292e144444059de682d7be7"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250827_224940",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/L-L1_GWOSC_O4c_16KHZ_R1-1440366592-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 365691797,
+   "md5": "a8d48aefcb61bf936490b46e72500a29",
+   "md5_published": false,
+   "sha256": "f7ff67a5ed439fc596bd2ae6d49d625eacb6faf4a75ef06fb8a0b4043516fd06",
+   "cut_gps": [
+    1440370176,
+    1440370209
+   ],
+   "cut_sha256": "b8b7a1db6acd244d3576303da42738a3c134efd733cfa9604bdec3e63bdee4b0"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250827_224940",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/V-V1_GWOSC_O4c_16KHZ_R1-1440366592-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 287838477,
+   "md5": "8fba19d7481b7b923022024bb2cac01e",
+   "md5_published": false,
+   "sha256": "1e158eaff5136eac02f0c7d72d767abbb540ecd6106e30de34a4b90d0310e1c6",
+   "cut_gps": [
+    1440370176,
+    1440370209
+   ],
+   "cut_sha256": "6b2978648e4a35fc2a5d48cfb7cdac2ddb8790640b3a57fbd96e665de29e49a8"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250830_032709",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250830_032709-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 234225470,
+   "md5": "7c17066a0958258254b2adcf3001161b",
+   "md5_published": true,
+   "sha256": "cf3173d2bb50e256eced1067748142e7f43596c957810214450565edd8814b54"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250830_032709",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/H-H1_GWOSC_O4c_16KHZ_R1-1440559104-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509835604,
+   "md5": "1fbdb5ebeaf130a092e7cff6b5a2957f",
+   "md5_published": false,
+   "sha256": "efdb36bf341e87a09d10af99eab58250995a85350a4d74b90012b1212b86298b",
+   "cut_gps": [
+    1440559633,
+    1440559658
+   ],
+   "cut_sha256": "42fac0b8ac49a2dda5117e94cfdb761abd555b143bb854d91ee12b48ed9820e3"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250830_032709",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/L-L1_GWOSC_O4c_16KHZ_R1-1440559104-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510072326,
+   "md5": "055a3ef6b29d1ceb9fb1a6cacc04ea38",
+   "md5_published": false,
+   "sha256": "97fc23aaf4978c6606ad28c321ec541b44b0b63850fe4f710dcf1709847c6c2b",
+   "cut_gps": [
+    1440559633,
+    1440559658
+   ],
+   "cut_sha256": "e8e5ac7f6cf89b96b8b132627238672fd39041cde4162291915f8a614d9fc211"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250830_102418",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250830_102418-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 6595524313,
+   "md5": "3c4592beac3727dede4f41ccdeb30ed5",
+   "md5_published": true,
+   "sha256": "5a243edbcae8a7e03f2337f9c537772d8f2169eb8ac5b32395d88179ebab86d3"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250830_102418",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/H-H1_GWOSC_O4c_16KHZ_R1-1440583680-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509801907,
+   "md5": "4411830478911cdd029c7dcea187981b",
+   "md5_published": false,
+   "sha256": "98664f2238b2ad01f935350a63b2d1a0eb3338d602905884c1d6c4f0fa1d89ee",
+   "cut_gps": [
+    1440584638,
+    1440584687
+   ],
+   "cut_sha256": "8c69209730e8c62428f0e5ef16d5d64ca6846ee433809b0317aaa87ce97015fc"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250830_102418",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/L-L1_GWOSC_O4c_16KHZ_R1-1440583680-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509827985,
+   "md5": "87b53358ab623a48fee14f82e153e29a",
+   "md5_published": false,
+   "sha256": "37cdc302a402a7b2d2246ff8fcfb677aa9a6ef4843b5d1b7204909b9243b523d",
+   "cut_gps": [
+    1440584638,
+    1440584687
+   ],
+   "cut_sha256": "95e2c3ccb99b99b309a9e7708b2e8a4ef13a8a049d8d878debecd19fe4823265"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250830_102418",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1439694848/V-V1_GWOSC_O4c_16KHZ_R1-1440583680-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 197134572,
+   "md5": "c270aa3143472398c2a16148ef6bc374",
+   "md5_published": false,
+   "sha256": "6296020e7dafc404c08e75451bff14f8bcd70f94e8c76d792f2ea79662f08a93",
+   "cut_gps": [
+    1440584638,
+    1440584687
+   ],
+   "cut_sha256": "a81981defdb2135ad1aec9d446011f12a0908573bf3c9e887e8b6477393231d4"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250901_185941",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250901_185941-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 308085699,
+   "md5": "1dd52446f92dead28b11f0597f099059",
+   "md5_published": true,
+   "sha256": "176848a8e2b9e77d20f913337bde612058258aa5821757e3ae7b7114b3f9c58f"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250901_185941",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/H-H1_GWOSC_O4c_16KHZ_R1-1440784384-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509868954,
+   "md5": "739e07cc00e388996fc4d9ffcdb4b8e1",
+   "md5_published": false,
+   "sha256": "610c6809b7df70cabfb8a2e79a7fe731cec1f7b745a32760779d20dbf091e125",
+   "cut_gps": [
+    1440788385,
+    1440788410
+   ],
+   "cut_sha256": "2b99341bde17bc51daea73875d43cafa78ee97c3fcacc9b7c412bca57f7d7156"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250901_185941",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/L-L1_GWOSC_O4c_16KHZ_R1-1440784384-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509813205,
+   "md5": "4ac3064f9322ceec9a060a88693292d9",
+   "md5_published": false,
+   "sha256": "0a6ef2632b143afdfd231f2936fc4478c275a12ed53365f4bb6f6ca29330ce81",
+   "cut_gps": [
+    1440788385,
+    1440788410
+   ],
+   "cut_sha256": "b79857339785b12b8a1ef17d9124c5cd402ffadcff1187025ccad56d8c10327c"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250901_185941",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/V-V1_GWOSC_O4c_16KHZ_R1-1440784384-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 284421186,
+   "md5": "c0307a150ac839e51713dc6a7b567984",
+   "md5_published": false,
+   "sha256": "c2c2215be23d62da17ef6f8e8673b7bd7f5cd66822e9fa755977b6100b67e56c",
+   "cut_gps": [
+    1440788385,
+    1440788410
+   ],
+   "cut_sha256": "e61e676672894d3c7e343fba0dc1c09f51d019f86a36a0cc0c4c835127abc959"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250904_033307",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250904_033307-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 386835819,
+   "md5": "64abfd7c9196d9a81bebdab7ba6912dd",
+   "md5_published": true,
+   "sha256": "b31086ed04c404b916a5dcba92443552753e09c8f94b0cd7382876694b70914b"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250904_033307",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/H-H1_GWOSC_O4c_16KHZ_R1-1440989184-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509917923,
+   "md5": "05685e64b229db96a0de9fff9aabd03c",
+   "md5_published": false,
+   "sha256": "66bda8e00ac089efc499d4a71d9844af969dea9341cd186232df50790c240418",
+   "cut_gps": [
+    1440991991,
+    1440992016
+   ],
+   "cut_sha256": "f1ae9e05ad9b786cc57178d82a9d5f27ff001f54b82a2d6973c7778a1f936cef"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250904_033307",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/L-L1_GWOSC_O4c_16KHZ_R1-1440989184-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509676679,
+   "md5": "3cab7fc6de8c01058f62799c03c1d696",
+   "md5_published": false,
+   "sha256": "e80023515241aa05ed6105833024f22271dd99da6d2207aa017f145cae426c31",
+   "cut_gps": [
+    1440991991,
+    1440992016
+   ],
+   "cut_sha256": "528cd49fc63fc31c419ed92e70468cc25b87eae95d0ef76d0231988acbc529e3"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250904_033307",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/V-V1_GWOSC_O4c_16KHZ_R1-1440989184-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 231945884,
+   "md5": "be8e97191758c1138edaaa12aee51cf2",
+   "md5_published": false,
+   "sha256": "80227aab810ae9efc1727f5caf0a9c0509711158a94ab1f49a47c0a223b75e2f",
+   "cut_gps": [
+    1440991991,
+    1440992016
+   ],
+   "cut_sha256": "d744ed8fd48e1e9712435ee6a3aeee48fe4f13dbaf1c81ffbd54cba68c61fb5d"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250904_102208",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250904_102208-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 370376875,
+   "md5": "29472bad90ad458b359c394345a0fb22",
+   "md5_published": true,
+   "sha256": "19f4af86c863e3345493ceaceda47d3e0566ffe06f34822c910544d1f776efd6"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250904_102208",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/H-H1_GWOSC_O4c_16KHZ_R1-1441013760-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509885773,
+   "md5": "46a37416a80c430d7566f881413d17d8",
+   "md5_published": false,
+   "sha256": "30e5301f840f1a3eac95724c1a9abab5d6add33fdf5a1add99afe069b93e4c41",
+   "cut_gps": [
+    1441016532,
+    1441016557
+   ],
+   "cut_sha256": "68e5a418ad05813181f8dcbfedbaa506aab9fba57ccc3fa77e9a7b31ff0dd59d"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250904_102208",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/L-L1_GWOSC_O4c_16KHZ_R1-1441013760-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509748927,
+   "md5": "cb57a607d239809d2c85bc9ed7e8845f",
+   "md5_published": false,
+   "sha256": "f3a8c75903a54e339da11ce72c02aad898c2acdb0ec5a8293dddd41218d21a6f",
+   "cut_gps": [
+    1441016532,
+    1441016557
+   ],
+   "cut_sha256": "d1b07f1305de83f32c7b6910c1aa834134a8b72593539cbfe539cfb9f29cecd2"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250904_102208",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/V-V1_GWOSC_O4c_16KHZ_R1-1441013760-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 287232862,
+   "md5": "815fcbde74cf6bb47a1ae0f01a9c4b21",
+   "md5_published": false,
+   "sha256": "4c9a6f0bd153fd04a3c91ed589d85d5bbeae3ca6514940085a7190290d19c703",
+   "cut_gps": [
+    1441016532,
+    1441016557
+   ],
+   "cut_sha256": "bed098c4b12be3014fa8f7969865a3a01fb5ef81219964c034d932187edb2a46"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250904_134952",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250904_134952-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 248224846,
+   "md5": "21337db48f9a5dcf1ba8eb52dfe3997c",
+   "md5_published": true,
+   "sha256": "5df0cc2c65f648b1ba8489261ad4013fa710b556ccd46dd9a9787b6fc8335370"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250904_134952",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/H-H1_GWOSC_O4c_16KHZ_R1-1441026048-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509804598,
+   "md5": "c1b6c2fdd6092cb6f04a7c34c7edd47e",
+   "md5_published": false,
+   "sha256": "433d819f2dfc9c2ebf369e6bf00a6ef05593ad2721ecaf5b098917959e1ea56b",
+   "cut_gps": [
+    1441028996,
+    1441029021
+   ],
+   "cut_sha256": "366185635173d7e7f0d3747aa99bb41ad922b914dd5442e7718005af6468ebaf"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250904_134952",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/L-L1_GWOSC_O4c_16KHZ_R1-1441026048-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509606021,
+   "md5": "3afc14a3f69c32d76382dfd6ea0717a2",
+   "md5_published": false,
+   "sha256": "e75cb483aa46a8c115e118a2773e82469d26dd27f6744903aff340bf712a6958",
+   "cut_gps": [
+    1441028996,
+    1441029021
+   ],
+   "cut_sha256": "d2bb5476ccfcc0cdc43e21087ae07f0b2f3491602bc162269224cd96afc9f2ae"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250906_122359",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250906_122359-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 629375559,
+   "md5": "f2d118cc0753420818a49c5e693514ef",
+   "md5_published": true,
+   "sha256": "d270e99fcaf6ed9008b635ba44c66ed8e4d26aeda8889965aaae4eedfc95b54a"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250906_122359",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/H-H1_GWOSC_O4c_16KHZ_R1-1441193984-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509840102,
+   "md5": "0550615a9e7772364f036f055bf850c7",
+   "md5_published": false,
+   "sha256": "c8cfdb9f1f49646c35b479fc61af35125f981626a894cfcc317338c75878697e",
+   "cut_gps": [
+    1441196619,
+    1441196668
+   ],
+   "cut_sha256": "c825cf5b3271759024d0fb48fab1ccc61f80a9ee5725c017f7c1b44725eaf5ec"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250906_122359",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/L-L1_GWOSC_O4c_16KHZ_R1-1441193984-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509242857,
+   "md5": "cf8d1020c09f158fe7cef15d161f2d4b",
+   "md5_published": false,
+   "sha256": "303682ad92840c6c4d35830a2ba27c1cc0e6f0a0b34c12beb3641db3773f7a3f",
+   "cut_gps": [
+    1441196619,
+    1441196668
+   ],
+   "cut_sha256": "db26ab8f63b44edaa5793dc41499020b05893699572fca38fe24395beb3d89e6"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250906_122359",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/V-V1_GWOSC_O4c_16KHZ_R1-1441193984-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 286224193,
+   "md5": "6e9a5ed22c69788d49de518c9f89a3a2",
+   "md5_published": false,
+   "sha256": "66f26a1ca137248bd8c6297d7bf434c044c5d2b0881e0e700143e6c618eeba95",
+   "cut_gps": [
+    1441196619,
+    1441196668
+   ],
+   "cut_sha256": "b260b71007b74830f55db933e0bfded59065d2ef3ab0ed120b28b5cdbcf1ed1d"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250908_143428",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250908_143428-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 227637282,
+   "md5": "8ae85b7966293e421836aa426ef7a2aa",
+   "md5_published": true,
+   "sha256": "f03c2c79be5ffb2e9b8dc0235f14cea814300f1b251ad8ab4f7aded6a617cfcf"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250908_143428",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/H-H1_GWOSC_O4c_16KHZ_R1-1441374208-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510039430,
+   "md5": "a89248950ae9071bf29f7a900151f6b5",
+   "md5_published": false,
+   "sha256": "d71e0802adf6dde5db8ab0a0c675ae33b55128906904ff431526c33a87364fee",
+   "cut_gps": [
+    1441377264,
+    1441377297
+   ],
+   "cut_sha256": "7112c2223c0fc7529ae103400f9b7337f3200a84dd2b40de355d607ca93db7fc"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250908_143428",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/V-V1_GWOSC_O4c_16KHZ_R1-1441374208-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 286176308,
+   "md5": "64ec7f0741cae6be8e42e90205359907",
+   "md5_published": false,
+   "sha256": "f19ff153dfcec27735c8fccc7a8177528432896e81113f359a380b0028914d80",
+   "cut_gps": [
+    1441377264,
+    1441377297
+   ],
+   "cut_sha256": "d6ea3982e4cf7acce123bea7c49053d9a57710cdf79fb801a6e365b4312d7ed8"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250911_074639",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250911_074639-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 293478554,
+   "md5": "0fcfcc02e4db707ce2d3fdbcab406477",
+   "md5_published": true,
+   "sha256": "0467406328cc8e7890603acc66e1bda11d658e91dd3735b23bad9f321220bd6f"
+  },
+  {
+   "kind": "lvk_glitch_subtracted",
+   "event": "GW250911_074639",
+   "detector": "H1",
+   "url": "https://zenodo.org/api/records/25204047/files/H-H1_HOFT_C00_BAYESWAVE_S00-1441611776-4096.gwf/content",
+   "release": "GWTC-6.0",
+   "zenodo_record": 25204047,
+   "doi": "10.5281/zenodo.25204047",
+   "bytes": 1017803538,
+   "md5": "f444355634fd593a27d7ae195dece7ac",
+   "md5_published": true,
+   "sha256": "ea3bbb16fb967c14dc59f7a7216bb818e5b3749de511070de5a10bbabc88f441",
+   "cut_gps": [
+    1441611979,
+    1441612028
+   ],
+   "cut_sha256": "fa60f538dbd09cbc63b80ee0147f7c4d16fa5efd4e79d9783aa558965b14543e"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250911_074639",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/L-L1_GWOSC_O4c_16KHZ_R1-1441611776-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509120698,
+   "md5": "a4b18a88269ba247fc42749c71ddd87c",
+   "md5_published": false,
+   "sha256": "b79e6e053cc5f29ebbc6d11da1b733170a9aa4bc19963dfa89e801ec141cd930",
+   "cut_gps": [
+    1441611979,
+    1441612028
+   ],
+   "cut_sha256": "25d3ded494a30907c1a6ca0f01507d74dd0ae16432b12c93ef5d4c750a1a4c85"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250912_064008",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250912_064008-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 287962400,
+   "md5": "aa92d5853651edd54a5dfe2307220e4c",
+   "md5_published": true,
+   "sha256": "e74989555fba5e520d19f4d52ac945c755983e657332c97ce0f6236aa370b88b"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250912_064008",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/L-L1_GWOSC_O4c_16KHZ_R1-1441693696-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509265305,
+   "md5": "24928cc9df40dd546ada1ef51905fd86",
+   "md5_published": false,
+   "sha256": "a7d6aff4a0f40af92f51966310030fd52ce6d709665d2f8be0506d4ba4db357d",
+   "cut_gps": [
+    1441694412,
+    1441694437
+   ],
+   "cut_sha256": "c445a4f2b479164147da545b820a7f119ea948a81f3b46be0799074a79c0cb4d"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250912_064008",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1440743424/V-V1_GWOSC_O4c_16KHZ_R1-1441693696-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 285421272,
+   "md5": "0de3f3090b80b5f98524e819ff55a4cc",
+   "md5_published": false,
+   "sha256": "c20ba1469cfe641fe3f5539ae9af384a0b9a30ba11a96bd7f26355a6327679d3",
+   "cut_gps": [
+    1441694412,
+    1441694437
+   ],
+   "cut_sha256": "7f9a8b8684271e3020f707a8951933e0f650332b2a9d088f9283fcef8a25cdef"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250917_132154",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250917_132154-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 188162221,
+   "md5": "2b31b5489484c07de7079a8fb4c2a2a7",
+   "md5_published": true,
+   "sha256": "9756b8606bac9abd218da15196a8647a8f7da7dac26022e785c7ea5d6cc963e8"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250917_132154",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1441792000/H-H1_GWOSC_O4c_16KHZ_R1-1442148352-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 514933794,
+   "md5": "99d22202787af76971966074d0e787f0",
+   "md5_published": false,
+   "sha256": "f43779d64869f6cbf90311b22f7daa77f974da9e2f2aba51e37e461ff6f9bf9e",
+   "cut_gps": [
+    1442150494,
+    1442150543
+   ],
+   "cut_sha256": "1a69c43eb2628d7c5af2f81f729b35455f48a4cc7ba8c593e37a3437a5f14364"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250917_132154",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1441792000/V-V1_GWOSC_O4c_16KHZ_R1-1442148352-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288945770,
+   "md5": "606c56310f02a73ead345865a4de0eaf",
+   "md5_published": false,
+   "sha256": "0f8361199f27f854eedc705195a4bf1822e2439f89e0679b58095a812864ebdf",
+   "cut_gps": [
+    1442150494,
+    1442150543
+   ],
+   "cut_sha256": "d3418a8330f6b051241b8ebefbca2231ea2a2ad64b8f383da686aaf2f94ba5ad"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250927_152448",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250927_152448-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 699422371,
+   "md5": "b7bfcc6104d9f099f55281d32e7d9815",
+   "md5_published": true,
+   "sha256": "b3b97632326ab419bf0d70d136dccbd8ae751b99665c5286b40b35aadb607e51"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250927_152448",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/H-H1_GWOSC_O4c_16KHZ_R1-1443020800-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509867973,
+   "md5": "2a9044ab0f90f7566370317b011d9a12",
+   "md5_published": false,
+   "sha256": "92f48271a3b64873c59b0456d197f268bf27c4847fe7f17eb50662323a955b62",
+   "cut_gps": [
+    1443021892,
+    1443021917
+   ],
+   "cut_sha256": "96e69c68bde7d25785eb1d4778d92aac88ba2e94c211e311e2f4651b704b4329"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250927_152448",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/L-L1_GWOSC_O4c_16KHZ_R1-1443020800-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515159389,
+   "md5": "8450e3a7fc7b3d45eca8f0100d12b94a",
+   "md5_published": false,
+   "sha256": "eba55b38b906b7f3f838c2645884c3a1239b69c9aacdfa819fa44e28ff729107",
+   "cut_gps": [
+    1443021892,
+    1443021917
+   ],
+   "cut_sha256": "993ee03309328809208fbfb841f739572430579d5e594fca849210b55e7aef47"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250927_152448",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/V-V1_GWOSC_O4c_16KHZ_R1-1443020800-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 289534299,
+   "md5": "3693075ea886a04022e33aeae20d719c",
+   "md5_published": false,
+   "sha256": "adeccec0688b57f1e889a6de5316216ad89e5261f782d92725f80c753d76a5d6",
+   "cut_gps": [
+    1443021892,
+    1443021917
+   ],
+   "cut_sha256": "63140e947cd6883eb7fa1af1e7aaca5e381279bc6accce573ac09e1aabcd960d"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250927_173041",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250927_173041-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 402575819,
+   "md5": "eeb69d2ab85b39cbda5853cecac14757",
+   "md5_published": true,
+   "sha256": "db4c87de110f768992224976a01a4202babe950b8c0ee6bd394466b51ffab70b"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250927_173041",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/H-H1_GWOSC_O4c_16KHZ_R1-1443028992-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 447206166,
+   "md5": "d5b74ef64e7c8b4d5a2b2a13b350592c",
+   "md5_published": false,
+   "sha256": "7ffc635f3f75fd3a2cef5764005a1ffa28f0444ec1d3125abb8fb28a0a61b682",
+   "cut_gps": [
+    1443029445,
+    1443029470
+   ],
+   "cut_sha256": "edad0e5a3f618702eba3a995c8763d8aa3b70ff316cdbd15f39b034f2c2bdddf"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250927_173041",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/L-L1_GWOSC_O4c_16KHZ_R1-1443028992-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515127517,
+   "md5": "e6b70a1ca6958d2f037361b66d85c5d8",
+   "md5_published": false,
+   "sha256": "0ffad47d416177460c25069223ce09c4ad545d6feb721706df6d18e1b852e428",
+   "cut_gps": [
+    1443029445,
+    1443029470
+   ],
+   "cut_sha256": "cc7474f3bf6d3ac3afd4b93ecfd0c550f09336f579ee04111be28b29bcbe6c91"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250927_173041",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/V-V1_GWOSC_O4c_16KHZ_R1-1443028992-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 291779429,
+   "md5": "1938e8835c7705ff5a586b8fd4c94d29",
+   "md5_published": false,
+   "sha256": "60a13ce82763bed00f0f48012018e3aa0f4cb1e63e045f03b23208e1347c45ac",
+   "cut_gps": [
+    1443029445,
+    1443029470
+   ],
+   "cut_sha256": "d2cd79d6b6411fc5a47a8b3ad67412acddd76e9f37741a218be1af157976611b"
+  },
+  {
+   "kind": "pe",
+   "event": "GW250929_002732",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW250929_002732-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 263921488,
+   "md5": "31f8c88534049d1134d22c65fcf678ef",
+   "md5_published": true,
+   "sha256": "67d779fb052fe8b72657061b573179416bed32000f708aba291cc434f0d05568"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250929_002732",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/H-H1_GWOSC_O4c_16KHZ_R1-1443139584-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509836406,
+   "md5": "59cb7e9a974f8615ccf467698e519356",
+   "md5_published": false,
+   "sha256": "43fc6be860c77e24b73cf3535dadd3cd07fc6225e3f7b54290ef4443b2625940",
+   "cut_gps": [
+    1443140856,
+    1443140881
+   ],
+   "cut_sha256": "3ab38425133f05faab3c99f5d45afe7bed6fdf3d76ca089f0a08a7bec0505fc2"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250929_002732",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/L-L1_GWOSC_O4c_16KHZ_R1-1443139584-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515188291,
+   "md5": "0472e1ecf23e2aa02747c96d7e51147c",
+   "md5_published": false,
+   "sha256": "cb56d3d4a2a7bf18511be583ea1e43df76abfb2ad719b209d279aedb189b0cde",
+   "cut_gps": [
+    1443140856,
+    1443140881
+   ],
+   "cut_sha256": "25cac54e3edef1361d2b15688a6b98a4bf83259eafbba2fe5be214e8486a9dbb"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW250929_002732",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/V-V1_GWOSC_O4c_16KHZ_R1-1443139584-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 299334815,
+   "md5": "c40b8d8d1ff6e0334e47e623245baab1",
+   "md5_published": false,
+   "sha256": "5c9bf47a98dfc5e8905e61a43e3975d56c525e401041a4de1b61d09c2e446d14",
+   "cut_gps": [
+    1443140856,
+    1443140881
+   ],
+   "cut_sha256": "146d059b20bce0e56334f0b5661f9a270ba1b9437d0b708c7de2380a13174951"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251006_233717",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251006_233717-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 2226476777,
+   "md5": "f225d74c773636d3e93b3cd0942ba556",
+   "md5_published": true,
+   "sha256": "3595cceb29c46633027e5a58dd89318ce0517df1356ac827cac67d89ab7a750d"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251006_233717",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/H-H1_GWOSC_O4c_16KHZ_R1-1443827712-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509865922,
+   "md5": "1a13cc3c330be62acd37e8c46201fd43",
+   "md5_published": false,
+   "sha256": "ae9ea733b065acc9b77f27dcf487a1e5c6e4fcc33663819bd42644d526e9ab9f",
+   "cut_gps": [
+    1443829017,
+    1443829066
+   ],
+   "cut_sha256": "bc5f8c023dd4f6f5f7892fbbcac243bd405501a06f832d9b79a3eb13bc6d3415"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251006_233717",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1442840576/L-L1_GWOSC_O4c_16KHZ_R1-1443827712-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515362829,
+   "md5": "a61dcadf42fe39c01118db66fe44df76",
+   "md5_published": false,
+   "sha256": "fe0d6766b26bfbef9110a90deeca0907bf163e142ae773dbfe3a27351332a4e1",
+   "cut_gps": [
+    1443829017,
+    1443829066
+   ],
+   "cut_sha256": "f59110b2fb808a3a0777a74d00f1091293f5e2390e11af7bbaeea8cdf70c2b59"
+  },
+  {
+   "kind": "lvk_glitch_subtracted",
+   "event": "GW251006_233717",
+   "detector": "V1",
+   "url": "https://zenodo.org/api/records/25204047/files/V-HoftOnline_BAYESWAVE_S00-1443828000-2000.gwf/content",
+   "release": "GWTC-6.0",
+   "zenodo_record": 25204047,
+   "doi": "10.5281/zenodo.25204047",
+   "bytes": 273212677,
+   "md5": "26529d0bf3713fb77291a1251406e3af",
+   "md5_published": true,
+   "sha256": "9d443c8f47af42200709a0083e5a95706692b07f1cae3a73b6881bd1ca6e9e7e",
+   "cut_gps": [
+    1443829017,
+    1443829066
+   ],
+   "cut_sha256": "f4bfdd76661cd085491717af790b81cddd638c7bc01144d1b43ed415182bf3f8"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251013_024414",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251013_024414-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 377132352,
+   "md5": "ee0c94f8b57f7ac9267ced8359971ab4",
+   "md5_published": true,
+   "sha256": "ecc498005a45961b6bb890dd0c988e38cdf605afa465120d0b1bc30da8fd1eb2"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251013_024414",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1443889152/H-H1_GWOSC_O4c_16KHZ_R1-1444356096-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509902977,
+   "md5": "2ccb29ad5805ff0e03b24ff16d933808",
+   "md5_published": false,
+   "sha256": "3363ea2e4359a8b1c9ebd2a8d11dd28ddfd8f343fe6855aa1f55ec16ecaf5ce2",
+   "cut_gps": [
+    1444358658,
+    1444358683
+   ],
+   "cut_sha256": "e35263d2622597f34c2ea121a015006c42627a2238828d9a750424f2b311d097"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251013_024414",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1443889152/L-L1_GWOSC_O4c_16KHZ_R1-1444356096-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515794963,
+   "md5": "5992f71154113efac04fd3eee9ee97a8",
+   "md5_published": false,
+   "sha256": "6e1cb95828ade793efb97727bc080d3c49ae9e14f61b9157fe220e92a1aee433",
+   "cut_gps": [
+    1444358658,
+    1444358683
+   ],
+   "cut_sha256": "eadbf4a4ea3899b40568042b00040dca9d42b8cae212316f379505c91f88283b"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251013_024414",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1443889152/V-V1_GWOSC_O4c_16KHZ_R1-1444356096-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288490520,
+   "md5": "afb0d2457378c0cc69c8c8aede6ca9c9",
+   "md5_published": false,
+   "sha256": "04f6f1ff55c08a6ec9e6b077d797572e6c5365b3960c7d0c2d034acd4299ff8e",
+   "cut_gps": [
+    1444358658,
+    1444358683
+   ],
+   "cut_sha256": "57e635dacff21252c180423d2778a8ff5789b3820cdf4e39fe954dfec3463d98"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251014_113323",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251014_113323-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 532142517,
+   "md5": "2846d65b3ca3eb7d18509bc7f24394ad",
+   "md5_published": true,
+   "sha256": "92fe917525cb5b174aacd1aa86e9dbee952d7a9df3c688e13e1823ae6d3e1d1c"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251014_113323",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1443889152/H-H1_GWOSC_O4c_16KHZ_R1-1444474880-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509813666,
+   "md5": "a60974025b40adb569dea47712f601d5",
+   "md5_published": false,
+   "sha256": "139d70ebe4f7de85e9c535adcccccc23065321600c032c2070f782665de32c38",
+   "cut_gps": [
+    1444476799,
+    1444476832
+   ],
+   "cut_sha256": "0ee9669b1b744fe756e2e81219e1205fbdc9b63566534996457e491a547eac24"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251014_113323",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1443889152/L-L1_GWOSC_O4c_16KHZ_R1-1444474880-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515632190,
+   "md5": "0ce463bc8f6a72b672e77619ef8b4c29",
+   "md5_published": false,
+   "sha256": "9b435cac433aa83c8fc7a805e2ab46c86eee7ef185134d15c17ce771ec56c795",
+   "cut_gps": [
+    1444476799,
+    1444476832
+   ],
+   "cut_sha256": "e6308052a476dff0f5bc65e7f3162935367101ff424067d67291afbb663663fd"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251018_152547",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251018_152547-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 391584571,
+   "md5": "aa0a6d09e3b0ead5c6b443bca6e5c6f2",
+   "md5_published": true,
+   "sha256": "f6076168800b669484cd2d3b736011be2cb8b419171e928d7e7e9d659959b303"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251018_152547",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1443889152/H-H1_GWOSC_O4c_16KHZ_R1-1444835328-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 432254985,
+   "md5": "e7736647d3bf4ff9204606b5718ba09b",
+   "md5_published": false,
+   "sha256": "5368c40e76618aa6110523bea61c471f4e88c9efcf44dbfebdd1022da359575e",
+   "cut_gps": [
+    1444836351,
+    1444836376
+   ],
+   "cut_sha256": "838864b2a560b94064cc248fcb8c42ea2705e77b99c05dc0e792434f87b12089"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251018_152547",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1443889152/L-L1_GWOSC_O4c_16KHZ_R1-1444835328-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515843680,
+   "md5": "943c1371e56439ddbed62f9d0e88c5c9",
+   "md5_published": false,
+   "sha256": "88def9014218e634f0a16f0af9fe8a616d8f843d6f950dafa1e9ea749da0539c",
+   "cut_gps": [
+    1444836351,
+    1444836376
+   ],
+   "cut_sha256": "f2c779dd656c7cc0752692010fba393404f236a7b0a74b89f53048cfe015de9b"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251018_152547",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1443889152/V-V1_GWOSC_O4c_16KHZ_R1-1444835328-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 288468701,
+   "md5": "9e9650fdb6c48e1d7a7ff59d9b903c0b",
+   "md5_published": false,
+   "sha256": "92e4a4500a8cb6984fb0f6112421caaaab4b8131f5e3aac0d51c923a9e51c12f",
+   "cut_gps": [
+    1444836351,
+    1444836376
+   ],
+   "cut_sha256": "38ae549869f7659ea4db04b97bbea7840eeab3726396f66ad88946b5944e3d5d"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251021_032215",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251021_032215-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 225995918,
+   "md5": "b4de374c0207554319ea11f802760bdc",
+   "md5_published": true,
+   "sha256": "334b7a07f034c45f3f2807c13245aa0cb4dc186222e3b9eec6fd2421a92e437c"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251021_032215",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1444937728/H-H1_GWOSC_O4c_16KHZ_R1-1445048320-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 212030029,
+   "md5": "04e4aad38022785d287d0638c46e4c38",
+   "md5_published": false,
+   "sha256": "c863dc8bb24d3e51ddacb24fce604a0d303cb9a1b730b7ef7c3849173c544a76",
+   "cut_gps": [
+    1445052139,
+    1445052164
+   ],
+   "cut_sha256": "752a5300ed1cc1e0885cf25d75e671cc2ef9a1fef045fa8af8ae60f52c44c5d7"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251021_032215",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1444937728/L-L1_GWOSC_O4c_16KHZ_R1-1445048320-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515606507,
+   "md5": "cc9579689b3f4b8f82ad0e77552893f5",
+   "md5_published": false,
+   "sha256": "6edf7880d576bf74a48bdb4f1ecbd5251367291191f73322717d358eb446c636",
+   "cut_gps": [
+    1445052139,
+    1445052164
+   ],
+   "cut_sha256": "2c700e958823d1515a519f347501c54ed980812f214b483e2f63248b37f76a86"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251026_211605",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251026_211605-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 293852750,
+   "md5": "553b9b1ac6b82bec9655a74f9e67b65b",
+   "md5_published": true,
+   "sha256": "975d03d273ffc076cfe4517c54fba93540831684928135b6f588da371533cf07"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251026_211605",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1444937728/H-H1_GWOSC_O4c_16KHZ_R1-1445548032-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 509809802,
+   "md5": "e3a7e81a0282970d5cf2ce7e4f341f26",
+   "md5_published": false,
+   "sha256": "de5cdfa4f0b0b1ebdf251051fc245e79ba92c65cb1a872b0a55fbcfa7bce9e0e",
+   "cut_gps": [
+    1445548545,
+    1445548594
+   ],
+   "cut_sha256": "8e5457835512c725c99b76e69e66683891a995382c889174274c417ff3940e33"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251026_211605",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1444937728/L-L1_GWOSC_O4c_16KHZ_R1-1445548032-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515798335,
+   "md5": "7846f967085956d52a24c58aa53a8833",
+   "md5_published": false,
+   "sha256": "2bbd03c4a0bad2fe853af71853ce95046bc284e959ef6b6ece83ee0a80711793",
+   "cut_gps": [
+    1445548545,
+    1445548594
+   ],
+   "cut_sha256": "7353096227be767ad5b5b2ed6991237399ff497fe3cca3585b7a4bdb4ffcc44f"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251031_185915",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251031_185915-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 390158075,
+   "md5": "b87d03b1a0ef04038da8c0b331cf63a0",
+   "md5_published": true,
+   "sha256": "2b99f4dab9a73ad4f451fe90d0edb733824a40f599fa00f57c410384f19c293b"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251031_185915",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1444937728/H-H1_GWOSC_O4c_16KHZ_R1-1445969920-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510004473,
+   "md5": "3de1e9779e9119b8ef411103e8a98921",
+   "md5_published": false,
+   "sha256": "5db37e612e19ef574980098460467d870d9fc6a4bbcdc20841e47274b1294be3",
+   "cut_gps": [
+    1445972359,
+    1445972384
+   ],
+   "cut_sha256": "078a1c06acb01ca22aaf5b619c11d2e0296eec93948e427977848f6105d89b52"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251031_185915",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1444937728/L-L1_GWOSC_O4c_16KHZ_R1-1445969920-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 431520958,
+   "md5": "e936e63a86927c7d21c15273658e790a",
+   "md5_published": false,
+   "sha256": "a7bc96101c65c30bbc1a646cd733e544d23867260ec178a15e849252ac76deca",
+   "cut_gps": [
+    1445972359,
+    1445972384
+   ],
+   "cut_sha256": "2a28195012fbfed25673a9ef41cf03dd7752b803912a050da117843f474c552a"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251031_185915",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1444937728/V-V1_GWOSC_O4c_16KHZ_R1-1445969920-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 284487402,
+   "md5": "d30261dde6d18e694905abc948c9b378",
+   "md5_published": false,
+   "sha256": "3aca7a4086e429e0ae4c864ffd73ef5df04baa072097b40f9637082cfeb26229",
+   "cut_gps": [
+    1445972359,
+    1445972384
+   ],
+   "cut_sha256": "632ed876b6e11464a6e6dfacf5d4d8ec3ddd62e17cbf0804059d2fafe7722a43"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251103_220526",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251103_220526-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 327120223,
+   "md5": "0319bcd4c246e52ad49f3bea8cbc6c17",
+   "md5_published": true,
+   "sha256": "05e26fad8422e8b029bb7df2285006a32c82a94ed6242cfffaf5bcdcf9355f23"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251103_220526",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/H-H1_GWOSC_O4c_16KHZ_R1-1446240256-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 452074514,
+   "md5": "080e235e79127ca1cc99284159a2a12b",
+   "md5_published": false,
+   "sha256": "24a84f876d3290ca5c8378d93ce773abaedaf7b94eea48c28a05ccf632a50e79",
+   "cut_gps": [
+    1446242722,
+    1446242755
+   ],
+   "cut_sha256": "199361718db5a01d3e33a79a97174518845010ee706f4666aebb1c26b28318cf"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251103_220526",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/L-L1_GWOSC_O4c_16KHZ_R1-1446240256-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 324400378,
+   "md5": "e0269236ef70bbe8a0a80f1b99edefc9",
+   "md5_published": false,
+   "sha256": "e1b02a973c28c973e1eff764abd5be98a16f05e8519a66e55875e4ade95a909e",
+   "cut_gps": [
+    1446242722,
+    1446242755
+   ],
+   "cut_sha256": "b4815194845753f0fd6caf1ed56d652f977c64a1c3ccf33fc19d62ae4eb8f70f"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251103_220526",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/V-V1_GWOSC_O4c_16KHZ_R1-1446240256-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 283762639,
+   "md5": "2fb7a2024c9e9258cb3492a7c4ade46b",
+   "md5_published": false,
+   "sha256": "855f8b8b62f9dc16b77943756aeee99b5265dc73e582c09f08b994651c1ea332",
+   "cut_gps": [
+    1446242722,
+    1446242755
+   ],
+   "cut_sha256": "4270daa54e5d0d4ee7946536d6f5da4255ceba77a03f68d403d3ca67a6875222"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251105_125919",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251105_125919-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 373723675,
+   "md5": "f33c67ebf17f0c57894c25b5fe4e0628",
+   "md5_published": true,
+   "sha256": "2ef2d7c737aadf8b8a46606da325590abe92a03e2551a8c8e3d62ea052530304"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251105_125919",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/H-H1_GWOSC_O4c_16KHZ_R1-1446379520-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510261198,
+   "md5": "6a2fcf976a69c47e5c4776bb11c64512",
+   "md5_published": false,
+   "sha256": "3f18ca2b83b4d052e8f52fa0c2cbe0400d9c8f653821218f8b4848230417acd0",
+   "cut_gps": [
+    1446382763,
+    1446382788
+   ],
+   "cut_sha256": "55d3705ba75aff47868aefbf36725a01438104a6fe08fe8eda1f93bf585097df"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251105_125919",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/L-L1_GWOSC_O4c_16KHZ_R1-1446379520-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 457104414,
+   "md5": "d44c44f2df8232e683ec9547bb0e517d",
+   "md5_published": false,
+   "sha256": "16d4944bec012f568aa899aae4c24821a4f63c1fc3b2492eb953b6604b5f3548",
+   "cut_gps": [
+    1446382763,
+    1446382788
+   ],
+   "cut_sha256": "e4852ce897507c8fa08bdaf8143abd983170cb4190c492688e4bee9675745ec4"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251105_125919",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/V-V1_GWOSC_O4c_16KHZ_R1-1446379520-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 284075326,
+   "md5": "a4e9adb6ca33ffdabf283c7659342e87",
+   "md5_published": false,
+   "sha256": "904ffa4d6f3b817466ff8df099ac847ead5d4213061e9b4a2673e1d1c451a58a",
+   "cut_gps": [
+    1446382763,
+    1446382788
+   ],
+   "cut_sha256": "7806966efcbffc4638e28693e361265f3eac73e7a5d260ee4f5de2b40a532d16"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251108_103243",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251108_103243-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 1932514467,
+   "md5": "20ca941b8eccaf66a384f2b55021f798",
+   "md5_published": true,
+   "sha256": "3dcb9ee2d93e0a6b1f67c50200971a4a9f4d70ceaa9341cd2a7fc2f8fe483b78"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251108_103243",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/H-H1_GWOSC_O4c_16KHZ_R1-1446629376-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510786627,
+   "md5": "e38c3bc749070e0f51f9b550d812deac",
+   "md5_published": false,
+   "sha256": "e1a5a36b522d4ae2b5a3f5a9e3ef33943cb0743c0635f0f4232e7e195f7e66a8",
+   "cut_gps": [
+    1446633143,
+    1446633192
+   ],
+   "cut_sha256": "1ab1e43eed97dcf5e53c3f392b54716a2d3bae998f941d17a9c381fb73fcc4e0"
+  },
+  {
+   "kind": "lvk_glitch_subtracted",
+   "event": "GW251108_103243",
+   "detector": "L1",
+   "url": "https://zenodo.org/api/records/25204047/files/L-L1_HOFT_C00_BAYESWAVE_S00-1446629376-4096.gwf/content",
+   "release": "GWTC-6.0",
+   "zenodo_record": 25204047,
+   "doi": "10.5281/zenodo.25204047",
+   "bytes": 1029878300,
+   "md5": "3f74a4c6f83c2c7dc0a72c8dfe88e590",
+   "md5_published": true,
+   "sha256": "dc1ab47ad3db901b17351fe5187aad46acac26fff1edf582b963f4008ec45f17",
+   "cut_gps": [
+    1446633143,
+    1446633192
+   ],
+   "cut_sha256": "b7edf372ac27258238a965752d80d5bb7e029be1f97eba0459739ac204c843a9"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251108_103243",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/V-V1_GWOSC_O4c_16KHZ_R1-1446629376-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 283239996,
+   "md5": "e17c8d3d069cdcdff41339faa95aa4c0",
+   "md5_published": false,
+   "sha256": "507dd282f4adbaedfe5ee661d386865e8ba031e989bbddcca893f43c08131e26",
+   "cut_gps": [
+    1446633143,
+    1446633192
+   ],
+   "cut_sha256": "a2fd682aa6fba64ed919856a34ae44cc7ed2e698efa08c1dbc8e41c8ecee4e07"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251108_191328",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251108_191328-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 386245115,
+   "md5": "e7ba2afd3d5cef7a9cbdcb29b5ba6704",
+   "md5_published": true,
+   "sha256": "b1e9a6ea1268b3ac2c9204cfd7d8063bc8afe96cae33931d2a5b8ccdd21dcdc8"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251108_191328",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/H-H1_GWOSC_O4c_16KHZ_R1-1446662144-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510639817,
+   "md5": "ebcb15bcb375ea65ff5a10fa24aab2f2",
+   "md5_published": false,
+   "sha256": "c0a19f2ff6dc75c75f175627cb30ec8b3c0265c2795b61883c1040720f9140bd",
+   "cut_gps": [
+    1446664412,
+    1446664437
+   ],
+   "cut_sha256": "9dc31734eccc9960679ed6b18c96ef61ad6a19b292660ec37eaf195ebc0bc9a1"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251108_191328",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/L-L1_GWOSC_O4c_16KHZ_R1-1446662144-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 516071499,
+   "md5": "b34fa5bc44b9f40e88f1ec2128b9c079",
+   "md5_published": false,
+   "sha256": "185b1fb064c78536ca97cc212e9114768120fa63c58d576f77882b34420910f9",
+   "cut_gps": [
+    1446664412,
+    1446664437
+   ],
+   "cut_sha256": "e84e9c7d4ddc511b6ccac8f4e2553f92ecaabaa6b3efa5c41438db91c2c61557"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251108_191328",
+   "detector": "V1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1445986304/V-V1_GWOSC_O4c_16KHZ_R1-1446662144-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 228211900,
+   "md5": "ace3fe41b25de22c1f782a0fb3b82273",
+   "md5_published": false,
+   "sha256": "7d8cd47d10992b0503934ed1c19a17531d2147e2aa310068e3ae44604d6a85f6",
+   "cut_gps": [
+    1446664412,
+    1446664437
+   ],
+   "cut_sha256": "ae4618379581f1b785198dbc0be32e75b9bc8e675372528a2ad618ccc4bc7f67"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251116_232221",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251116_232221-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 338509069,
+   "md5": "a59d74433cd7310bea9ab5e4a56b7ad5",
+   "md5_published": true,
+   "sha256": "101c2a8b8162700d54cd414c5391e5f75e7aa38bde7a2f68ab43bc02f908046e"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251116_232221",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1447034880/H-H1_GWOSC_O4c_16KHZ_R1-1447366656-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510045840,
+   "md5": "e5bc128dc6b1cfe864a2417b4cfa21b3",
+   "md5_published": false,
+   "sha256": "cf2c2880563689aad8ae711316a3760dc07c33b794b196a99d9594db1a8eb056",
+   "cut_gps": [
+    1447370545,
+    1447370570
+   ],
+   "cut_sha256": "7951f7311153162a09de884cc380334b2970257b97b88b0bb74e881e0cde38b4"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251116_232221",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1447034880/L-L1_GWOSC_O4c_16KHZ_R1-1447366656-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515684754,
+   "md5": "d07293ed11d24ba913b734d607a2874b",
+   "md5_published": false,
+   "sha256": "ee1dcc7bd7722c4b9c429b5a9a724e05e086f9139158eda9ce89e4e8a69e48a0",
+   "cut_gps": [
+    1447370545,
+    1447370570
+   ],
+   "cut_sha256": "67e7c3daf0f789f1ea417f67983c267d55a4f8f8cbcb14e9137dbfc3062e475c"
+  },
+  {
+   "kind": "pe",
+   "event": "GW251117_213833",
+   "url": "https://zenodo.org/api/records/24406113/files/IGWN-GWTC6p0-31a88669f_20-GW251117_213833-combined_PEDataRelease.hdf5/content",
+   "release": "GWTC-6.0",
+   "source": null,
+   "zenodo_record": 24406113,
+   "doi": "10.5281/zenodo.24406113",
+   "bytes": 337113981,
+   "md5": "73e9daa9c52de8fcaf5cb02ce83f2392",
+   "md5_published": true,
+   "sha256": "1edd77bb97af7b344ff6284d0bc15576995b0ec5059650c0bc6de3dc604cb667"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251117_213833",
+   "detector": "H1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1447034880/H-H1_GWOSC_O4c_16KHZ_R1-1447448576-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 510008452,
+   "md5": "ca3490759ae882b12b7da14506cd54fb",
+   "md5_published": false,
+   "sha256": "f925034545193a50358c402475e54350acc7f74932594164c42b662a3b26ac87",
+   "cut_gps": [
+    1447450717,
+    1447450742
+   ],
+   "cut_sha256": "243bbde4b661913df5322fcff56bdf1244d384e471464db9f1692766b496a4ad"
+  },
+  {
+   "kind": "gwosc_16k",
+   "event": "GW251117_213833",
+   "detector": "L1",
+   "url": "https://gwosc.org/archive/data/O4c_16KHZ_R1/1447034880/L-L1_GWOSC_O4c_16KHZ_R1-1447448576-4096.hdf5",
+   "release": "GWOSC",
+   "zenodo_record": null,
+   "doi": null,
+   "bytes": 515690359,
+   "md5": "158fdc143bc38106296781cb77f6d14f",
+   "md5_published": false,
+   "sha256": "f26d86885e9cf283fba52537cc3e875a51140c82f1c38fb9181574da2bb2dd8e",
+   "cut_gps": [
+    1447450717,
+    1447450742
+   ],
+   "cut_sha256": "15d52349db50bbb63c538a2179a749a68c8ca3837ed5912a718b2b8a60cafaf3"
   }
  ]
 }
