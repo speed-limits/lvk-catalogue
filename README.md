@@ -52,6 +52,8 @@ uv run lvk-catalogue build      write the dataset folder from the work folder   
 uv run lvk-catalogue plots      draw the plots, rewrite the index files
 uv run lvk-catalogue validate   check the dataset folder
 uv run lvk-catalogue all        the four in order
+uv run lvk-catalogue fetch-extra  download the PE files again and extract the other LVK analyses (SEOBNRv5PHM)
+uv run lvk-catalogue build-extra  write them into the event folders (lvk_posteriors/), rewrite the index files
 ```
 
 Every stage is idempotent and resumable: finished events are skipped, partial downloads continue. Options (also as
@@ -207,7 +209,8 @@ src/lvk_catalogue/
   strain.py      strain source per detector, fetch + cut
   lvk.py         the LVK analysis' settings as the release states them (segment, band, model, sampler), discrepancies
   event.py       event.json: data facts, notes
-  fetch.py       the fetch stage; `manifest` writes data/manifest.json
+  fetch.py       the fetch stage (and fetch-extra); `manifest` writes data/manifest.json
+  extras.py      the other LVK analyses of an event (lvk_posteriors/): their posteriors, settings and files
   build.py       the dataset folder, index files               card.py   the dataset card
   plots.py       the plots (+ plotting.py, style/)            validate.py, compare.py, publish.py
   data/          snapshot/, manifest.json, reference_segments.json
@@ -233,6 +236,18 @@ uv run lvk-catalogue snapshot --refresh
 uv run lvk-catalogue download --repo-id <namespace>/<name> --revision v1.0 --out dataset
 uv run lvk-catalogue fetch --release GWTC-6.0      then build and plots, with the same option
 uv run lvk-catalogue manifest                      then validate --require-plots, on the whole dataset
+```
+
+### Adding the other LVK analyses
+
+`fetch-extra` downloads the PE file of each event again (verified against the manifest), keeps every SEOBNRv5PHM
+analysis besides the one the folder holds, and deletes the file; `build-extra` writes them into the event folders of
+a dataset, leaving every other file as it is:
+
+```
+uv run lvk-catalogue download --repo-id <namespace>/<name> --revision v1.1 --out dataset
+uv run lvk-catalogue fetch-extra --release GWTC-4.1 GWTC-5.0 GWTC-6.0
+uv run lvk-catalogue build-extra                   then manifest and validate --require-plots
 ```
 
 ## Licence

@@ -19,6 +19,8 @@ Checks, each reported per event and summarised:
                 whole cut is recorded (asd_ratio_cut), and is large where the padding holds a loud transient (note
                 loud_transient_outside_segment)
   posterior     the 15 sampled parameters (those the release has) are present, finite, float64
+  extras        each other LVK analysis (lvk_posteriors/, extras): its posterior as above, its PSD and calibration files
+                parse, and the event's strain cuts contain its segment at its sampling frequency or above
   expected      for a full build, every data file's sha256 equals data/expected_SHA256SUMS (the published build's;
                 README.md, metadata.jsonl and the PNGs excluded): the bit-for-bit rebuild check
 Writes <work>/validate.json and returns the number of failures.
@@ -144,6 +146,7 @@ def check_event(E, require_plots, ref):
         a = np.loadtxt(p)
         if a.ndim != 2 or a.shape[1] != 7 or not np.all(np.isfinite(a)):
             errs.append(f"{p.name}: calibration file not a finite 7-column table")
+    errs += check_extras(E, rec)
     plots = sorted((E / "plots").glob("*.png")) if (E / "plots").exists() else []
     if require_plots and len(plots) != 4:
         errs.append(f"{len(plots)} plots (expected 4)")
@@ -154,6 +157,42 @@ def check_event(E, require_plots, ref):
         except Exception as x:  # noqa: BLE001
             errs.append(f"{p.name}: {x}")
     return errs, info
+
+
+def check_extras(E, rec):
+    """the other LVK analyses (extras): each posterior as lvk_posterior.parquet, its files, and the event's strain cuts
+    containing its segment"""
+    import pyarrow.parquet as pq
+    p = E / "lvk_posteriors" / "index.json"
+    if not p.exists():
+        return [] if not (E / "lvk_posteriors").exists() else ["lvk_posteriors/ without index.json"]
+    errs = []
+    for a in json.loads(p.read_text())["analyses"]:
+        md = json.loads((E / a["folder"] / "metadata.json").read_text())
+        tag = a["analysis"]
+        if md["analysis"] != tag:
+            errs.append(f"{tag}: metadata.json is that of {md['analysis']}")
+        t = pq.read_table(E / a["folder"] / "posterior.parquet")
+        for k in [k for k in SAMPLED if k not in md.get("posterior_columns_not_in_release", [])]:
+            if k not in t.column_names or t[k].to_numpy().dtype != np.float64 or not np.all(np.isfinite(t[k].to_numpy())):
+                errs.append(f"{tag}: posterior {k} missing or not finite float64")
+        if t.num_rows != md["nsamples"]:
+            errs.append(f"{tag}: posterior rows {t.num_rows} != nsamples {md['nsamples']}")
+        for f in md["files"].values():
+            x = np.loadtxt(E / f["path"])
+            cols = 2 if f["path"].split("/")[-2] == "psd" else 7
+            if x.ndim != 2 or x.shape[1] != cols or not np.all(np.isfinite(x[:, 0] if cols == 2 else x)):
+                errs.append(f"{tag}: {f['path']} not a finite {cols}-column table")
+        st = md["settings"]
+        for d in st["detectors"]:
+            s = rec["strain"].get(d)
+            if s is None:
+                errs.append(f"{tag}: no strain of {d}")
+            elif not (s["gps_start"] <= st["start"] and st["start"] + st["duration"] <= s["gps_start"] + s["seconds"]):
+                errs.append(f"{tag}: the {d} cut does not contain its segment")
+            elif s["sample_rate"] < st["sampling_frequency"]:
+                errs.append(f"{tag}: the {d} strain is sampled below its sampling frequency")
+    return errs
 
 
 def run(S, log=None, require_plots=False, full=None):

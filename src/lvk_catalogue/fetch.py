@@ -9,6 +9,8 @@
 Every file is checked against the committed manifest (data/manifest.json: url, bytes, md5, sha256) when the manifest
 lists it; a mismatch stops that file (an upstream change), reported in the log. Resumable: finished events and
 detectors are skipped, partial downloads continue. At most --max-downloads downloads run at once.
+3. fetch-extra (run_extra): the PE release file again, for the other LVK analyses (is_extra; see extras) ->
+   <work>/pe/<event>/lvk_posteriors/.
 """
 import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -87,6 +89,67 @@ def pe_event(e, work, min_free_gb, keep_raw, expected):
         for p in tmp:
             p.unlink(missing_ok=True)
     return done
+
+
+def is_extra(rec):
+    """an analysis held besides the event's own: every SEOBNRv5PHM analysis in the release file"""
+    return "SEOBNRv5PHM" in f"{rec.get('approximant') or ''} {rec['analysis']}"
+
+
+def label_folder(analysis):
+    """the folder name of an analysis label (C00:SEOBNRv5PHM:RIFT -> C00_SEOBNRv5PHM_RIFT)"""
+    return analysis.replace(":", "_").replace("/", "_")
+
+
+def extra_event(e, work, min_free_gb, keep_raw, expected):
+    """the extra LVK analyses of an event (is_extra), from its PE release file: each into
+    <work>/pe/<event>/lvk_posteriors/<label_folder>/ (pe.extract), with a list in lvk_posteriors/done.json"""
+    ev, f = e["event"], e["pe"]
+    d = Path(work) / "pe" / ev / "lvk_posteriors"
+    if (d / "done.json").exists():
+        return load(d / "done.json")
+    held = load(Path(work) / "pe" / ev / "analysis.json")["analysis"] if (Path(work) / "pe" / ev / "analysis.json").exists() else None
+    sub = f["key"] if f["release"] != "discovery" else f"{ev}/{f['key']}"
+    raw = Path(work) / "raw" / "pe" / f["release"] / sub
+    got = _get(f["url"], raw, expected, min_free_gb, md5=f["md5"], size=f["size"])
+    info = dict(f, sha256=got["sha256"], bytes=got["bytes"])
+    recs = inspect(raw, ev, f["release"], f["key"], got["sha256"])
+    held = held or default_analysis(recs, preferred_label(load(SNAPSHOT / "gwosc_events" / f"{ev}.json")))["analysis"]
+    analyses = []
+    for r in recs:
+        if is_extra(r) and r["analysis"] != held and r.get("nsamples"):
+            extract(raw, ev, f["release"], info, r["analysis"], d / label_folder(r["analysis"]))
+            analyses.append(dict(analysis=r["analysis"], folder=label_folder(r["analysis"]), nsamples=r["nsamples"]))
+    done = dict(kind="pe_extra", event=ev, url=f["url"], key=f["key"], sha256=got["sha256"], bytes=got["bytes"],
+                held=held, analyses=analyses, download_seconds=got["seconds"])
+    dump(recs, d / "analyses.json")
+    dump(done, d / "done.json")
+    if not keep_raw:
+        raw.unlink()
+    return done
+
+
+def run_extra(S, log=None):
+    """the fetch of the extra LVK analyses (extra_event) of the selected events"""
+    log = log or Log(S.work / "logs" / "fetch-extra.log")
+    sel = select(events=S.events, classes=S.classes, selections=S.selections, releases=S.releases)
+    expected = manifest_index()
+    log(f"fetch-extra: {len(sel)} events, work {S.work}, {S.max_downloads} downloads at a time, floor {S.min_free_gb:g} GB")
+    nfail = 0
+    with ProcessPoolExecutor(S.max_downloads) as ex:
+        futs = {ex.submit(extra_event, e, S.work, S.min_free_gb, S.keep_raw or S.keep_pe, expected): e for e in sel}
+        for i, fu in enumerate(as_completed(futs)):
+            e = futs[fu]
+            try:
+                r = fu.result()
+                log(f"extra ok [{i + 1}/{len(sel)}] {e['event']} {', '.join(a['analysis'] for a in r['analyses']) or 'none'} "
+                    f"{r['bytes'] / 1e6:.0f} MB")
+            except Exception as x:  # noqa: BLE001
+                nfail += 1
+                log(f"extra FAIL [{i + 1}/{len(sel)}] {e['event']}: {type(x).__name__}: {x}")
+                traceback.print_exc()
+    log(f"fetch-extra: done, {nfail} failures")
+    return nfail
 
 
 def plan_event(e, work):
