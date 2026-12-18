@@ -73,7 +73,8 @@ README.md            this card
 SHA256SUMS           sha256 of every file
 events.parquet       one row per event (also events.csv): class, selection, release, run, GPS time, LVK segment,
                      detectors (LVK's, with strain), strain kind per detector, the LVK analysis and its band, f_ref,
-                     sampling rate, approximant, ln BF, network SNR, note codes, plot paths
+                     sampling rate, approximant, ln BF, network SNR, the other LVK analyses held, note codes,
+                     plot paths
 metadata.jsonl       the viewer's table: the events.parquet columns and each event's four plots
 summary/             catalogue-level plots: mass_plane.png (source-frame m1-m2, each event's 90% region),
                      reach.png (source-frame total mass against redshift, by observing run), counts.png (events per
@@ -99,6 +100,12 @@ events/<event>/
                      source in the release and anything assumed where the release lacks it), discrepancies between the
                      release's config copies, priors (as text), ln Z, ln BF and errors, software versions, the full
                      config, the other analyses in the release file
+  lvk_posteriors/    the other LVK analyses held (below), where the release file has any:
+    index.json                 their labels, folders, samplers, samples, ln BF, detectors, segment and band
+    <analysis>/posterior.parquet   the posterior, with the columns of lvk_posterior.parquet
+    <analysis>/metadata.json   as lvk_metadata.json, with the analysis' own `settings` and `files`: the PSD and
+                               calibration files it used (the event's own where identical, `same_as_held`)
+    <analysis>/psd/, calibration/  its PSD and calibration files, only where they differ from the event's own
   plots/posterior.png, asd.png, qtransform.png, calibration.png
 ```
 
@@ -116,6 +123,14 @@ GW190814, GW190917, GW200210, for which the LVK released only BBH-model analyses
 analysis, its low-spin tidal analysis (NRTidal for GW170817 and GW190425, IMRPhenomNSBH for the NSBHs), from the
 release that has it with its PSDs. `lvk_metadata.json` `why_this_analysis` says which rule applied;
 `analyses_in_release` lists the others in the same release file.
+
+Besides it, every SEOBNRv5PHM analysis in the same release file is held in `lvk_posteriors/` (GWTC-4.1 onwards; the
+earlier releases have SEOBNRv4PHM): C00:SEOBNRv5PHM for GWTC-4.1 and GWTC-5.0, and C00:SEOBNRv5PHM:Bilby, :RIFT and
+:DINGO for GWTC-6.0. Their settings can differ from those of the analysis held (some ran at 4096 Hz to 1792 Hz where
+the IMRPhenomXPHM analysis ran at 2048 Hz to 896 Hz), and are read from each analysis' config as for the analysis
+held; `assumed` says where the config lacks one (DINGO's duration, from delta_f; the band of DINGO's importance
+sampling). The strain cut of every detector contains the segment of each of them. `events.parquet`
+`lvk_other_analyses` lists them per event.
 
 ### Strain
 

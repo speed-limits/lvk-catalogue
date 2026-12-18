@@ -65,13 +65,17 @@ def build_event(e, work, out):
     if E.exists():                       # files no longer produced (a changed build): removed
         keep = set(files) | {"event.json", "lvk_metadata.json", "lvk_posterior.parquet"}
         for p in E.rglob("*"):
-            if p.is_file() and p.parent.name != "plots" and p.relative_to(E).as_posix() not in keep:
+            rel = p.relative_to(E).as_posix()
+            if p.is_file() and p.parent.name != "plots" and not rel.startswith("lvk_posteriors/") and rel not in keep:
                 p.unlink()
     for rel, src in files.items():
         copy(src, E / rel)
     copy(W / "posterior.parquet", E / "lvk_posterior.parquet")
     dump(lvk_metadata(e, a, analyses, S, meta, disc), E / "lvk_metadata.json")
     dump(rec, E / "event.json")
+    if (W / "lvk_posteriors" / "done.json").exists():     # the other LVK analyses (fetch-extra)
+        from .extras import write_event
+        write_event(e, W / "lvk_posteriors", E)
     return rec
 
 
@@ -113,6 +117,7 @@ def code_version():
 
 
 def event_rows(out):
+    from .extras import summary
     rows = []
     for p in sorted((Path(out) / "events").glob("*/event.json")):
         r = json.loads(p.read_text())
@@ -129,6 +134,7 @@ def event_rows(out):
                          lvk_sampling_frequency=st["sampling_frequency"], lvk_approximant=st.get("approximant"),
                          lvk_release=r["lvk"]["release"], lvk_analysis=r["lvk"]["analysis"], lvk_file=md["file"], lvk_doi=md.get("doi"),
                          lvk_nsamples=md["nsamples"], lvk_ln_bayes_factor=md.get("ln_bayes_factor"),
+                         lvk_other_analyses=summary(p.parent),
                          notes=";".join(sorted({n["code"] for n in r["notes"]})), folder=f"events/{ev}",
                          **{f"{k}_plot": f"events/{ev}/plots/{k}.png" for k in PLOTS}))
     return rows

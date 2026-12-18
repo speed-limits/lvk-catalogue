@@ -113,3 +113,21 @@ def test_unbroken_strain():
     x[:3] = x[12:] = np.nan                      # gaps in the padding on both sides
     y, t0 = unbroken(x, 100.0, 0.5, 104.0)
     assert t0 == 101.5 and np.array_equal(y, np.arange(3.0, 12.0))
+
+
+def test_extra_settings():
+    from lvk_catalogue import extras
+    sel = {"event": "GW250204_055259", "gps": 1422683597.0}
+    dingo = {"analysis": "C00:SEOBNRv5PHM:DINGO", "md_IFOs": "H1 L1", "md_delta_f": 0.125, "md_f_ref": 20.0,
+             "config": {"detectors": "['H1', 'L1']", "sampling-frequency": "4096", "trigger-time": "1422683597.0",
+                        "minimum-frequency": "{H1:20, L1:20}", "maximum-frequency": "{H1:896, L1:896}",
+                        "importance-sampling-updates": "{maximum_frequency: {H1: 1792,L1: 1792},}"}}
+    S = extras.settings(sel, dingo)
+    assert S["duration"] == 8.0 and S["f_max"] == {"H1": 1792.0, "L1": 1792.0} and len(S["assumed"]) == 2
+    one = {"analysis": "SEOBNRv5PHM_highSpin", "md_IFOs": "L1",
+           "config": {"detectors": "['L1']", "duration": "128.0", "sampling-frequency": "4096.0",
+                      "trigger-time": "1369419318.75", "minimum-frequency": "20", "maximum-frequency": "1792.0",
+                      "reference-frequency": "20.0"}}
+    S = extras.settings({"event": "GW230529_181500", "gps": 1369419318.75}, one)
+    assert S["detectors"] == ["L1"] and S["f_min"] == {"L1": 20.0} and S["f_max"] == {"L1": 1792.0}
+    assert extras.label_folder("C00:SEOBNRv5PHM:RIFT") == "C00_SEOBNRv5PHM_RIFT"

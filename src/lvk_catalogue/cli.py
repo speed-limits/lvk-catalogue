@@ -44,7 +44,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="lvk-catalogue", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, hlp in [("all", "fetch, build, plots, validate"), ("fetch", "download, verify, extract and cut the inputs"),
-                      ("build", "assemble the dataset folder from the work folder"), ("plots", "draw the per-event plots"),
+                      ("fetch-extra", "download the PE files again and extract the extra LVK analyses (SEOBNRv5PHM)"),
+                      ("build", "assemble the dataset folder from the work folder"),
+                      ("build-extra", "write the extra LVK analyses (fetch-extra) into the event folders of a dataset"), ("plots", "draw the per-event plots"),
                       ("validate", "check a dataset folder"), ("publish", "upload the dataset folder to Hugging Face"),
                       ("download", "download a published copy"), ("snapshot", "refresh the committed upstream metadata"),
                       ("manifest", "write the committed manifest from the work folder"),
@@ -89,6 +91,12 @@ def main(argv=None):
         snapshot(refresh=a.refresh, log=log)
     elif a.cmd == "fetch":
         from .fetch import run
+        rc = run(S, log)
+    elif a.cmd == "fetch-extra":
+        from .fetch import run_extra
+        rc = run_extra(S, log)
+    elif a.cmd == "build-extra":
+        from .extras import run
         rc = run(S, log)
     elif a.cmd == "build":
         from .build import run
